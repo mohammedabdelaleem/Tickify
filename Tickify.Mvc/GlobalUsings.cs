@@ -3,6 +3,8 @@ global using System.ComponentModel.DataAnnotations.Schema;
 global using Tickify.Mvc;
 global using Microsoft.EntityFrameworkCore;
 global using Tickify.Mvc.Abstractions.Consts;
+global using Microsoft.AspNetCore.Authorization;
+global using Microsoft.AspNetCore.Mvc;
 
 global using Microsoft.AspNetCore.Identity;
 global using Microsoft.EntityFrameworkCore.Metadata.Builders;
