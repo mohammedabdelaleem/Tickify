@@ -12,4 +12,14 @@ public class Movie
 	public MovieCategory Category { get; set; }
 	public  string ImagePath { get; set; }
 
+
+	public int ProducerId { get; set; }
+	public Producer Producer { get; set; }
+
+	public int CinemaId { get; set; }
+	public Cinema Cinema { get; set; }
+
+
+	public List<Actor_Movie> Actors_Movies { get; set; } = [];
+
 }

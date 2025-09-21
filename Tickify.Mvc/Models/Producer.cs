@@ -7,7 +7,9 @@ public class Producer
 	public string Bio { get; set; }
 	public string ImagePath { get; set; }
 
-	[ForeignKey(nameof(Country))]
 	public int CountryId { get; set; }
 	public Country Country { get; set; }
+
+
+	public List<Movie> Movies { get; set; } = [];
 }
