@@ -1,6 +1,4 @@
-﻿using System.Security.AccessControl;
-
-namespace Tickify.MVC.Services;
+﻿namespace Tickify.MVC.Services;
 
 public class FileService(IWebHostEnvironment webHostEnvironment) : IFileService
 {

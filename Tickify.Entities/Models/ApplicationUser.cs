@@ -1,4 +1,5 @@
-﻿namespace Tickify.MVC.Models;
+﻿
+namespace Tickify.Entities.Models;
 
 public sealed class ApplicationUser : IdentityUser
 {
@@ -9,5 +10,4 @@ public sealed class ApplicationUser : IdentityUser
 	}
 	public string FullName { get; set; } = string.Empty;
 	public bool IsDisabled { get; set; }
-
 }

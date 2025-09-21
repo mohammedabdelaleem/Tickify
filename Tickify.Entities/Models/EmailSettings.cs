@@ -1,4 +1,4 @@
-﻿namespace Tickify.MVC.Models;
+﻿namespace Tickify.Entities.Models;
 
 public class EmailSettings
 {

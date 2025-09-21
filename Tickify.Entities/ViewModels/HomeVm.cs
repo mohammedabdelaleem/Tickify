@@ -1,4 +1,4 @@
-﻿namespace Tickify.Mvc.ViewModels;
+﻿namespace Tickify.Entities.ViewModels;
 
 public class HomeVm
 {

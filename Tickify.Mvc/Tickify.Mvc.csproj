@@ -25,4 +25,9 @@
     <Folder Include="wwwroot\Uploads\Actors\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Tickify.DataAccess\Tickify.DataAccess.csproj" />
+    <ProjectReference Include="..\Tickify.Entities\Tickify.Entities.csproj" />
+  </ItemGroup>
+
 </Project>

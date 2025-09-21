@@ -1,4 +1,4 @@
-﻿namespace Tickify.Mvc.Abstractions.Consts;
+﻿namespace Tickify.Entities.Data;
 public enum MovieCategory
 {
 	Action=1,

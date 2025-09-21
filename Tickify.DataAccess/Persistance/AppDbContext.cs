@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
-namespace Tickify.Mvc.Persistance;
+using Tickify.Entities.Models;
+
+namespace Tickify.DataAccess.Persistance;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbContext<ApplicationUser>(options)
 {

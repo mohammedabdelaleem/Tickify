@@ -1,4 +1,6 @@
-﻿namespace Tickify.Mvc.Persistance.EntitiesConfigurations
+﻿
+
+namespace Tickify.Mvc.Persistance.EntitiesConfigurations
 {
 	public class MovieConfigurations : IEntityTypeConfiguration<Movie>
 	{

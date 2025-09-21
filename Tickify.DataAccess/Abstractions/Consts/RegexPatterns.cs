@@ -1,4 +1,4 @@
-﻿namespace Tickify.MVC.Abstractions.Consts;
+﻿namespace Tickify.DataAccess.Abstractions.Consts;
 
 public static class RegexPatterns
 {

@@ -1,4 +1,5 @@
-﻿using Tickify.Mvc.Models;
+﻿
+
 
 namespace Tickify.Mvc.Persistance.EntitiesConfigurations;
 

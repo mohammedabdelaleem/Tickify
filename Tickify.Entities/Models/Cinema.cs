@@ -1,4 +1,4 @@
-﻿namespace Tickify.Mvc.Models;
+﻿namespace Tickify.Entities.Models;
 
 public class Cinema
 {

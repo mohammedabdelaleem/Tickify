@@ -1,5 +1,6 @@
-﻿
-namespace Tickify.Mvc.Models;
+﻿using Tickify.Entities.Data; // circular ref
+
+namespace Tickify.Entities.Models;
 
 public class Movie
 {
