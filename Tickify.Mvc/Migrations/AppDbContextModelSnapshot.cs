@@ -488,6 +488,9 @@ namespace Tickify.Mvc.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Location")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Logo")
                         .HasColumnType("nvarchar(max)");
 
@@ -503,6 +506,7 @@ namespace Tickify.Mvc.Migrations
                         {
                             Id = 1,
                             Description = "A modern cinema located in the heart of the city with IMAX and 4DX halls.",
+                            Location = "Downtown, New York",
                             Logo = "/uploads/cinemas/download.jpeg",
                             Name = "Cineplex Downtown"
                         },
@@ -510,6 +514,7 @@ namespace Tickify.Mvc.Migrations
                         {
                             Id = 2,
                             Description = "One of the largest cinemas in the country, offering luxury seating and Dolby Atmos sound.",
+                            Location = "Central Square, Los Angeles",
                             Logo = "/uploads/cinemas/download (1).jpeg",
                             Name = "Grand Movie House"
                         },
@@ -517,6 +522,7 @@ namespace Tickify.Mvc.Migrations
                         {
                             Id = 3,
                             Description = "An open-air cinema offering a unique experience under the stars.",
+                            Location = "Beachfront, Miami",
                             Logo = "/uploads/cinemas/download (2).jpeg",
                             Name = "Sunset Cinemas"
                         },
@@ -524,6 +530,7 @@ namespace Tickify.Mvc.Migrations
                         {
                             Id = 4,
                             Description = "A multiplex with 10 screens showing the latest blockbusters.",
+                            Location = "Mall Avenue, Chicago",
                             Logo = "/uploads/cinemas/mall.jpg",
                             Name = "Galaxy Multiplex"
                         },
@@ -531,6 +538,7 @@ namespace Tickify.Mvc.Migrations
                         {
                             Id = 5,
                             Description = "A vintage-style cinema focusing on classic films and indie productions.",
+                            Location = "Old Town, Boston",
                             Logo = "/uploads/cinemas/download (3).jpeg",
                             Name = "Retro Classic Theatre"
                         });

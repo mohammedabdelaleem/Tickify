@@ -1,8 +1,98 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HomeVm
+@{
+    ViewData["Title"] = "Tickify - Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Hero Section -->
+<section class="hero text-center text-light py-5" style="background: url('/images/banner-cinema.jpg') center/cover no-repeat; min-height: 60vh;">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Welcome to Tickify 🎟️</h1>
+        <p class="lead">Book movie tickets, explore cinemas, and discover your favorite stars.</p>
+        <a href="@Url.Action("NowShowing", "Movies")" class="btn btn-danger btn-lg mt-3">Browse Movies</a>
+    </div>
+</section>
+
+<!-- Movies Section -->
+<section class="py-5 bg-dark text-light">
+    <div class="container">
+        <h2 class="mb-4 text-danger">🎬 Now Showing</h2>
+        <div class="row g-4">
+            @foreach (var movie in Model.Movies.Take(6))
+            {
+                <div class="col-md-4 col-lg-3">
+                    <div class="card bg-black text-light h-100 shadow-sm border-0">
+                        <img src="@movie.ImagePath" class="card-img-top" alt="@movie.Name" style="height: 300px; object-fit: cover;" />
+                        <div class="card-body">
+                            <h5 class="card-title">@movie.Name</h5>
+                            <p class="card-text"><small>@movie.Category</small></p>
+                            <a href="@Url.Action("Details","Movies", new { id = movie.Id })" class="btn btn-danger w-100">Book Ticket</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Actors Section -->
+<section class="py-5 bg-black text-light">
+    <div class="container">
+        <h2 class="mb-4 text-danger">👨‍🎤 Featured Actors</h2>
+        <div class="row g-4 text-center">
+            @foreach (var actor in Model.Actors.Take(6))
+            {
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="card bg-dark border-0 text-light">
+                        <img src="@actor.ImagePath" class="rounded-circle mx-auto mt-3" style="width:120px;height:120px;object-fit:cover;" />
+                        <div class="card-body">
+                            <h6>@actor.FullName</h6>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Producers Section -->
+<section class="py-5 bg-dark text-light">
+    <div class="container">
+        <h2 class="mb-4 text-danger">🎥 Top Producers</h2>
+        <div class="row g-4">
+            @foreach (var producer in Model.Producers.Take(4))
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="card bg-black text-light h-100 border-0 shadow-sm">
+                        <img src="@producer.ImagePath" class="card-img-top" alt="@producer.FullName" style="height:200px;object-fit:cover;" />
+                        <div class="card-body">
+                            <h5 class="card-title">@producer.FullName</h5>
+                            <p class="card-text">@producer.Bio</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Cinemas Section -->
+<section class="py-5 bg-black text-light">
+    <div class="container">
+        <h2 class="mb-4 text-danger">🏛️ Available Cinemas</h2>
+        <div class="row g-4">
+            @foreach (var cinema in Model.Cinemas.Take(4))
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="card bg-dark text-light h-100 border-0 shadow-sm">
+                        <img src="@cinema.Logo" class="card-img-top" alt="@cinema.Name" style="height:200px;object-fit:cover;" />
+                        <div class="card-body">
+                            <h5 class="card-title">@cinema.Name</h5>
+                            <p class="card-text">@cinema.Description</p>
+                            <p class="text-muted"><small>@cinema.Location</small></p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

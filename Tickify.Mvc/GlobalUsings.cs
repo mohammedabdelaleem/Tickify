@@ -10,7 +10,7 @@ global using Tickify.MVC.Abstractions.Consts;
 global using Tickify.MVC.Models;
 global using Tickify.MVC.Services;
 global using Tickify.Mvc.Persistance;
-
+global using Tickify.Mvc.ViewModels;
 global using Mapster;
 global using MapsterMapper;
 global using System.Text.Json;
