@@ -353,6 +353,128 @@ namespace Tickify.Mvc.Migrations
                     b.HasIndex("MovieId");
 
                     b.ToTable("Actors_Movies");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ActorId = 1,
+                            MovieId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ActorId = 3,
+                            MovieId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ActorId = 5,
+                            MovieId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ActorId = 2,
+                            MovieId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ActorId = 2,
+                            MovieId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ActorId = 1,
+                            MovieId = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ActorId = 3,
+                            MovieId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ActorId = 5,
+                            MovieId = 2
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ActorId = 3,
+                            MovieId = 3
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ActorId = 1,
+                            MovieId = 3
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ActorId = 2,
+                            MovieId = 3
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ActorId = 5,
+                            MovieId = 3
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ActorId = 4,
+                            MovieId = 4
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ActorId = 3,
+                            MovieId = 4
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ActorId = 1,
+                            MovieId = 4
+                        },
+                        new
+                        {
+                            Id = 16,
+                            ActorId = 2,
+                            MovieId = 4
+                        },
+                        new
+                        {
+                            Id = 17,
+                            ActorId = 5,
+                            MovieId = 5
+                        },
+                        new
+                        {
+                            Id = 18,
+                            ActorId = 1,
+                            MovieId = 5
+                        },
+                        new
+                        {
+                            Id = 19,
+                            ActorId = 3,
+                            MovieId = 5
+                        },
+                        new
+                        {
+                            Id = 20,
+                            ActorId = 4,
+                            MovieId = 5
+                        });
                 });
 
             modelBuilder.Entity("Tickify.Mvc.Models.Cinema", b =>

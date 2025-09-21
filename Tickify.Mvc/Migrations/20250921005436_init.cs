@@ -617,6 +617,33 @@ namespace Tickify.Mvc.Migrations
                     { 5, 1, 1, "The Avengers assemble once more to undo Thanos' actions and restore balance.", new DateTime(2025, 10, 31, 0, 0, 0, 0, DateTimeKind.Unspecified), "/uploads/movies/download (3).jpeg", "Avengers: Endgame", 15.0, 2, new DateTime(2025, 10, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) }
                 });
 
+            migrationBuilder.InsertData(
+                table: "Actors_Movies",
+                columns: new[] { "Id", "ActorId", "MovieId" },
+                values: new object[,]
+                {
+                    { 1, 1, 1 },
+                    { 2, 3, 1 },
+                    { 3, 5, 1 },
+                    { 4, 2, 1 },
+                    { 5, 2, 2 },
+                    { 6, 1, 2 },
+                    { 7, 3, 2 },
+                    { 8, 5, 2 },
+                    { 9, 3, 3 },
+                    { 10, 1, 3 },
+                    { 11, 2, 3 },
+                    { 12, 5, 3 },
+                    { 13, 4, 4 },
+                    { 14, 3, 4 },
+                    { 15, 1, 4 },
+                    { 16, 2, 4 },
+                    { 17, 5, 5 },
+                    { 18, 1, 5 },
+                    { 19, 3, 5 },
+                    { 20, 4, 5 }
+                });
+
             migrationBuilder.CreateIndex(
                 name: "IX_Actors_CountryId",
                 table: "Actors",
