@@ -6,5 +6,6 @@ global using Microsoft.EntityFrameworkCore.Metadata.Builders;
 global using System.Text.Json;
 global using System.Reflection;
 global using Tickify.DataAccess.Persistance;
-
+global using Tickify.Entities.Repositories;
 global using Tickify.Entities.Data;
+

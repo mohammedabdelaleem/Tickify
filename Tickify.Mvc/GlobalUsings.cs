@@ -14,4 +14,5 @@ global using Microsoft.AspNetCore.Authentication.Cookies;
 global using System.Reflection;
 
 global using Tickify.DataAccess.Persistance;
-
+global using Tickify.DataAccess.Implementations;
+global using Tickify.Entities.Repositories;

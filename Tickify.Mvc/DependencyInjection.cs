@@ -1,5 +1,4 @@
 ﻿
-using Microsoft.AspNetCore.Authorization;
 
 namespace Tickify.Mvc;
 
@@ -29,9 +28,9 @@ public static class DependencyInjection
 
 		#region Adding Custome Services
 		services.AddTransient<IEmailService, EmailService>();
-
 		services.AddScoped<IFileService, FileService>();
-		
+		services.AddScoped<IUnitIfWork, UnitOfWork>();
+
 		#endregion
 
 
