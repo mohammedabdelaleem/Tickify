@@ -1,5 +1,5 @@
 ﻿
-namespace Tickify.Mvc.Persistance.EntitiesConfigurations;
+namespace Tickify.DataAccess.Persistance.EntitiesConfigurations;
 
 public class ActorMovieConfigurations : IEntityTypeConfiguration<Actor_Movie>
 {

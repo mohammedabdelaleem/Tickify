@@ -8,15 +8,15 @@ namespace Tickify.Entities.Repositories
         // context.Categories.ToList();
         // context.Categories.Include("Products").ToList();
         // context.Categories.Where(c=>c.Id==id).ToList();
-        Task< IEnumerable<T>> GetAll(Expression<Func<T,bool>>? predicate =null, string? include=null, int?size=null, CancellationToken cancellationToken = default);
+        Task< IEnumerable<T>> GetAllAsync(Expression<Func<T,bool>>? predicate =null, string? include=null, int?size=null, CancellationToken cancellationToken = default);
 
 
 		// context.Categories.ToSingleOrDefault();
 		// context.Categories.Include("Products").ToSingleOrDefault();
 		// context.Categories.Where(c=>c.Id==id).ToSingleOrDefault();
-		Task<T?> Get(Expression<Func<T, bool>>? predicate = null, string? include = null, CancellationToken cancellationToken = default);
+		Task<T?> GetAsync(Expression<Func<T, bool>>? predicate = null, string? include = null, CancellationToken cancellationToken = default);
 
-        void Add(T entity, CancellationToken cancellationToken = default);
+		Task SaveAsync(T entity,string userId="xxx", CancellationToken cancellationToken = default);
 
         void Remove(T entity);
         void RemoveRange(IEnumerable<T> entities);

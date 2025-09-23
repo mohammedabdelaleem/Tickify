@@ -1,4 +1,4 @@
-﻿namespace Tickify.Mvc.Persistance.EntitiesConfigurations
+﻿namespace Tickify.DataAccess.Persistance.EntitiesConfigurations
 {
 	public class CinemaConfigurations : IEntityTypeConfiguration<Cinema>
 	{
@@ -9,43 +9,59 @@
 				{
 					Id = 1,
 					Name = "Cineplex Downtown",
-					Logo = "/uploads/cinemas/download.jpeg",
+					Logo = "download.jpeg",
 					Description = "A modern cinema located in the heart of the city with IMAX and 4DX halls.",
-					Location = "Downtown, New York"
+					Location = "Downtown, New York",
+					CreatedBy = "admin",
+					UpdateddBy = null,
+					CreatedDate =  new DateTime(2025, 9, 23)
 				},
 				new Cinema
 				{
 					Id = 2,
 					Name = "Grand Movie House",
-					Logo = "/uploads/cinemas/download (1).jpeg",
+					Logo = "download (1).jpeg",
 					Description = "One of the largest cinemas in the country, offering luxury seating and Dolby Atmos sound.",
-					Location = "Central Square, Los Angeles"
+					Location = "Central Square, Los Angeles",
+					CreatedBy = "admin",
+					UpdateddBy = null,
+					CreatedDate =  new DateTime(2025, 9, 23)
 				},
 				new Cinema
 				{
 					Id = 3,
 					Name = "Sunset Cinemas",
-					Logo = "/uploads/cinemas/download (2).jpeg",
+					Logo = "download (2).jpeg",
 					Description = "An open-air cinema offering a unique experience under the stars.",
-					Location = "Beachfront, Miami"
+					Location = "Beachfront, Miami",
+					CreatedBy = "admin",
+					UpdateddBy = null,
+					CreatedDate =  new DateTime(2025, 9, 23)
 				},
 				new Cinema
 				{
 					Id = 4,
 					Name = "Galaxy Multiplex",
-					Logo = "/uploads/cinemas/mall.jpg",
+					Logo = "mall.jpg",
 					Description = "A multiplex with 10 screens showing the latest blockbusters.",
-					Location = "Mall Avenue, Chicago"
+					Location = "Mall Avenue, Chicago",
+					CreatedBy = "admin",
+					UpdateddBy = null,
+					CreatedDate =  new DateTime(2025, 9, 23)
 				},
 				new Cinema
 				{
 					Id = 5,
 					Name = "Retro Classic Theatre",
-					Logo = "/uploads/cinemas/download (3).jpeg",
+					Logo = "download (3).jpeg",
 					Description = "A vintage-style cinema focusing on classic films and indie productions.",
-					Location = "Old Town, Boston"
+					Location = "Old Town, Boston",
+					CreatedBy = "admin",
+					UpdateddBy = null,
+					CreatedDate =  new DateTime(2025, 9, 23)
 				}
 			);
 		}
+
 	}
 }

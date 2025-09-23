@@ -1,8 +1,9 @@
-﻿using System.Linq.Expressions;
+﻿using Mapster;
+using System.Linq.Expressions;
 
 namespace Tickify.DataAccess.Implementations;
 
-	public class GenericRepository<T> : IGenericRepository<T> where T : class
+	public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity
 {
 	private readonly AppDbContext context;
 	private DbSet<T> dbSet;
@@ -12,12 +13,32 @@ namespace Tickify.DataAccess.Implementations;
 		dbSet = context.Set<T>();
 	}
 
-	public void Add(T entity, CancellationToken cancellationToken = default)
+	public async Task SaveAsync(T entity, string userId = "xxx",CancellationToken cancellationToken = default)
 	{
-		dbSet.AddAsync(entity, cancellationToken);
+		if (entity.Id == 0)
+		{
+			entity.CreatedDate= DateTime.UtcNow;
+			entity.CreatedBy = userId;
+			await dbSet.AddAsync(entity, cancellationToken);
+		}
+		else
+		{
+			var entityDb = await dbSet.FirstOrDefaultAsync(x => x.Id == entity.Id, cancellationToken);
+
+			if (entityDb == null)
+				throw new InvalidOperationException($"Entity with Id {entity.Id} not found.");
+
+			entity.Adapt(entityDb);
+
+			entity.UpdatedDate = DateTime.UtcNow;
+			entity.UpdateddBy = userId;
+
+			//dbSet.Update(entityDb);
+		}
 	}
 
-	public async Task<IEnumerable<T>> GetAll(Expression<Func<T, bool>>? predicate = null, string? include = null, int? size=null ,CancellationToken cancellationToken=default)
+
+	public async Task<IEnumerable<T>> GetAllAsync(Expression<Func<T, bool>>? predicate = null, string? include = null, int? size=null ,CancellationToken cancellationToken=default)
 	{
 		IQueryable<T> query = dbSet.AsQueryable();
 
@@ -39,7 +60,7 @@ namespace Tickify.DataAccess.Implementations;
 		return await( size== null ? query.ToListAsync(cancellationToken) : query.Take(size.Value).ToListAsync(cancellationToken));
 	}
 
-	public async Task<T?> Get(Expression<Func<T, bool>>? predicate = null, string? include = null, CancellationToken cancellationToken = default)
+	public async Task<T?> GetAsync(Expression<Func<T, bool>>? predicate = null, string? include = null, CancellationToken cancellationToken = default)
 	{
 		IQueryable<T> query = dbSet.AsQueryable();
 
@@ -68,4 +89,6 @@ namespace Tickify.DataAccess.Implementations;
 	{
 		dbSet.RemoveRange(entities);
 	}
+
+	
 }

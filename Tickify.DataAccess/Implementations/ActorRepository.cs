@@ -12,12 +12,6 @@ namespace Tickify.DataAccess.Implementations
 			this.context = context;
 		}
 
-		public void Update(Actor actor, CancellationToken cancellationToken = default)
-		{
-			var actorDb = Get(x => x.Id == actor.Id, cancellationToken: cancellationToken);
-			actor.Adapt(actorDb);
-		}
-
 
 	}
 }

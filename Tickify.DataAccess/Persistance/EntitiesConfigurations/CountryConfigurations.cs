@@ -1,6 +1,6 @@
 ﻿
 
-namespace Tickify.Mvc.Persistance.EntitiesConfigurations;
+namespace Tickify.DataAccess.Persistance.EntitiesConfigurations;
 
 public class CountryConfigurations : IEntityTypeConfiguration<Country>
 {

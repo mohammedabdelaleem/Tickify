@@ -1,8 +1,8 @@
 ﻿namespace Tickify.Entities.Models;
 
-public class Producer
+public class Producer : BaseEntity
 {
-	public int Id { get; set; }
+	//public int Id { get; set; }
 	public string FullName { get; set; }
 	public string Bio { get; set; }
 	public string ImagePath { get; set; }

@@ -1,6 +1,6 @@
 ﻿
 
-namespace Tickify.Mvc.Persistance.EntitiesConfigurations
+namespace Tickify.DataAccess.Persistance.EntitiesConfigurations
 {
 	public class MovieConfigurations : IEntityTypeConfiguration<Movie>
 	{
@@ -16,9 +16,12 @@ namespace Tickify.Mvc.Persistance.EntitiesConfigurations
 					EndDate = new DateTime(2025, 6, 30),
 					Price = 12.5,
 					Category = MovieCategory.ScienceFiction,
-					ImagePath = "/uploads/movies/download (4).jpeg",
-					CinemaId = 1,       // belongs to IMAX
-					ProducerId = 1      // Christopher Nolan
+					ImagePath = "download (4).jpeg",
+					CinemaId = 1,
+					ProducerId = 1,
+					CreatedBy = "admin",
+					UpdateddBy = null,
+					CreatedDate =  new DateTime(2025, 9, 23)
 				},
 				new Movie
 				{
@@ -29,9 +32,12 @@ namespace Tickify.Mvc.Persistance.EntitiesConfigurations
 					EndDate = new DateTime(2025, 7, 31),
 					Price = 10.0,
 					Category = MovieCategory.Action,
-					ImagePath = "/uploads/movies/download.jpeg",
-					CinemaId = 1,       // IMAX
-					ProducerId = 1      // Christopher Nolan
+					ImagePath = "download.jpeg",
+					CinemaId = 1,
+					ProducerId = 1,
+					CreatedBy = "admin",
+					UpdateddBy = null,
+					CreatedDate =  new DateTime(2025, 9, 23)
 				},
 				new Movie
 				{
@@ -42,9 +48,12 @@ namespace Tickify.Mvc.Persistance.EntitiesConfigurations
 					EndDate = new DateTime(2025, 8, 31),
 					Price = 9.5,
 					Category = MovieCategory.Musical,
-					ImagePath = "/uploads/movies/download (1).jpeg",
-					CinemaId = 2,       // City Cinema
-					ProducerId = 2      // Damien Chazelle (if you want real one, or keep Feige)
+					ImagePath = "download (1).jpeg",
+					CinemaId = 2,
+					ProducerId = 2,
+					CreatedBy = "admin",
+					UpdateddBy = null,
+					CreatedDate =  new DateTime(2025, 9, 23)
 				},
 				new Movie
 				{
@@ -55,9 +64,12 @@ namespace Tickify.Mvc.Persistance.EntitiesConfigurations
 					EndDate = new DateTime(2025, 9, 30),
 					Price = 11.0,
 					Category = MovieCategory.Drama,
-					ImagePath = "/uploads/movies/download (2).jpeg",
-					CinemaId = 2,       // City Cinema
-					ProducerId = 2
+					ImagePath = "download (2).jpeg",
+					CinemaId = 2,
+					ProducerId = 2,
+					CreatedBy = "admin",
+					UpdateddBy = null,
+					CreatedDate =  new DateTime(2025, 9, 23)
 				},
 				new Movie
 				{
@@ -68,11 +80,15 @@ namespace Tickify.Mvc.Persistance.EntitiesConfigurations
 					EndDate = new DateTime(2025, 10, 31),
 					Price = 15.0,
 					Category = MovieCategory.Action,
-					ImagePath = "/uploads/movies/download (3).jpeg",
-					CinemaId = 1,       // IMAX
-					ProducerId = 2      // Kevin Feige
+					ImagePath = "download (3).jpeg",
+					CinemaId = 1,
+					ProducerId = 2,
+					CreatedBy = "admin",
+					UpdateddBy = null,
+					CreatedDate =  new DateTime(2025, 9, 23)
 				}
 			);
 		}
+
 	}
 }

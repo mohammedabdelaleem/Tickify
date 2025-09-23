@@ -1,9 +1,9 @@
 ﻿
 namespace Tickify.Entities.Models;
 
-public class Actor
+public class Actor : BaseEntity
 {
-	public int Id { get; set; }
+	//public int Id { get; set; }
 
 	[Required]
 	[Display(Name ="Full Name")]

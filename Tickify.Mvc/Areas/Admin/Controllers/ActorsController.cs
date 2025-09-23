@@ -10,7 +10,7 @@ public class ActorsController(IUnitIfWork unitIfWork) : Controller
 
 	public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
 	{
-		var result = await _unitIfWork.Actor.GetAll(cancellationToken: cancellationToken);
+		var result = await _unitIfWork.Actor.GetAllAsync(cancellationToken: cancellationToken);
 		return View(result);
 	}
 }

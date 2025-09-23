@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Tickify.Mvc.Persistance;
+using Tickify.DataAccess.Persistance;
 
 #nullable disable
 
@@ -171,99 +171,7 @@ namespace Tickify.Mvc.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Tickify.MVC.Models.ApplicationUser", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<int>("AccessFailedCount")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<bool>("EmailConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("FullName")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<bool>("IsDisabled")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LockoutEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset?>("LockoutEnd")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("NormalizedEmail")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("NormalizedUserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PhoneNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("PhoneNumberConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("SecurityStamp")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("TwoFactorEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("UserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedEmail")
-                        .HasDatabaseName("EmailIndex");
-
-                    b.HasIndex("NormalizedUserName")
-                        .IsUnique()
-                        .HasDatabaseName("UserNameIndex")
-                        .HasFilter("[NormalizedUserName] IS NOT NULL");
-
-                    b.ToTable("AspNetUsers", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "01978f6e-267c-7c96-b179-d2e08d73f69b",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "01078f6e-267c-7c96-b179-d2e127b3bb2c",
-                            Email = "admin@tickify.com",
-                            EmailConfirmed = true,
-                            FullName = "tickify admin",
-                            IsDisabled = false,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "ADMIN@TICKIFY.COM",
-                            NormalizedUserName = "ADMIN@TICKIFY.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "35744942C16C49B9B2300A03094FAF85",
-                            TwoFactorEnabled = false,
-                            UserName = "admin@tickify.com"
-                        });
-                });
-
-            modelBuilder.Entity("Tickify.Mvc.Models.Actor", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Actor", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -272,15 +180,31 @@ namespace Tickify.Mvc.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Bio")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("CountryId")
                         .HasColumnType("int");
 
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("FullName")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdateddBy")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -295,44 +219,54 @@ namespace Tickify.Mvc.Migrations
                             Id = 1,
                             Bio = "American actor and film producer, known for roles in Titanic and Inception.",
                             CountryId = 77,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Leonardo DiCaprio",
-                            ImagePath = "/uploads/actors/leonardo.webp"
+                            ImagePath = "leonardo.webp"
                         },
                         new
                         {
                             Id = 2,
                             Bio = "American actress and singer, famous for Black Widow in the Marvel Cinematic Universe.",
                             CountryId = 77,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Scarlett Johansson",
-                            ImagePath = "/uploads/actors/scarlett.webp"
+                            ImagePath = "scarlett.webp"
                         },
                         new
                         {
                             Id = 3,
                             Bio = "American actor, known for Forrest Gump, Cast Away, and Saving Private Ryan.",
                             CountryId = 77,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Tom Hanks",
-                            ImagePath = "/uploads/actors/tom.webp"
+                            ImagePath = "tom.webp"
                         },
                         new
                         {
                             Id = 4,
                             Bio = "English actress, model, and activist, famous for her role as Hermione Granger in Harry Potter.",
                             CountryId = 76,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Emma Watson",
-                            ImagePath = "/uploads/actors/emma.jpeg"
+                            ImagePath = "emma.jpeg"
                         },
                         new
                         {
                             Id = 5,
                             Bio = "English actor, famous for The Dark Knight trilogy and American Psycho.",
                             CountryId = 76,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Christian Bale",
-                            ImagePath = "/uploads/actors/bale.jpeg"
+                            ImagePath = "bale.jpeg"
                         });
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Actor_Movie", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Actor_Movie", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -477,7 +411,100 @@ namespace Tickify.Mvc.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Cinema", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.ApplicationUser", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsDisabled")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "01978f6e-267c-7c96-b179-d2e08d73f69b",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "01078f6e-267c-7c96-b179-d2e127b3bb2c",
+                            Email = "admin@tickify.com",
+                            EmailConfirmed = true,
+                            FullName = "tickify admin",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@TICKIFY.COM",
+                            NormalizedUserName = "ADMIN@TICKIFY.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "35744942C16C49B9B2300A03094FAF85",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@tickify.com"
+                        });
+                });
+
+            modelBuilder.Entity("Tickify.Entities.Models.Cinema", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -485,16 +512,33 @@ namespace Tickify.Mvc.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Description")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Location")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Logo")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdateddBy")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -505,46 +549,56 @@ namespace Tickify.Mvc.Migrations
                         new
                         {
                             Id = 1,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "A modern cinema located in the heart of the city with IMAX and 4DX halls.",
                             Location = "Downtown, New York",
-                            Logo = "/uploads/cinemas/download.jpeg",
+                            Logo = "download.jpeg",
                             Name = "Cineplex Downtown"
                         },
                         new
                         {
                             Id = 2,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "One of the largest cinemas in the country, offering luxury seating and Dolby Atmos sound.",
                             Location = "Central Square, Los Angeles",
-                            Logo = "/uploads/cinemas/download (1).jpeg",
+                            Logo = "download (1).jpeg",
                             Name = "Grand Movie House"
                         },
                         new
                         {
                             Id = 3,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "An open-air cinema offering a unique experience under the stars.",
                             Location = "Beachfront, Miami",
-                            Logo = "/uploads/cinemas/download (2).jpeg",
+                            Logo = "download (2).jpeg",
                             Name = "Sunset Cinemas"
                         },
                         new
                         {
                             Id = 4,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "A multiplex with 10 screens showing the latest blockbusters.",
                             Location = "Mall Avenue, Chicago",
-                            Logo = "/uploads/cinemas/mall.jpg",
+                            Logo = "mall.jpg",
                             Name = "Galaxy Multiplex"
                         },
                         new
                         {
                             Id = 5,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "A vintage-style cinema focusing on classic films and indie productions.",
                             Location = "Old Town, Boston",
-                            Logo = "/uploads/cinemas/download (3).jpeg",
+                            Logo = "download (3).jpeg",
                             Name = "Retro Classic Theatre"
                         });
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Country", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Country", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -553,6 +607,7 @@ namespace Tickify.Mvc.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -1807,7 +1862,7 @@ namespace Tickify.Mvc.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Movie", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Movie", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1821,16 +1876,26 @@ namespace Tickify.Mvc.Migrations
                     b.Property<int>("CinemaId")
                         .HasColumnType("int");
 
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Description")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("ImagePath")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<double>("Price")
@@ -1841,6 +1906,12 @@ namespace Tickify.Mvc.Migrations
 
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdateddBy")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -1856,9 +1927,11 @@ namespace Tickify.Mvc.Migrations
                             Id = 1,
                             Category = 14,
                             CinemaId = 1,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "A skilled thief is given a chance at redemption if he can successfully perform inception.",
                             EndDate = new DateTime(2025, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ImagePath = "/uploads/movies/download (4).jpeg",
+                            ImagePath = "download (4).jpeg",
                             Name = "Inception",
                             Price = 12.5,
                             ProducerId = 1,
@@ -1869,9 +1942,11 @@ namespace Tickify.Mvc.Migrations
                             Id = 2,
                             Category = 1,
                             CinemaId = 1,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Batman faces the Joker, a criminal mastermind who plunges Gotham into chaos.",
                             EndDate = new DateTime(2025, 7, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ImagePath = "/uploads/movies/download.jpeg",
+                            ImagePath = "download.jpeg",
                             Name = "The Dark Knight",
                             Price = 10.0,
                             ProducerId = 1,
@@ -1882,9 +1957,11 @@ namespace Tickify.Mvc.Migrations
                             Id = 3,
                             Category = 11,
                             CinemaId = 2,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "A jazz musician and an aspiring actress fall in love while pursuing their dreams.",
                             EndDate = new DateTime(2025, 8, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ImagePath = "/uploads/movies/download (1).jpeg",
+                            ImagePath = "download (1).jpeg",
                             Name = "La La Land",
                             Price = 9.5,
                             ProducerId = 2,
@@ -1895,9 +1972,11 @@ namespace Tickify.Mvc.Migrations
                             Id = 4,
                             Category = 7,
                             CinemaId = 2,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "A poor family schemes to become employed by a wealthy household.",
                             EndDate = new DateTime(2025, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ImagePath = "/uploads/movies/download (2).jpeg",
+                            ImagePath = "download (2).jpeg",
                             Name = "Parasite",
                             Price = 11.0,
                             ProducerId = 2,
@@ -1908,9 +1987,11 @@ namespace Tickify.Mvc.Migrations
                             Id = 5,
                             Category = 1,
                             CinemaId = 1,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "The Avengers assemble once more to undo Thanos' actions and restore balance.",
                             EndDate = new DateTime(2025, 10, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ImagePath = "/uploads/movies/download (3).jpeg",
+                            ImagePath = "download (3).jpeg",
                             Name = "Avengers: Endgame",
                             Price = 15.0,
                             ProducerId = 2,
@@ -1918,7 +1999,7 @@ namespace Tickify.Mvc.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Producer", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Producer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1927,15 +2008,31 @@ namespace Tickify.Mvc.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Bio")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("CountryId")
                         .HasColumnType("int");
 
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("FullName")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdateddBy")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -1950,44 +2047,54 @@ namespace Tickify.Mvc.Migrations
                             Id = 1,
                             Bio = "British-American filmmaker known for his cerebral, often nonlinear storytelling.",
                             CountryId = 76,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Christopher Nolan",
-                            ImagePath = "/images/producers/images.webp"
+                            ImagePath = "images.webp"
                         },
                         new
                         {
                             Id = 2,
                             Bio = "One of the most successful directors and producers in film history.",
                             CountryId = 77,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Steven Spielberg",
-                            ImagePath = "/images/producers/images (1).webp"
+                            ImagePath = "images (1).webp"
                         },
                         new
                         {
                             Id = 3,
                             Bio = "American filmmaker known for stylized storytelling and dialogue-driven films.",
                             CountryId = 77,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Quentin Tarantino",
-                            ImagePath = "/images/producers/images (2).webp"
+                            ImagePath = "images (2).webp"
                         },
                         new
                         {
                             Id = 4,
                             Bio = "American film producer and president of Lucasfilm, known for producing Star Wars films.",
                             CountryId = 77,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Kathleen Kennedy",
-                            ImagePath = "/images/producers/images (3).webp"
+                            ImagePath = "images (3).webp"
                         },
                         new
                         {
                             Id = 5,
                             Bio = "Mexican filmmaker, author, and actor, known for fantasy and horror films.",
                             CountryId = 142,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Guillermo del Toro",
-                            ImagePath = "/images/producers/licensed-image.webp"
+                            ImagePath = "licensed-image.webp"
                         });
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.ApplicationRole", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.ApplicationRole", b =>
                 {
                     b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityRole");
 
@@ -2031,7 +2138,7 @@ namespace Tickify.Mvc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("Tickify.MVC.Models.ApplicationUser", null)
+                    b.HasOne("Tickify.Entities.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -2040,7 +2147,7 @@ namespace Tickify.Mvc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("Tickify.MVC.Models.ApplicationUser", null)
+                    b.HasOne("Tickify.Entities.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -2055,7 +2162,7 @@ namespace Tickify.Mvc.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Tickify.MVC.Models.ApplicationUser", null)
+                    b.HasOne("Tickify.Entities.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -2064,16 +2171,16 @@ namespace Tickify.Mvc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("Tickify.MVC.Models.ApplicationUser", null)
+                    b.HasOne("Tickify.Entities.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Actor", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Actor", b =>
                 {
-                    b.HasOne("Tickify.Mvc.Models.Country", "Country")
+                    b.HasOne("Tickify.Entities.Models.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2082,15 +2189,15 @@ namespace Tickify.Mvc.Migrations
                     b.Navigation("Country");
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Actor_Movie", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Actor_Movie", b =>
                 {
-                    b.HasOne("Tickify.Mvc.Models.Actor", "Actor")
+                    b.HasOne("Tickify.Entities.Models.Actor", "Actor")
                         .WithMany("Actors_Movies")
                         .HasForeignKey("ActorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Tickify.Mvc.Models.Movie", "Movie")
+                    b.HasOne("Tickify.Entities.Models.Movie", "Movie")
                         .WithMany("Actors_Movies")
                         .HasForeignKey("MovieId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2101,15 +2208,15 @@ namespace Tickify.Mvc.Migrations
                     b.Navigation("Movie");
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Movie", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Movie", b =>
                 {
-                    b.HasOne("Tickify.Mvc.Models.Cinema", "Cinema")
+                    b.HasOne("Tickify.Entities.Models.Cinema", "Cinema")
                         .WithMany("Movies")
                         .HasForeignKey("CinemaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Tickify.Mvc.Models.Producer", "Producer")
+                    b.HasOne("Tickify.Entities.Models.Producer", "Producer")
                         .WithMany("Movies")
                         .HasForeignKey("ProducerId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2120,9 +2227,9 @@ namespace Tickify.Mvc.Migrations
                     b.Navigation("Producer");
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Producer", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Producer", b =>
                 {
-                    b.HasOne("Tickify.Mvc.Models.Country", "Country")
+                    b.HasOne("Tickify.Entities.Models.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2131,22 +2238,22 @@ namespace Tickify.Mvc.Migrations
                     b.Navigation("Country");
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Actor", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Actor", b =>
                 {
                     b.Navigation("Actors_Movies");
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Cinema", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Cinema", b =>
                 {
                     b.Navigation("Movies");
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Movie", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Movie", b =>
                 {
                     b.Navigation("Actors_Movies");
                 });
 
-            modelBuilder.Entity("Tickify.Mvc.Models.Producer", b =>
+            modelBuilder.Entity("Tickify.Entities.Models.Producer", b =>
                 {
                     b.Navigation("Movies");
                 });
