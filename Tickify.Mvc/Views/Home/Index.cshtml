@@ -21,7 +21,7 @@
             {
                 <div class="col-md-4 col-lg-3">
                     <div class="card bg-black text-light h-100 shadow-sm border-0">
-                        <img src="@movie.ImagePath" class="card-img-top" alt="@movie.Name" style="height: 300px; object-fit: cover;" />
+                        <img src="/Uploads/movies/@movie.ImagePath" class="card-img-top" alt="@movie.Name" style="height: 300px; object-fit: cover;" />
                         <div class="card-body">
                             <h5 class="card-title">@movie.Name</h5>
                             <p class="card-text"><small>@movie.Category</small></p>
@@ -43,7 +43,7 @@
             {
                 <div class="col-6 col-md-4 col-lg-2">
                     <div class="card bg-dark border-0 text-light">
-                        <img src="@actor.ImagePath" class="rounded-circle mx-auto mt-3" style="width:120px;height:120px;object-fit:cover;" />
+                        <img src="/Uploads/actors/@actor.ImagePath" class="rounded-circle mx-auto mt-3" style="width:120px;height:120px;object-fit:cover;" />
                         <div class="card-body">
                             <h6>@actor.FullName</h6>
                         </div>
@@ -63,7 +63,7 @@
             {
                 <div class="col-md-6 col-lg-3">
                     <div class="card bg-black text-light h-100 border-0 shadow-sm">
-                        <img src="@producer.ImagePath" class="card-img-top" alt="@producer.FullName" style="height:200px;object-fit:cover;" />
+                        <img src="/Uploads/Producers/@producer.ImagePath" class="card-img-top" alt="@producer.FullName" style="height:200px;object-fit:cover;" />
                         <div class="card-body">
                             <h5 class="card-title">@producer.FullName</h5>
                             <p class="card-text">@producer.Bio</p>
@@ -84,7 +84,7 @@
             {
                 <div class="col-md-6 col-lg-3">
                     <div class="card bg-dark text-light h-100 border-0 shadow-sm">
-                        <img src="@cinema.Logo" class="card-img-top" alt="@cinema.Name" style="height:200px;object-fit:cover;" />
+                        <img src="/Uploads/Cinemas/@cinema.Logo" class="card-img-top" alt="@cinema.Name" style="height:200px;object-fit:cover;" />
                         <div class="card-body">
                             <h5 class="card-title">@cinema.Name</h5>
                             <p class="card-text">@cinema.Description</p>
