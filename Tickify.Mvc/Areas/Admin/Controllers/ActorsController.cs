@@ -1,15 +1,16 @@
-﻿
-
-
-namespace Tickify.Mvc.Areas.Admin.Controllers;
+﻿namespace Tickify.Mvc.Areas.Admin.Controllers;
 
 [Area(DefaultRoles.Admin)]
-[Authorize(Roles = DefaultRoles.Admin)]
+//[Authorize(Roles = DefaultRoles.Admin)]
 
-public class ActorsController : Controller
+public class ActorsController(IUnitIfWork unitIfWork) : Controller
 {
-	public IActionResult Index()
+	private readonly IUnitIfWork _unitIfWork = unitIfWork;
+
+
+	public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
 	{
-		return View();
+		var result = await _unitIfWork.Actor.GetAll(cancellationToken: cancellationToken);
+		return View(result);
 	}
 }
