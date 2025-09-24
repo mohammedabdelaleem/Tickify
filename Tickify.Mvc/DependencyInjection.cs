@@ -101,6 +101,7 @@ public static class DependencyInjection
 		{
 			option.LoginPath = "/Auth/Login";
 			option.AccessDeniedPath = "/Auth/AccessDenied";
+			
 			option.Cookie.Name = "Cookie";
 			option.Cookie.HttpOnly = true;
 			option.ExpireTimeSpan = TimeSpan.FromMinutes(800);

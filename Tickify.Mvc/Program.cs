@@ -11,6 +11,10 @@ if (!app.Environment.IsDevelopment())
 	app.UseHsts();
 }
 
+
+// Handle 404 (page not found)
+app.UseStatusCodePagesWithReExecute("/Home/NotFound");
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 

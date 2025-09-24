@@ -19,6 +19,8 @@ namespace Tickify.Mvc.Controllers
 			return View(vm);
 		}
 
+		public IActionResult NotFound() => View();
+		
 
 	}
 }
