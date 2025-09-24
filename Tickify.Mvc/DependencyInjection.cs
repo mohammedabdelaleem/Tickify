@@ -1,5 +1,7 @@
 ﻿
 
+using Tickify.Mvc.Services;
+
 namespace Tickify.Mvc;
 
 public static class DependencyInjection
@@ -29,6 +31,8 @@ public static class DependencyInjection
 		#region Adding Custome Services
 		services.AddTransient<IEmailService, EmailService>();
 		services.AddScoped<IFileService, FileService>();
+		services.AddScoped<ICountryService, CountryService>();
+
 		services.AddScoped<IUnitIfWork, UnitOfWork>();
 
 		#endregion

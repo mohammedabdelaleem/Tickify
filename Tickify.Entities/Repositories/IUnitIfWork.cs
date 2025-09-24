@@ -1,8 +1,10 @@
-﻿namespace Tickify.Entities.Repositories
+﻿using System.Threading;
+
+namespace Tickify.Entities.Repositories
 {
     public interface IUnitIfWork : IDisposable
     {
         IActorRepository Actor { get; }
-        int Complete(); // save changes
+        Task<int> CompleteAsync(CancellationToken cancellationToken = default); // save changes
     }
 }

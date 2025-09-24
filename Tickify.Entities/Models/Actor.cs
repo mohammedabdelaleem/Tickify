@@ -1,4 +1,6 @@
 ﻿
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+
 namespace Tickify.Entities.Models;
 
 public class Actor : BaseEntity
@@ -13,14 +15,18 @@ public class Actor : BaseEntity
 	[Display(Name = "Biography")]
 	public string Bio { get; set; }
 
-	[Required]
 	[Display(Name = "Image")]
+	[ValidateNever]
 	public string ImagePath { get; set; }
 
 	[Required]
 	[Display(Name = "Country")]
 	public int CountryId { get; set; }
+
+	[ValidateNever]
 	public Country Country { get; set; }
 
+
+	[ValidateNever]
 	public List<Actor_Movie> Actors_Movies { get; set; } = [];
 }

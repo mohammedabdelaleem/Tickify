@@ -1,25 +1,29 @@
 ﻿
+using System.Threading.Tasks;
+
 namespace Tickify.DataAccess.Implementations
 {
-    public class UnitOfWork : IUnitIfWork
+	public class UnitOfWork : IUnitIfWork
     {
         private readonly AppDbContext context;
 
-public IActorRepository Actor{ get; set; }
+        public IActorRepository Actor{ get; set; }
 
         public UnitOfWork(AppDbContext context)
         {
             this.context = context;
 			Actor = new ActorRepository(context);
         }
-        public int Complete()
+        public async Task<int> CompleteAsync(CancellationToken cancellationToken=default)
         {
-           return context.SaveChanges();
+           return await context.SaveChangesAsync(cancellationToken);
         }
 
         public void Dispose()
         {
              context.Dispose();
         }
-    }
+
+		
+	}
 }
