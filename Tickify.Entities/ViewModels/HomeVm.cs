@@ -2,8 +2,8 @@
 
 public class HomeVm
 {
-	public List<Movie> Movies { get; set; } = [];
-	public List<Actor> Actors { get; set; } = [];
-	public List<Producer> Producers { get; set; } = [];
-	public List<Cinema> Cinemas { get; set; } = [];
+	public IEnumerable<Movie> Movies { get; set; } = [];
+	public IEnumerable<Actor> Actors { get; set; } = [];
+	public IEnumerable<Producer> Producers { get; set; } = [];
+	public IEnumerable<Cinema> Cinemas { get; set; } = [];
 }

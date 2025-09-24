@@ -1,0 +1,74 @@
+﻿@model Actor
+
+@{
+    ViewData["Title"] = "Actor Details";
+}
+
+<div class="card shadow-sm rounded mt-4">
+    <div class="row g-0">
+
+        <div class="col-md-4 d-flex align-items-center justify-content-center p-3">
+            <img src="@(Url.Content($"~/Uploads/actors/{Model.ImagePath ?? "placeholder.png"}"))"
+            alt="@Model.FullName"
+            class="img-fluid rounded"
+            style="max-width:100%; max-height:320px; object-fit:cover;" />
+        </div>
+
+        <div class="col-md-8">
+            <div class="card-body">
+                <h2 class="card-title mb-1">@Model.FullName</h2>
+                <p class="text-muted mb-3">@Model.Bio</p>
+
+                <dl class="row">
+                    <dt class="col-sm-4">Country</dt>
+                    <dd class="col-sm-8">@(Model.Country?.Name ?? "N/A")</dd>
+                </dl>
+
+                <!-- Show audit fields only if user is admin -->
+                @if (User.IsInRole("Admin"))
+                {
+                    <hr />
+                    <h5 class="mb-3">Audit Information</h5>
+                    <dl class="row">
+                        <dt class="col-sm-4">Created By</dt>
+                        <dd class="col-sm-8">@Model.CreatedBy ?? "N/A"</dd>
+
+                        <dt class="col-sm-4">Created Date</dt>
+                        <dd class="col-sm-8">
+                            @(Model.CreatedDate != default(DateTime)
+                                        ? Model.CreatedDate.ToString("yyyy-MM-dd HH:mm")
+                                        : "N/A")
+                        </dd>
+
+                        <dt class="col-sm-4">Updated By</dt>
+                        <dd class="col-sm-8">@Model.UpdateddBy ?? "N/A"</dd>
+
+                        <dt class="col-sm-4">Updated Date</dt>
+                        <dd class="col-sm-8">
+                            @(Model.UpdatedDate?.ToString("yyyy-MM-dd HH:mm") ?? "N/A")
+                        </dd>
+                    </dl>
+                }
+
+                <hr />
+
+                @if(User.IsInRole("Admin"))
+                {
+                    <div class="d-flex gap-2">
+                        <a asp-action="Index" asp-area="Admin" class="btn btn-outline-secondary">← Back</a>
+                        <a asp-action="Edit" asp-area="Admin" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+                        <a asp-action="Delete" asp-area="Admin" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex gap-2">
+                        <a asp-action="Index" asp-controller="Home" class="btn btn-outline-secondary">← Home</a>
+                        <a asp-action="Movies" asp-route-id="@Model.Id" class="btn btn-primary">Movies</a>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

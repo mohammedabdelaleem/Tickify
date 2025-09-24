@@ -1,4 +1,4 @@
-﻿using Tickify.Entities.Data; // circular ref
+﻿using Tickify.Entities.Enums; // circular ref
 
 namespace Tickify.Entities.Models;
 

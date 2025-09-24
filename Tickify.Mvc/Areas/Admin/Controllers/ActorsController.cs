@@ -13,4 +13,9 @@ public class ActorsController(IUnitIfWork unitIfWork) : Controller
 		var result = await _unitIfWork.Actor.GetAllAsync(cancellationToken: cancellationToken);
 		return View(result);
 	}
+
+
+
+
+
 }

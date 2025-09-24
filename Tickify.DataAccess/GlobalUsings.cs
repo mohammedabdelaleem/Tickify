@@ -7,5 +7,5 @@ global using System.Text.Json;
 global using System.Reflection;
 global using Tickify.DataAccess.Persistance;
 global using Tickify.Entities.Repositories;
-global using Tickify.Entities.Data;
+global using Tickify.Entities.Enums;
 
