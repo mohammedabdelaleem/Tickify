@@ -1,15 +1,30 @@
-﻿namespace Tickify.Entities.Models;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+
+namespace Tickify.Entities.Models;
 
 public class Producer : BaseEntity
 {
 	//public int Id { get; set; }
+
+	[Required]
+	[Display(Name = "Full Name")]
 	public string FullName { get; set; }
+
+	[Required]
+	[Display(Name = "Biography")]
 	public string Bio { get; set; }
+
+	[Display(Name = "Image")]
+	[ValidateNever]
 	public string ImagePath { get; set; }
 
+	[Required]
+	[Display(Name = "Country")]
 	public int CountryId { get; set; }
+
+	[ValidateNever]
 	public Country Country { get; set; }
 
-
+	[ValidateNever]
 	public List<Movie> Movies { get; set; } = [];
 }

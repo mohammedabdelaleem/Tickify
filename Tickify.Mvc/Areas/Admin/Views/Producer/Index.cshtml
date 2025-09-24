@@ -1,0 +1,111 @@
+﻿@model IEnumerable<Producer>
+
+<div class="container mt-4">
+    <h2 class="mb-3">Producers List</h2>
+
+    <div class="table-responsive shadow-sm rounded">
+        <a asp-action="Edit" class="btn btn-primary m-3">New</a>
+        <table id="order-listing" class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(x => x.ImagePath)</th>
+                    <th>@Html.DisplayNameFor(x => x.FullName)</th>
+                    <th>@Html.DisplayNameFor(x => x.Bio)</th>
+                    <th>@Html.DisplayNameFor(x => x.CountryId)</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr data-id="@item.Id">
+                            <td>
+                                <img src="/Uploads/Producers/@item.ImagePath"
+                                     alt="@item.FullName"
+                                     class="img-thumbnail rounded"
+                                     style="width: 70px; height: 70px; object-fit: cover; border-radius:50%" />
+                            </td>
+                            <td><strong>@item.FullName</strong></td>
+                            <td>@Html.Raw(@item.Bio)</td>
+                            <td>@item.Country?.Name</td>
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <a asp-controller="Producer" asp-action="Details" asp-area="" asp-route-id="@item.Id"
+                                       class="btn btn-primary">
+                                        <i class="bi bi-eye"></i> Details
+                                    </a>
+                                    <a asp-controller="Producer" asp-action="Edit" asp-area="Admin" asp-route-id="@item.Id"
+                                       class="btn btn-warning text-white">
+                                        <i class="bi bi-pencil-square"></i> Edit
+                                    </a>
+                                    <a onclick="deleteItem(@item.Id)"
+                                       class="btn btn-danger btn-sm">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            <i class="bi bi-emoji-frown"></i> No Producers found.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@* don't fucking forget man' *@
+<form id="deleteForm">
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+    <script>
+          function deleteItem(itemId) {
+             Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
+
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '@Url.Action("Delete", "Producer", new { area = "Admin" })',
+                        type: "POST",
+                        data: {
+                            __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val(),
+                            id: itemId
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                toastr.success(response.message);
+
+                                // remove row dynamically
+                                $(`tr[data-id='${itemId}']`).remove();
+
+                                Swal.fire("Deleted!", "Your item has been deleted.", "success");
+                            } else {
+                                toastr.error("Error: " + response.message);
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            toastr.error("Something went wrong " + error);
+                        }
+                    });
+                }
+            });
+        }
+
+    </script>
+}

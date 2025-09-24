@@ -1,5 +1,4 @@
-﻿using Tickify.Mvc.Services;
-
+﻿
 namespace Tickify.Mvc.Areas.Admin.Controllers;
 
 [Area(DefaultRoles.Admin)]
@@ -97,6 +96,7 @@ public class ActorController(
 	{
 		var item = await _unitIfWork.Actor.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
 		bool successed =  _unitIfWork.Actor.Remove(item);
+		await _unitIfWork.CompleteAsync();
 
 		if (successed)
 

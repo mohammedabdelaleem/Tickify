@@ -5,6 +5,8 @@ namespace Tickify.Entities.Repositories
     public interface IUnitIfWork : IDisposable
     {
         IActorRepository Actor { get; }
-        Task<int> CompleteAsync(CancellationToken cancellationToken = default); // save changes
+		IProducerRepository Producer { get; }
+
+		Task<int> CompleteAsync(CancellationToken cancellationToken = default); // save changes
     }
 }

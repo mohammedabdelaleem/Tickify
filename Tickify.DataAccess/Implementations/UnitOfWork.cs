@@ -8,13 +8,16 @@ namespace Tickify.DataAccess.Implementations
         private readonly AppDbContext context;
 
         public IActorRepository Actor{ get; set; }
+		public IProducerRepository Producer { get; set; }
 
-        public UnitOfWork(AppDbContext context)
+
+		public UnitOfWork(AppDbContext context)
         {
             this.context = context;
 			Actor = new ActorRepository(context);
-        }
-        public async Task<int> CompleteAsync(CancellationToken cancellationToken=default)
+            Producer = new ProducerRepository(context);
+		}
+		public async Task<int> CompleteAsync(CancellationToken cancellationToken=default)
         {
            return await context.SaveChangesAsync(cancellationToken);
         }
