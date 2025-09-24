@@ -18,8 +18,8 @@ namespace Tickify.Entities.Repositories
 
 		Task SaveAsync(T entity,string userId="xxx", CancellationToken cancellationToken = default);
 
-        void Remove(T entity);
-        void RemoveRange(IEnumerable<T> entities);
+        bool Remove(T entity);
+        bool RemoveRange(IEnumerable<T> entities);
 
     }
 }

@@ -66,7 +66,7 @@ public class ActorController(
 			{
 				if (file != null)
 				{
-					actor.ImagePath = await _fileService.UploadImageAsync(file, "Items", actor.ImagePath, cancellationToken);
+					actor.ImagePath = await _fileService.UploadImageAsync(file, "Actors", actor.ImagePath, cancellationToken);
 				}
 				else
 				{
@@ -80,6 +80,31 @@ public class ActorController(
 		}
 
 		return RedirectToAction(nameof(Index));
+	}
+
+
+	[HttpPost]
+	[ValidateAntiForgeryToken]
+	#region Don't forget
+	/* 
+ * Don't forget
+	  <form id="deleteForm">
+		   ====>  @Html.AntiForgeryToken()
+	  </form>
+*/
+	#endregion
+	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
+	{
+		var item = await _unitIfWork.Actor.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
+		bool successed =  _unitIfWork.Actor.Remove(item);
+
+		if (successed)
+
+			return Json(new { success = true, message = "Item Deleted Successfully" });
+
+
+		return Json(new { success = false, message = "Error While Deleting The Item" });
+
 	}
 
 }

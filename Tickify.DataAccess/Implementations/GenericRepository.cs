@@ -80,14 +80,17 @@ namespace Tickify.DataAccess.Implementations;
 		return await query.SingleOrDefaultAsync(cancellationToken);
 	}
 
-	public void Remove(T entity)
+	public bool Remove(T entity)
 	{
+
 		dbSet.Remove(entity);
+		return true;
 	}
 
-	public void RemoveRange(IEnumerable<T> entities)
+	public bool RemoveRange(IEnumerable<T> entities)
 	{
 		dbSet.RemoveRange(entities);
+		return true;
 	}
 
 	
