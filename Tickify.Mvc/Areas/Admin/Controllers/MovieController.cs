@@ -1,7 +1,7 @@
 ﻿
+//using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Tickify.Entities.Enums;
-using Tickify.Entities.Models;
 
 namespace Tickify.Mvc.Areas.Admin.Controllers;
 
@@ -33,20 +33,13 @@ public class MovieController(
 		return View(result);
 	}
 
-	private async Task PopulateDropdowns(Movie? movie = null, CancellationToken cancellationToken = default)
+	private async Task<MovieVm> PopulateDropdowns(Movie? movie = null, CancellationToken cancellationToken = default)
 	{
-		var cinemas = await _unitIfWork.Cinema.GetAllInShortAsync(cancellationToken: cancellationToken);
-		var producers = await _unitIfWork.Producer.GetAllInShortAsync(cancellationToken: cancellationToken);
-		var actors = await _unitIfWork.Actor.GetAllAsync(cancellationToken: cancellationToken);
 
-		ViewBag.Cinemas = cinemas;
-		ViewBag.Producers = producers;
-
-		// Keep the full actor list (used to render options). You can also store a SelectList if you prefer.
-		ViewBag.Actors = actors;
-
-		// Categories as SelectListItems
-		ViewBag.Categories = Enum.GetValues(typeof(MovieCategory))
+		MovieVm model = new MovieVm
+		{
+			Actors = await _unitIfWork.Actor.GetAllAsync(cancellationToken: cancellationToken),
+			Categories = Enum.GetValues(typeof(MovieCategory))
 								 .Cast<MovieCategory>()
 								 .Select(c => new SelectListItem
 								 {
@@ -54,16 +47,26 @@ public class MovieController(
 									 Text = c.ToString(),
 									 Selected = movie != null && movie.Category == c
 								 })
-								 .ToList();
+								 .ToList(),
+			Cinemas = await _unitIfWork.Cinema.GetAllInShortAsync(cancellationToken: cancellationToken),
+			Producers = await _unitIfWork.Producer.GetAllInShortAsync(cancellationToken: cancellationToken),
+
+		};
+
+		return model;
 	}
 
 	[HttpGet]
 	public async Task<IActionResult> Edit(int? id, CancellationToken cancellationToken = default)
 	{
+		MovieVm model=null;
+
 		if (id == null)
 		{
-			await PopulateDropdowns(cancellationToken: cancellationToken);
-			return View(new Movie());
+			model= await PopulateDropdowns(cancellationToken: cancellationToken);
+			model.Movie = new Movie();
+
+			return View(model);
 		}
 
 		var movie = await _unitIfWork.Movie.GetAsync(
@@ -73,8 +76,9 @@ public class MovieController(
 
 		if (movie == null) return NotFound();
 
-		await PopulateDropdowns(movie, cancellationToken);
-		return View(movie);
+		model = await PopulateDropdowns(movie, cancellationToken);
+		model.Movie = movie;
+		return View(model);
 	}
 
 
@@ -85,8 +89,10 @@ public class MovieController(
 	{
 		if (!ModelState.IsValid)
 		{
-			await PopulateDropdowns(movie, cancellationToken);
-			return View("Edit", movie);
+			MovieVm model= await PopulateDropdowns(movie, cancellationToken);
+			model.Movie = movie;
+
+			return View("Edit", model);
 		}
 
 		// Handle image
