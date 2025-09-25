@@ -1,9 +1,10 @@
 ﻿using Mapster;
+using Microsoft.EntityFrameworkCore.Query;
 using System.Linq.Expressions;
 
 namespace Tickify.DataAccess.Implementations;
 
-	public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity
+public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity
 {
 	private readonly AppDbContext context;
 	private DbSet<T> dbSet;
@@ -13,11 +14,85 @@ namespace Tickify.DataAccess.Implementations;
 		dbSet = context.Set<T>();
 	}
 
-	public async Task SaveAsync(T entity, string userId = "xxx",CancellationToken cancellationToken = default)
+
+
+	public async Task<IEnumerable<T>> GetAllAsync(
+		Expression<Func<T, bool>>? predicate = null,
+		//string? include = null,
+		Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
+		int? size = null,
+		int? skip = null,
+		CancellationToken cancellationToken = default)
+	{
+		IQueryable<T> query = dbSet.AsQueryable();
+
+		// Filtering
+		if (predicate != null)
+		{
+			query = query.Where(predicate);
+		}
+
+		// Includes (string-based)
+		//if (!string.IsNullOrWhiteSpace(include))
+		//{
+		//	foreach (var entity in include.Split(",", StringSplitOptions.RemoveEmptyEntries))
+		//	{
+		//		query = query.Include(entity.Trim());
+		//	}
+		//}
+
+		if (include != null)
+		{
+			query = include(query);
+		}
+
+		// Paging (skip + take)
+		if (skip.HasValue)
+		{
+			query = query.Skip(skip.Value);
+		}
+
+		if (size.HasValue)
+		{
+			query = query.Take(size.Value);
+		}
+
+		return await query.ToListAsync(cancellationToken);
+	}
+
+	public async Task<T?> GetAsync(Expression<Func<T, bool>>? predicate = null,
+//string? include = null,
+Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
+		CancellationToken cancellationToken = default)
+	{
+		IQueryable<T> query = dbSet.AsQueryable();
+
+		if (predicate != null)
+		{
+			query = query.Where(predicate);
+		}
+
+		//if (include != null && !string.IsNullOrWhiteSpace(include))
+		//{
+		//	foreach (var entity in include.Split(","))
+		//	{
+		//		query = query.Include(entity);
+		//	}
+		//}
+
+		if (include != null)
+		{
+			query = include(query);
+		}
+
+		return await query.SingleOrDefaultAsync(cancellationToken);
+	}
+
+	public async Task SaveAsync(T entity, string userId = "xxx", CancellationToken cancellationToken = default)
 	{
 		if (entity.Id == 0)
 		{
-			entity.CreatedDate= DateTime.UtcNow;
+			entity.CreatedDate = DateTime.UtcNow;
 			entity.CreatedBy = userId;
 			await dbSet.AddAsync(entity, cancellationToken);
 		}
@@ -38,48 +113,6 @@ namespace Tickify.DataAccess.Implementations;
 	}
 
 
-	public async Task<IEnumerable<T>> GetAllAsync(Expression<Func<T, bool>>? predicate = null, string? include = null, int? size=null ,CancellationToken cancellationToken=default)
-	{
-		IQueryable<T> query = dbSet.AsQueryable();
-
-		if (predicate != null)
-		{
-			query = query.Where(predicate);
-		}
-
-		if (include != null && !string.IsNullOrWhiteSpace(include))
-		{
-			// context.Categories.Include("Users,Logos,Products").Tolist();
-			foreach (var entity in include.Split(","))
-			{
-				query = query.Include(entity);
-			}
-		}
-
-
-		return await( size== null ? query.ToListAsync(cancellationToken) : query.Take(size.Value).ToListAsync(cancellationToken));
-	}
-
-	public async Task<T?> GetAsync(Expression<Func<T, bool>>? predicate = null, string? include = null, CancellationToken cancellationToken = default)
-	{
-		IQueryable<T> query = dbSet.AsQueryable();
-
-		if (predicate != null)
-		{
-			query = query.Where(predicate);
-		}
-
-		if (include != null && !string.IsNullOrWhiteSpace(include))
-		{
-			foreach (var entity in include.Split(","))
-			{
-				query = query.Include(entity);
-			}
-		}
-
-		return await query.SingleOrDefaultAsync(cancellationToken);
-	}
-
 	public bool Remove(T entity)
 	{
 
@@ -93,5 +126,5 @@ namespace Tickify.DataAccess.Implementations;
 		return true;
 	}
 
-	
+
 }

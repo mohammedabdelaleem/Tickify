@@ -5,7 +5,7 @@ public class ActorController(IUnitIfWork unitIfWork) : Controller
 
 	public async Task<IActionResult> Details(int id, CancellationToken cancellationToken = default)
 	{
-		var result = await _unitIfWork.Actor.GetAsync(x => x.Id == id, include:"Country",cancellationToken: cancellationToken);
+		var result = await _unitIfWork.Actor.GetAsync(x => x.Id == id, include: q => q.Include(x => x.Country), cancellationToken: cancellationToken);
 		return View(result);
 	}
 }

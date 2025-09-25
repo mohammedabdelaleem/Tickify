@@ -15,7 +15,8 @@ namespace Tickify.Mvc.Areas.Admin.Controllers;
 		[HttpGet]
 		public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
 		{
-			var result = await _unitIfWork.Producer.GetAllAsync(include: "Country",cancellationToken: cancellationToken);
+			var result = await _unitIfWork.Producer.GetAllAsync(include: q=>q.Include(x=>x.Country)
+			,cancellationToken: cancellationToken);
 			return View(result);
 		}
 

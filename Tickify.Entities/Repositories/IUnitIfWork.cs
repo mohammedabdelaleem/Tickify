@@ -7,6 +7,9 @@ namespace Tickify.Entities.Repositories
         IActorRepository Actor { get; }
 		IProducerRepository Producer { get; }
 		public ICinemaRepository Cinema { get; set; }
+		public IMovieRepository Movie { get; set; }
+
+
 
 
 		Task<int> CompleteAsync(CancellationToken cancellationToken = default); // save changes

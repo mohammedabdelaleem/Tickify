@@ -16,7 +16,8 @@ public class ActorController(
 	[HttpGet]
 	public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
 	{
-		var result = await _unitIfWork.Actor.GetAllAsync(include:"Country",cancellationToken: cancellationToken);
+		var result = await _unitIfWork.Actor.GetAllAsync(include: q=>q.Include(x=>x.Country)
+			,cancellationToken: cancellationToken);
 		return View(result);
 	}
 
