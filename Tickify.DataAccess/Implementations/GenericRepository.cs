@@ -60,6 +60,46 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity
 		return await query.ToListAsync(cancellationToken);
 	}
 
+	public async Task<IEnumerable<SimpleEntity>> GetAllInShortAsync(
+	Expression<Func<T, bool>>? predicate = null,
+	//string? include = null,
+	Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
+	int? size = null,
+	int? skip = null,
+	CancellationToken cancellationToken = default)
+	{
+		IQueryable<T> query = dbSet.AsQueryable();
+
+		// Filtering
+		if (predicate != null)
+		{
+			query = query.Where(predicate);
+		}
+
+		
+
+		if (include != null)
+		{
+			query = include(query);
+		}
+
+		// Paging (skip + take)
+		if (skip.HasValue)
+		{
+			query = query.Skip(skip.Value);
+		}
+
+		if (size.HasValue)
+		{
+			query = query.Take(size.Value);
+		}
+
+		return await query.
+			ProjectToType<SimpleEntity>()
+			.ToListAsync(cancellationToken);
+	}
+
+
 	public async Task<T?> GetAsync(Expression<Func<T, bool>>? predicate = null,
 //string? include = null,
 Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
@@ -102,6 +142,8 @@ Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
 
 			if (entityDb == null)
 				throw new InvalidOperationException($"Entity with Id {entity.Id} not found.");
+
+			// todo: handle 2 lists if the entity is movie
 
 			entity.Adapt(entityDb);
 

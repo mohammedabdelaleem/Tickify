@@ -32,7 +32,7 @@
 
                             <!-- Producer + Cinema -->
                             <p class="mb-2">
-                                <strong>Producer:</strong> @movie.Producer?.FullName <br />
+                                <strong>Producer:</strong> @movie.Producer?.Name <br />
                                 <strong>Cinema:</strong> @movie.Cinema?.Name
                             </p>
 
@@ -46,10 +46,10 @@
                                         {
                                             <div class="d-flex align-items-center me-3 mb-1">
                                                 <img src="/Uploads/Actors/@am.Actor.ImagePath"
-                                                     alt="@am.Actor.FullName"
+                                                     alt="@am.Actor.Name"
                                                      class="rounded-circle border"
                                                      style="width:32px; height:32px; object-fit:cover;" />
-                                                <small class="ms-1 text-muted">@am.Actor.FullName</small>
+                                                <small class="ms-1 text-muted">@am.Actor.Name</small>
                                             </div>
                                         }
                                         @if (movie.Actors_Movies.Count(am => am.Actor != null) > 3)

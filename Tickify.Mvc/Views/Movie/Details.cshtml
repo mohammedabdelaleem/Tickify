@@ -22,7 +22,7 @@
             </p>
 
             <p>
-                <strong>Producer:</strong> @Model.Producer?.FullName <br />
+                <strong>Producer:</strong> @Model.Producer?.Name <br />
                 <strong>Cinema:</strong> @Model.Cinema?.Name
             </p>
 
@@ -36,11 +36,11 @@
                         {
                             <div class="d-flex align-items-center me-4 mb-3">
                                 <img src="/Uploads/Actors/@am.Actor.ImagePath"
-                                     alt="@am.Actor.FullName"
+                                     alt="@am.Actor.Name"
                                      class="rounded-circle border shadow-sm"
                                      style="width:50px; height:50px; object-fit:cover;" />
                                 <div class="ms-2">
-                                    <small class="fw-bold">@am.Actor.FullName</small>
+                                    <small class="fw-bold">@am.Actor.Name</small>
                                 </div>
                             </div>
                         }

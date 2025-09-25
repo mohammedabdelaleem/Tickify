@@ -193,11 +193,11 @@ namespace Tickify.Mvc.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("FullName")
+                    b.Property<string>("ImagePath")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("ImagePath")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -221,8 +221,8 @@ namespace Tickify.Mvc.Migrations
                             CountryId = 77,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FullName = "Leonardo DiCaprio",
-                            ImagePath = "leonardo.webp"
+                            ImagePath = "leonardo.webp",
+                            Name = "Leonardo DiCaprio"
                         },
                         new
                         {
@@ -231,8 +231,8 @@ namespace Tickify.Mvc.Migrations
                             CountryId = 77,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FullName = "Scarlett Johansson",
-                            ImagePath = "scarlett.webp"
+                            ImagePath = "scarlett.webp",
+                            Name = "Scarlett Johansson"
                         },
                         new
                         {
@@ -241,8 +241,8 @@ namespace Tickify.Mvc.Migrations
                             CountryId = 77,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FullName = "Tom Hanks",
-                            ImagePath = "tom.webp"
+                            ImagePath = "tom.webp",
+                            Name = "Tom Hanks"
                         },
                         new
                         {
@@ -251,8 +251,8 @@ namespace Tickify.Mvc.Migrations
                             CountryId = 76,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FullName = "Emma Watson",
-                            ImagePath = "emma.jpeg"
+                            ImagePath = "emma.jpeg",
+                            Name = "Emma Watson"
                         },
                         new
                         {
@@ -261,8 +261,8 @@ namespace Tickify.Mvc.Migrations
                             CountryId = 76,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FullName = "Christian Bale",
-                            ImagePath = "bale.jpeg"
+                            ImagePath = "bale.jpeg",
+                            Name = "Christian Bale"
                         });
                 });
 
@@ -2021,11 +2021,11 @@ namespace Tickify.Mvc.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("FullName")
+                    b.Property<string>("ImagePath")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("ImagePath")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -2049,8 +2049,8 @@ namespace Tickify.Mvc.Migrations
                             CountryId = 76,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FullName = "Christopher Nolan",
-                            ImagePath = "images.webp"
+                            ImagePath = "images.webp",
+                            Name = "Christopher Nolan"
                         },
                         new
                         {
@@ -2059,8 +2059,8 @@ namespace Tickify.Mvc.Migrations
                             CountryId = 77,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FullName = "Steven Spielberg",
-                            ImagePath = "images (1).webp"
+                            ImagePath = "images (1).webp",
+                            Name = "Steven Spielberg"
                         },
                         new
                         {
@@ -2069,8 +2069,8 @@ namespace Tickify.Mvc.Migrations
                             CountryId = 77,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FullName = "Quentin Tarantino",
-                            ImagePath = "images (2).webp"
+                            ImagePath = "images (2).webp",
+                            Name = "Quentin Tarantino"
                         },
                         new
                         {
@@ -2079,8 +2079,8 @@ namespace Tickify.Mvc.Migrations
                             CountryId = 77,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FullName = "Kathleen Kennedy",
-                            ImagePath = "images (3).webp"
+                            ImagePath = "images (3).webp",
+                            Name = "Kathleen Kennedy"
                         },
                         new
                         {
@@ -2089,8 +2089,8 @@ namespace Tickify.Mvc.Migrations
                             CountryId = 142,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            FullName = "Guillermo del Toro",
-                            ImagePath = "licensed-image.webp"
+                            ImagePath = "licensed-image.webp",
+                            Name = "Guillermo del Toro"
                         });
                 });
 

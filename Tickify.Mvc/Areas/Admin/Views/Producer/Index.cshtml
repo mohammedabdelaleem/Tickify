@@ -9,7 +9,7 @@
             <thead class="table-dark">
                 <tr>
                     <th>@Html.DisplayNameFor(x => x.ImagePath)</th>
-                    <th>@Html.DisplayNameFor(x => x.FullName)</th>
+                    <th>@Html.DisplayNameFor(x => x.Name)</th>
                     <th>@Html.DisplayNameFor(x => x.Bio)</th>
                     <th>@Html.DisplayNameFor(x => x.CountryId)</th>
                     <th class="text-center">Actions</th>
@@ -23,11 +23,11 @@
                         <tr data-id="@item.Id">
                             <td>
                                 <img src="/Uploads/Producers/@item.ImagePath"
-                                     alt="@item.FullName"
+                                     alt="@item.Name"
                                      class="img-thumbnail rounded"
                                      style="width: 70px; height: 70px; object-fit: cover; border-radius:50%" />
                             </td>
-                            <td><strong>@item.FullName</strong></td>
+                            <td><strong>@item.Name</strong></td>
                             <td>@Html.Raw(@item.Bio)</td>
                             <td>@item.Country?.Name</td>
                             <td class="text-center">

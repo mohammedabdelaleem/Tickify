@@ -1,0 +1,157 @@
+﻿@model Movie
+@using Tickify.Entities.Enums;
+
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Create Movie" : "Edit Movie";
+
+    // Defensive casts: if ViewBag items are null, fallback to empty sequences
+    var producers = ViewBag.Producers as IEnumerable<SimpleEntity> ?? Enumerable.Empty<SimpleEntity>();
+    var cinemas = ViewBag.Cinemas as IEnumerable<SimpleEntity> ?? Enumerable.Empty<SimpleEntity>();
+    var actors = ViewBag.Actors as IEnumerable<Actor> ?? Enumerable.Empty<Actor>();
+    var categories = ViewBag.Categories as List<SelectListItem> ?? new List<SelectListItem>();
+
+}
+
+
+<h2 class="mb-4">@ViewData["Title"]</h2>
+
+<form asp-action="Save" method="post" enctype="multipart/form-data" class="row g-4">
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+
+    <!-- Left side -->
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <!-- Name -->
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-bold"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label fw-bold"></label>
+                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <!-- StartDate / EndDate -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="StartDate" class="form-label fw-bold"></label>
+                        <input asp-for="StartDate" type="date" class="form-control" />
+                        <span asp-validation-for="StartDate" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="EndDate" class="form-label fw-bold"></label>
+                        <input asp-for="EndDate" type="date" class="form-control" />
+                        <span asp-validation-for="EndDate" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label fw-bold"></label>
+                    <input asp-for="Price" type="number" step="0.01" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger small"></span>
+                </div>
+
+                <!-- Producer -->
+                <div class="mb-3">
+                    <label asp-for="ProducerId" class="form-label fw-bold">Producer</label>
+                    <select asp-for="ProducerId" class="form-select" asp-items="@(new SelectList(producers,"Id","Name",Model.ProducerId))">
+                        <option value="">-- Select Producer --</option>
+                    </select>
+                    <span asp-validation-for="ProducerId" class="text-danger small"></span>
+                </div>
+
+                <!-- Cinema -->
+                <div class="mb-3">
+                    <label asp-for="CinemaId" class="form-label fw-bold">Cinema</label>
+                    <select asp-for="CinemaId" class="form-select" asp-items="@(new SelectList(cinemas,"Id","Name",Model.CinemaId))">
+                        <option value="">-- Select Cinema --</option>
+                    </select>
+                    <span asp-validation-for="CinemaId" class="text-danger small"></span>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                    <label asp-for="Category" class="form-label fw-bold">Category</label>
+                    <select asp-for="Category" class="form-select" asp-items="categories">
+                        <option value="">-- Select Category --</option>
+                    </select>
+                    <span asp-validation-for="Category" class="text-danger small"></span>
+                </div>
+
+             <!-- Actors -->
+<div class="form-group">
+    <label for="Actors" class="fw-bold">Actors</label>
+    <select id="Actors" name="SelectedActors" class="form-control js-example-basic-multiple" multiple>
+        @foreach (var actor in actors)
+        {
+            var isSelected = Model.Actors_Movies?.Any(am => am.ActorId == actor.Id) ?? false;
+                            <option value="@actor.Id" selected="@(isSelected ? "selected" : null)">
+                                @actor.Name
+                            </option>
+        }
+    </select>
+</div>
+
+
+
+                <div class="d-flex gap-2 mt-3">
+                    <button type="submit" class="btn btn-primary">💾 Save</button>
+                    <a asp-action="Index" class="btn btn-secondary">↩ Cancel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right side (Image Preview) -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center">
+                <h5 class="fw-bold mb-3">Movie Poster</h5>
+                <input type="file" name="file" class="form-control mb-3" />
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <div class="mt-2">
+                        <img src="/Uploads/Movies/@Model.ImagePath"
+                             alt="@Model.Name"
+                             class="img-fluid rounded shadow-sm"
+                             style="max-height:300px; object-fit:cover;" />
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <!-- Select2 activation -->
+    <script>
+        $(document).ready(function () {
+            $('.js-example-basic-multiple').select2({
+                placeholder: "Select Actors",
+                allowClear: true,
+                theme: "bootstrap-5"
+            });
+        });
+    </script>
+
+    <!-- Select2 & dependencies -->
+    <script src="/Admin/assets/vendors/select2/select2.min.js"></script>
+    <script src="/Admin/assets/vendors/typeahead.js/typeahead.bundle.min.js"></script>
+    <script src="/Admin/assets/js/select2.js"></script>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/Admin/assets/vendors/select2/select2.min.css" />
+    <link rel="stylesheet" href="/Admin/assets/vendors/select2-bootstrap-theme/select2-bootstrap.min.css" />
+}

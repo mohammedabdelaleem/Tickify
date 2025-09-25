@@ -1,4 +1,8 @@
 ﻿
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Tickify.Entities.Enums;
+using Tickify.Entities.Models;
+
 namespace Tickify.Mvc.Areas.Admin.Controllers;
 
 [Area(DefaultRoles.Admin)]
@@ -29,66 +33,107 @@ public class MovieController(
 		return View(result);
 	}
 
+	private async Task PopulateDropdowns(Movie? movie = null, CancellationToken cancellationToken = default)
+	{
+		var cinemas = await _unitIfWork.Cinema.GetAllInShortAsync(cancellationToken: cancellationToken);
+		var producers = await _unitIfWork.Producer.GetAllInShortAsync(cancellationToken: cancellationToken);
+		var actors = await _unitIfWork.Actor.GetAllAsync(cancellationToken: cancellationToken);
+
+		ViewBag.Cinemas = cinemas;
+		ViewBag.Producers = producers;
+
+		// Keep the full actor list (used to render options). You can also store a SelectList if you prefer.
+		ViewBag.Actors = actors;
+
+		// Categories as SelectListItems
+		ViewBag.Categories = Enum.GetValues(typeof(MovieCategory))
+								 .Cast<MovieCategory>()
+								 .Select(c => new SelectListItem
+								 {
+									 Value = ((int)c).ToString(),
+									 Text = c.ToString(),
+									 Selected = movie != null && movie.Category == c
+								 })
+								 .ToList();
+	}
+
 	[HttpGet]
 	public async Task<IActionResult> Edit(int? id, CancellationToken cancellationToken = default)
 	{
-		ViewBag.Countries = await _countryService.GetAllAsync(cancellationToken: cancellationToken);
 		if (id == null)
-			return View(new Movie());
-
-		else
 		{
-			var result = await _unitIfWork.Movie.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
-			return View(result);
+			await PopulateDropdowns(cancellationToken: cancellationToken);
+			return View(new Movie());
 		}
 
+		var movie = await _unitIfWork.Movie.GetAsync(
+			m => m.Id == id,
+			include: q => q.Include(m => m.Actors_Movies).ThenInclude(am => am.Actor),
+			cancellationToken: cancellationToken);
+
+		if (movie == null) return NotFound();
+
+		await PopulateDropdowns(movie, cancellationToken);
+		return View(movie);
 	}
+
 
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]
-	public async Task<IActionResult> Save(Movie Movie, IFormFile? file, CancellationToken cancellationToken = default)
+	public async Task<IActionResult> Save(Movie movie, int[] SelectedActors, IFormFile? file, CancellationToken cancellationToken = default)
 	{
 		if (!ModelState.IsValid)
 		{
-			ViewBag.Countries = await _countryService.GetAllAsync(cancellationToken: cancellationToken);
-			return View(nameof(Edit), Movie);
+			await PopulateDropdowns(movie, cancellationToken);
+			return View("Edit", movie);
 		}
 
+		// Handle image
+		if (file != null)
+		{
+			movie.ImagePath = await _fileService.UploadImageAsync(file, "Movies", movie.ImagePath, cancellationToken);
+		}
+		else if (movie.Id != 0)
+		{
+			movie.ImagePath = await _unitIfWork.Movie.GetImageFileAsync(movie.Id, cancellationToken);
+		}
 		else
 		{
-			if (Movie.Id == 0)
-			{
-				if (file != null)
-				{
-					Movie.ImagePath = await _fileService.UploadImageAsync(file, "Movies", Movie.ImagePath, cancellationToken);
-
-				}
-				else
-				{
-					Movie.ImagePath = "x.png";
-				}
-				TempData["success"] = "Item Has Created Successfuly";
-			}
-			else
-			{
-				if (file != null)
-				{
-					Movie.ImagePath = await _fileService.UploadImageAsync(file, "Movies", Movie.ImagePath, cancellationToken);
-				}
-				else
-				{
-					Movie.ImagePath = await _unitIfWork.Movie.GetImageFileAsync(Movie.Id, cancellationToken);
-				}
-				TempData["success"] = "Item Has Updated Successfuly";
-			}
-
-			await _unitIfWork.Movie.SaveAsync(Movie, cancellationToken: cancellationToken);
-			await _unitIfWork.CompleteAsync(cancellationToken);
+			movie.ImagePath = "x.png";
 		}
+
+		// Handle many-to-many Actors
+		movie.Actors_Movies = SelectedActors.Select(aid => new Actor_Movie
+		{
+			ActorId = aid,
+			MovieId = movie.Id
+		}).ToList();
+
+		TempData["success"] = movie.Id == 0
+			? "Movie has been created successfully!"
+			: "Movie has been updated successfully!";
+
+		await _unitIfWork.Movie.SaveAsync(movie, cancellationToken: cancellationToken);
+		await _unitIfWork.CompleteAsync(cancellationToken);
 
 		return RedirectToAction(nameof(Index));
 	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 	[HttpPost]

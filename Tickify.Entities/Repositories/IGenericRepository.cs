@@ -17,6 +17,15 @@ namespace Tickify.Entities.Repositories
 				int? skip = null,
 				CancellationToken cancellationToken = default);
 
+
+		Task<IEnumerable<SimpleEntity>> GetAllInShortAsync(
+		Expression<Func<T, bool>>? predicate = null,
+		Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
+		int? size = null,
+		int? skip = null,
+		CancellationToken cancellationToken = default);
+
+
 		// context.Categories.ToSingleOrDefault();
 		// context.Categories.Include("Products").ToSingleOrDefault();
 		// context.Categories.Where(c=>c.Id==id).ToSingleOrDefault();

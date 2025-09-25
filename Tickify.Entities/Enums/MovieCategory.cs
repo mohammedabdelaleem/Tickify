@@ -1,7 +1,7 @@
 ﻿namespace Tickify.Entities.Enums;
 public enum MovieCategory
 {
-	Action=1,
+	Action=1,	
 	Adventure,
 	Animation,
 	Comedy,
@@ -14,6 +14,7 @@ public enum MovieCategory
 	Musical,
 	Mystery,
 	Romance,
+	[Display(Name = "Science Fiction")]
 	ScienceFiction,
 	Sports,
 	Thriller,
