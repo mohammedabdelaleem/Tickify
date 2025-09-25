@@ -523,11 +523,11 @@ namespace Tickify.Mvc.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Location")
+                    b.Property<string>("ImagePath")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Logo")
+                    b.Property<string>("Location")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -552,8 +552,8 @@ namespace Tickify.Mvc.Migrations
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "A modern cinema located in the heart of the city with IMAX and 4DX halls.",
+                            ImagePath = "download.jpeg",
                             Location = "Downtown, New York",
-                            Logo = "download.jpeg",
                             Name = "Cineplex Downtown"
                         },
                         new
@@ -562,8 +562,8 @@ namespace Tickify.Mvc.Migrations
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "One of the largest cinemas in the country, offering luxury seating and Dolby Atmos sound.",
+                            ImagePath = "download (1).jpeg",
                             Location = "Central Square, Los Angeles",
-                            Logo = "download (1).jpeg",
                             Name = "Grand Movie House"
                         },
                         new
@@ -572,8 +572,8 @@ namespace Tickify.Mvc.Migrations
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "An open-air cinema offering a unique experience under the stars.",
+                            ImagePath = "download (2).jpeg",
                             Location = "Beachfront, Miami",
-                            Logo = "download (2).jpeg",
                             Name = "Sunset Cinemas"
                         },
                         new
@@ -582,8 +582,8 @@ namespace Tickify.Mvc.Migrations
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "A multiplex with 10 screens showing the latest blockbusters.",
+                            ImagePath = "mall.jpg",
                             Location = "Mall Avenue, Chicago",
-                            Logo = "mall.jpg",
                             Name = "Galaxy Multiplex"
                         },
                         new
@@ -592,8 +592,8 @@ namespace Tickify.Mvc.Migrations
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "A vintage-style cinema focusing on classic films and indie productions.",
+                            ImagePath = "download (3).jpeg",
                             Location = "Old Town, Boston",
-                            Logo = "download (3).jpeg",
                             Name = "Retro Classic Theatre"
                         });
                 });

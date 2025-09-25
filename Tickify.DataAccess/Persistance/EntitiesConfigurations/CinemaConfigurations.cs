@@ -9,7 +9,7 @@
 				{
 					Id = 1,
 					Name = "Cineplex Downtown",
-					Logo = "download.jpeg",
+					ImagePath = "download.jpeg",
 					Description = "A modern cinema located in the heart of the city with IMAX and 4DX halls.",
 					Location = "Downtown, New York",
 					CreatedBy = "admin",
@@ -20,7 +20,7 @@
 				{
 					Id = 2,
 					Name = "Grand Movie House",
-					Logo = "download (1).jpeg",
+					ImagePath = "download (1).jpeg",
 					Description = "One of the largest cinemas in the country, offering luxury seating and Dolby Atmos sound.",
 					Location = "Central Square, Los Angeles",
 					CreatedBy = "admin",
@@ -31,7 +31,7 @@
 				{
 					Id = 3,
 					Name = "Sunset Cinemas",
-					Logo = "download (2).jpeg",
+					ImagePath = "download (2).jpeg",
 					Description = "An open-air cinema offering a unique experience under the stars.",
 					Location = "Beachfront, Miami",
 					CreatedBy = "admin",
@@ -42,7 +42,7 @@
 				{
 					Id = 4,
 					Name = "Galaxy Multiplex",
-					Logo = "mall.jpg",
+					ImagePath = "mall.jpg",
 					Description = "A multiplex with 10 screens showing the latest blockbusters.",
 					Location = "Mall Avenue, Chicago",
 					CreatedBy = "admin",
@@ -53,7 +53,7 @@
 				{
 					Id = 5,
 					Name = "Retro Classic Theatre",
-					Logo = "download (3).jpeg",
+					ImagePath = "download (3).jpeg",
 					Description = "A vintage-style cinema focusing on classic films and indie productions.",
 					Location = "Old Town, Boston",
 					CreatedBy = "admin",

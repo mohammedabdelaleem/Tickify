@@ -1,13 +1,26 @@
-﻿namespace Tickify.Entities.Models;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+
+namespace Tickify.Entities.Models;
 
 public class Cinema : BaseEntity
 {
 	//public int Id { get; set; }
-	public string Name { get; set; }
-	public string Logo { get; set; }
-	public string Description { get; set; }
-	public string Location { get; set; }   
 
+	[Required]
+	public string Name { get; set; }
+
+	[Required]
+	[Display(Name = "Image")]
+	[ValidateNever]
+	public string ImagePath { get; set; }
+
+	[Required]
+	public string Description { get; set; }
+
+	[Required]
+	public string Location { get; set; }
+
+	[ValidateNever]
 	public List<Movie> Movies { get; set; } = [];
 
 }

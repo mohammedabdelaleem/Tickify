@@ -9,6 +9,8 @@ namespace Tickify.DataAccess.Implementations
 
         public IActorRepository Actor{ get; set; }
 		public IProducerRepository Producer { get; set; }
+		public ICinemaRepository Cinema { get; set; }
+
 
 
 		public UnitOfWork(AppDbContext context)
@@ -16,6 +18,7 @@ namespace Tickify.DataAccess.Implementations
             this.context = context;
 			Actor = new ActorRepository(context);
             Producer = new ProducerRepository(context);
+            Cinema = new CinemaRepository(context);
 		}
 		public async Task<int> CompleteAsync(CancellationToken cancellationToken=default)
         {
