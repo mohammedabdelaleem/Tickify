@@ -11,11 +11,13 @@ namespace Tickify.Mvc.Areas.Admin.Controllers;
 public class MovieController(
 	IUnitIfWork unitIfWork,
 	ICountryService countryService,
-	IFileService fileService) : Controller
+	IFileService fileService,
+	IActorsMoviesService actorsMoviesService) : Controller
 {
 	private readonly IUnitIfWork _unitIfWork = unitIfWork;
 	private readonly ICountryService _countryService = countryService;
 	private readonly IFileService _fileService = fileService;
+	private readonly IActorsMoviesService _actorsMoviesService = actorsMoviesService;
 
 	[HttpGet]
 	public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
@@ -89,7 +91,7 @@ public class MovieController(
 	{
 		if (!ModelState.IsValid)
 		{
-			MovieVm model= await PopulateDropdowns(movie, cancellationToken);
+			MovieVm model = await PopulateDropdowns(movie, cancellationToken);
 			model.Movie = movie;
 
 			return View("Edit", model);
@@ -109,38 +111,27 @@ public class MovieController(
 			movie.ImagePath = "x.png";
 		}
 
-		// Handle many-to-many Actors
-		movie.Actors_Movies = SelectedActors.Select(aid => new Actor_Movie
-		{
-			ActorId = aid,
-			MovieId = movie.Id
-		}).ToList();
-
+		
 		TempData["success"] = movie.Id == 0
 			? "Movie has been created successfully!"
 			: "Movie has been updated successfully!";
 
 		await _unitIfWork.Movie.SaveAsync(movie, cancellationToken: cancellationToken);
-		await _unitIfWork.CompleteAsync(cancellationToken);
+		await _unitIfWork.CompleteAsync(cancellationToken); // now we have movie id if new movie
+
+		// Handle many-to-many Actors
+		var actorsMoviesSelectes = SelectedActors.Select(aid => new Actor_Movie
+		{
+			ActorId = aid,
+			MovieId = movie.Id
+		}).ToList();
+
+
+		await _actorsMoviesService.SaveAsync(actorsMoviesSelectes, movie.Id, cancellationToken: cancellationToken);
 
 		return RedirectToAction(nameof(Index));
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]

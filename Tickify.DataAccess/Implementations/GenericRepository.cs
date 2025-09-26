@@ -16,7 +16,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity
 
 
 
-	public async Task<IEnumerable<T>> GetAllAsync(
+	public async Task<List<T>> GetAllAsync(
 		Expression<Func<T, bool>>? predicate = null,
 		//string? include = null,
 		Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,

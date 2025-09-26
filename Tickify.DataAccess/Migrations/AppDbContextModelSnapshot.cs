@@ -211,7 +211,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasIndex("CountryId");
 
-                    b.ToTable("Actors");
+                    b.ToTable("Actors", (string)null);
 
                     b.HasData(
                         new
@@ -286,7 +286,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasIndex("MovieId");
 
-                    b.ToTable("Actors_Movies");
+                    b.ToTable("Actors_Movies", (string)null);
 
                     b.HasData(
                         new
@@ -543,7 +543,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Cinemas");
+                    b.ToTable("Cinemas", (string)null);
 
                     b.HasData(
                         new
@@ -612,7 +612,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Countries");
+                    b.ToTable("Countries", (string)null);
 
                     b.HasData(
                         new
@@ -1919,7 +1919,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasIndex("ProducerId");
 
-                    b.ToTable("Movies");
+                    b.ToTable("Movies", (string)null);
 
                     b.HasData(
                         new
@@ -2039,7 +2039,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasIndex("CountryId");
 
-                    b.ToTable("Producers");
+                    b.ToTable("Producers", (string)null);
 
                     b.HasData(
                         new

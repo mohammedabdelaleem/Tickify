@@ -7,9 +7,9 @@ public class Actor : BaseEntity
 {
 	//public int Id { get; set; }
 
-	//[Required]
-	//[Display(Name ="Full Name")]
-	//public string Name { get; set; }
+	[Required]
+	[Display(Name = "Full Name")]
+	public string Name { get; set; }
 
 	[Required]
 	[Display(Name = "Biography")]

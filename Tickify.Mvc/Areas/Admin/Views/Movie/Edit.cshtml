@@ -82,12 +82,12 @@
             <div class="form-group">
                 <label for="Actors" class="fw-bold">Actors</label>
                 <select id="Actors" name="SelectedActors" class="form-control js-example-basic-multiple" multiple>
-                                    @foreach (var actor in Model.Actors)
+                      @foreach (var actor in Model.Actors)
                     {
-                                        var isSelected = Model.Movie.Actors_Movies?.Any(am => am.ActorId == actor.Id) ?? false;
-                                        <option value="@actor.Id" selected="@(isSelected ? "selected" : null)">
-                                            @actor.Name
-                                        </option>
+                        var isSelected = Model.Movie.Actors_Movies?.Any(am => am.ActorId == actor.Id) ?? false;
+                        <option value="@actor.Id" selected="@(isSelected ? "selected" : null)">
+                            @actor.Name
+                        </option>
                     }
                 </select>
             </div>

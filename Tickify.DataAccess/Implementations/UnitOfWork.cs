@@ -11,10 +11,6 @@ namespace Tickify.DataAccess.Implementations
 		public IProducerRepository Producer { get; set; }
 		public ICinemaRepository Cinema { get; set; }
 		public IMovieRepository Movie { get; set; }
-
-
-
-
 		public UnitOfWork(AppDbContext context)
         {
             this.context = context;

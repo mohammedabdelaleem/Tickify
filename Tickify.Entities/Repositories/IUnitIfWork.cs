@@ -10,6 +10,7 @@ namespace Tickify.Entities.Repositories
 		 IMovieRepository Movie { get; set; }
 
 
+
 		Task<int> CompleteAsync(CancellationToken cancellationToken = default); // save changes
     }
 }

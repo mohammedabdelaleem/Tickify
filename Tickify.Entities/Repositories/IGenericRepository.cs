@@ -9,7 +9,7 @@ namespace Tickify.Entities.Repositories
 		// context.Categories.ToList();
 		// context.Categories.Include("Products").ToList();
 		// context.Categories.Where(c=>c.Id==id).ToList();
-		Task<IEnumerable<T>> GetAllAsync(
+		Task<List<T>> GetAllAsync(
 				Expression<Func<T, bool>>? predicate = null,
 				//string? include = null,
 				Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,

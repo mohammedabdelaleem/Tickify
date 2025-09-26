@@ -13,9 +13,18 @@ namespace Tickify.DataAccess.Implementations
 			this._context = context;
 		}
 
+		public Task<List<Actor>> GetAllActorsAsync(int movieId, CancellationToken cancellationToken)
+		{
+			return _context.Actors_Movies
+				.Include(a => a.Actor)
+				.Where(x=>x.MovieId == movieId)
+				.ProjectToType<Actor>()
+				.ToListAsync(cancellationToken);
+		}
+
 
 		// custome for this service 
-	
+
 		public async Task<string> GetImageFileAsync(int id, CancellationToken cancellationToken)
 		{
 			var item = await GetAsync(x=>x.Id == id, cancellationToken: cancellationToken);

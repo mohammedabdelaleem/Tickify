@@ -34,6 +34,8 @@ public static class DependencyInjection
 		services.AddScoped<ICountryService, CountryService>();
 
 		services.AddScoped<IUnitIfWork, UnitOfWork>();
+		services.AddScoped<IActorsMoviesService, ActorsMoviesService>();
+
 
 		#endregion
 
