@@ -145,7 +145,10 @@ public class MovieController(
 	#endregion
 	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
 	{
-		var item = await _unitIfWork.Movie.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
+		var item = await _unitIfWork.Movie
+				.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
+
+	await _actorsMoviesService.RemoveAllActorsForMovieId(id, cancellationToken: cancellationToken); 
 		bool successed = _unitIfWork.Movie.Remove(item);
 		await _unitIfWork.CompleteAsync();
 

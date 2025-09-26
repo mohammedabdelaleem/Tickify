@@ -56,4 +56,19 @@ public class ActorsMoviesService(AppDbContext context) : IActorsMoviesService
 		await _context.SaveChangesAsync(cancellationToken);
 		return true;
 	}
+
+	public async Task<bool> RemoveAllActorsForMovieId(int movieId, CancellationToken cancellationToken = default)
+	{
+		var actorsMovie = await _context.Actors_Movies.Where(x => x.MovieId == movieId).ToListAsync(cancellationToken);
+	 _context.RemoveRange(actorsMovie);
+		await _context.SaveChangesAsync(cancellationToken);
+		return true;
+	}
+
+	public async Task<bool> RemoveRange(List<Actor_Movie> lst, CancellationToken cancellationToken = default)
+	{
+		_context.Actors_Movies.RemoveRange(lst);
+		await _context.SaveChangesAsync(cancellationToken);
+		return true;
+	}
 }
