@@ -1,4 +1,5 @@
 ﻿
+
 namespace Tickify.Mvc.Areas.Admin.Controllers;
 
 [Area(DefaultRoles.Admin)]

@@ -54,7 +54,7 @@
                 <!-- Producer -->
                 <div class="mb-3">
                     <label asp-for="Movie.ProducerId" class="form-label fw-bold">Producer</label>
-                    <select asp-for="Movie.ProducerId" class="form-select" asp-items="@(new SelectList(Model.Producers,"Id","Name",Model.Movie.ProducerId))">
+                    <select asp-for="Movie.ProducerId" class="form-select js-example-basic-single" asp-items="@(new SelectList(Model.Producers,"Id","Name",Model.Movie.ProducerId))">
                         <option value="">-- Select Producer --</option>
                     </select>
                     <span asp-validation-for="Movie.ProducerId" class="text-danger small"></span>
@@ -63,33 +63,37 @@
                 <!-- Cinema -->
                 <div class="mb-3">
                     <label asp-for="Movie.CinemaId" class="form-label fw-bold">Cinema</label>
-                    <select asp-for="Movie.CinemaId" class="form-select" asp-items="@(new SelectList(Model.Cinemas,"Id","Name",Model.Movie.CinemaId))">
+                    <select asp-for="Movie.CinemaId" class="form-select js-example-basic-single" asp-items="@(new SelectList(Model.Cinemas,"Id","Name",Model.Movie.CinemaId))">
                         <option value="">-- Select Cinema --</option>
                     </select>
                     <span asp-validation-for="Movie.CinemaId" class="text-danger small"></span>
                 </div>
 
                 <!-- Category -->
-                <div class="mb-3">
+                <div class="mb-2 form-group">
                     <label asp-for="Movie.Category" class="form-label fw-bold">Category</label>
-                    <select asp-for="Movie.Category" class="form-select" asp-items="Model.Categories">
-                        <option value="">-- Select Category --</option>
+                    <select asp-for="Movie.Category" class="form-select js-example-basic-single" asp-items="Model.Categories">
+                        <option class="mb-1" value="">-- Select Category --</option>
                     </select>
                     <span asp-validation-for="Movie.Category" class="text-danger small"></span>
                 </div>
 
+
                 <!-- Actors -->
-            <div class="form-group">
-                <label for="Actors" class="fw-bold">Actors</label>
-                <select id="Actors" name="SelectedActors" class="form-control js-example-basic-multiple" multiple>
-                      @foreach (var actor in Model.Actors)
-                    {
-                        var isSelected = Model.Movie.Actors_Movies?.Any(am => am.ActorId == actor.Id) ?? false;
-                        <option value="@actor.Id" selected="@(isSelected ? "selected" : null)">
-                            @actor.Name
-                        </option>
-                    }
+                <div class="form-group">
+                    <label for="Actors" class="fw-bold">Actors</label>
+                    <select id="Actors" name="SelectedActors" class="form-control js-example-basic-multiple" multiple>
+                        @foreach (var actor in Model.Actors)
+                        {
+                            
+                                var isSelected = Model.Movie.Actors_Movies?.Any(am => am.ActorId == actor.Id) ?? false;
+                                <option  value="@actor.Id" selected="@(isSelected ? "selected" : null)">
+                                    @actor.Name
+                                </option>
+                            
+                        }
                 </select>
+
             </div>
                 <div class="d-flex gap-2 mt-3">
                     <button type="submit" class="btn btn-primary">💾 Save</button>
@@ -118,6 +122,8 @@
         </div>
     </div>
 </form>
+   
+
 
 @section Scripts {
     @{
@@ -127,35 +133,35 @@
     <!-- Select2 activation -->
     <script>
         $(document).ready(function () {
+            // Single selects (Producer, Cinema, Category)
+            $('.js-example-basic-single').select2({
+                theme: "bootstrap-5",
+                width: '100%',
+                placeholder: "-- Select an option --",
+                allowClear: true
+            });
+
+            // Multiple select (Actors)
             $('.js-example-basic-multiple').select2({
+                theme: "bootstrap-5",
+                width: '100%',
                 placeholder: "Select Actors",
-                allowClear: true,
-                theme: "bootstrap-5"
+                allowClear: true
             });
         });
     </script>
-    @* select 2 *@
+
     <!-- Plugin js for this page -->
     <script src="/Admin/assets/vendors/select2/select2.min.js"></script>
     <script src="/Admin/assets/vendors/typeahead.js/typeahead.bundle.min.js"></script>
     <!-- End plugin js for this page -->
-    <!-- inject:js -->
-    <script src="/Admin/assets/js/off-canvas.js"></script>
-    <script src="/Admin/assets/js/hoverable-collapse.js"></script>
-    <script src="/Admin/assets/js/misc.js"></script>
-    <script src="/Admin/assets/js/settings.js"></script>
-    <script src="/Admin/assets/js/todolist.js"></script>
-    <script src="/Admin/assets/js/jquery.cookie.js"></script>
-    <!-- endinject -->
+
+
     <!-- Custom js for this page -->
     <script src="/Admin/assets/js/file-upload.js"></script>
     <script src="/Admin/assets/js/typeahead.js"></script>
     <script src="/Admin/assets/js/select2.js"></script>
     <!-- End custom js for this page -->
-    @* ------- *@
-
-
-
 }
 
 
@@ -165,4 +171,70 @@
     <link rel="stylesheet" href="/Admin/assets/vendors/select2/select2.min.css">
     <link rel="stylesheet" href="/Admin/assets/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
     <!-- End plugin css for this page -->
+
+    <style>
+        /* ====== Base Select Styling ====== */
+        select {
+            border: 1px solid #B66DFF;
+            padding: 6px 10px;
+            border-radius: 4px;
+            color: #333;
+        }
+
+        /* Option when selected inside the dropdown */
+        option:checked {
+            background-color: #B66DFF;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        /* ====== Select2 Styling ====== */
+
+        /* Dropdown options */
+        .select2-results__option {
+            color: #B66DFF !important;
+            font-weight: 500;
+            padding: 6px 12px;
+        }
+
+        /* Selected option highlight inside dropdown */
+        .select2-results__option--highlighted[aria-selected] {
+            background-color: #B66DFF !important;
+            color: #fff !important;
+        }
+
+        /* Selected item tags (multi-select) */
+        .select2-selection__choice {
+            background-color: #B66DFF !important;
+            color: white !important;
+            border-radius: 4px;
+            padding: 2px 6px;
+            margin-bottom: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* Placeholder text */
+        .select2-selection__placeholder {
+            color: #888 !important;
+        }
+
+        /* Selected value (single select) */
+        .select2-selection__rendered {
+            color: #B66DFF !important;
+            font-weight: 600;
+            padding-left: 4px;
+        }
+
+        /* Border around Select2 input */
+        .select2-container--default .select2-selection--single,
+        .select2-container--default .select2-selection--multiple {
+            border: 1px solid #B66DFF !important;
+            border-radius: 4px;
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+        }
+    </style>
+
+
 }
