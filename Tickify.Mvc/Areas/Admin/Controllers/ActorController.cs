@@ -1,9 +1,10 @@
 ﻿
 
+
 namespace Tickify.Mvc.Areas.Admin.Controllers;
 
 [Area(DefaultRoles.Admin)]
-//[Authorize(Roles = DefaultRoles.Admin)]
+[Authorize(Roles = DefaultRoles.Admin)]
 
 public class ActorController(
 	IUnitIfWork unitIfWork,

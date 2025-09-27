@@ -9,6 +9,8 @@ global using Tickify.Entities.Contracts;
 global using Tickify.MVC.Extensions;
 
 global using Microsoft.AspNetCore.Identity;
+global using Microsoft.AspNetCore.Authorization;
+
 global using Mapster;
 global using MapsterMapper;
 global using Microsoft.AspNetCore.Authentication.Cookies;

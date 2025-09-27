@@ -3,7 +3,7 @@ namespace LapShop.MVC.Area.Admin.Controllers
 {
 
 	[Area(DefaultRoles.Admin)]
-	//[Authorize(Roles = DefaultRoles.Admin)]
+	[Authorize(Roles = DefaultRoles.Admin)]
 	public class HomeController : Controller
     {
    

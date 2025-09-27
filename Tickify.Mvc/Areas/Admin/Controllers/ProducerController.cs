@@ -2,8 +2,8 @@
 namespace Tickify.Mvc.Areas.Admin.Controllers;
 
 	[Area(DefaultRoles.Admin)]
-	//[Authorize(Roles = DefaultRoles.Admin)]
-	public class ProducerController(
+	[Authorize(Roles = DefaultRoles.Admin)]
+public class ProducerController(
 		IUnitIfWork unitIfWork,
 		ICountryService countryService,
 		IFileService fileService) : Controller 
