@@ -5,6 +5,8 @@ global using Tickify.Entities.Models	;
 global using Tickify.Entities.ViewModels;
 global using Tickify.DataAccess.Abstractions.Consts;
 global using Tickify.MVC.Services;
+global using Tickify.Entities.Contracts;
+global using Tickify.MVC.Extensions;
 
 global using Microsoft.AspNetCore.Identity;
 global using Mapster;
