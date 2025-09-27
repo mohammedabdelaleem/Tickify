@@ -35,11 +35,13 @@ public class MovieController(
 		return View(result);
 	}
 
+
 	private async Task<MovieVm> PopulateDropdowns(Movie? movie = null, CancellationToken cancellationToken = default)
 	{
 
 		MovieVm model = new MovieVm
 		{
+			Movie = movie ?? new Movie(),
 			Actors = await _unitIfWork.Actor.GetAllAsync(cancellationToken: cancellationToken),
 			Categories = Enum.GetValues(typeof(MovieCategory))
 								 .Cast<MovieCategory>()
@@ -61,12 +63,12 @@ public class MovieController(
 	[HttpGet]
 	public async Task<IActionResult> Edit(int? id, CancellationToken cancellationToken = default)
 	{
-		MovieVm model=null;
+		MovieVm model = null;
 
 		if (id == null)
 		{
-			model= await PopulateDropdowns(cancellationToken: cancellationToken);
-			model.Movie = new Movie();
+			model = await PopulateDropdowns(cancellationToken: cancellationToken);
+			//model.Movie = new Movie();
 
 			return View(model);
 		}
@@ -76,10 +78,10 @@ public class MovieController(
 			include: q => q.Include(m => m.Actors_Movies).ThenInclude(am => am.Actor),
 			cancellationToken: cancellationToken);
 
-		if (movie == null) return NotFound();
+		if (movie == null) return View("NotFound");
 
 		model = await PopulateDropdowns(movie, cancellationToken);
-		model.Movie = movie;
+		//model.Movie = movie;
 		return View(model);
 	}
 
@@ -111,7 +113,7 @@ public class MovieController(
 			movie.ImagePath = "x.png";
 		}
 
-		
+
 		TempData["success"] = movie.Id == 0
 			? "Movie has been created successfully!"
 			: "Movie has been updated successfully!";
@@ -131,7 +133,7 @@ public class MovieController(
 
 		return RedirectToAction(nameof(Index));
 	}
-	
+
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]
@@ -148,7 +150,7 @@ public class MovieController(
 		var item = await _unitIfWork.Movie
 				.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
-	await _actorsMoviesService.RemoveAllActorsForMovieId(id, cancellationToken: cancellationToken); 
+		await _actorsMoviesService.RemoveAllActorsForMovieId(id, cancellationToken: cancellationToken);
 		bool successed = _unitIfWork.Movie.Remove(item);
 		await _unitIfWork.CompleteAsync();
 

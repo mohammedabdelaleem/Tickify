@@ -55,6 +55,9 @@ public class ActorsMoviesService(AppDbContext context) : IActorsMoviesService
 
 		await _context.SaveChangesAsync(cancellationToken);
 		return true;
+		
+		// at current case also we can get all movie actors => remove all of them => add the new selected items
+		 
 	}
 
 	public async Task<bool> RemoveAllActorsForMovieId(int movieId, CancellationToken cancellationToken = default)

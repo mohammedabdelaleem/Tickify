@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Movie>
+
+<div class="container mt-4">
+    <h2 class="mb-4">🎬 Movies</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var movie in Model)
+            {
+                <div class="col-md-4 mb-4" data-id="@movie.Id">
+                    <div class="card h-100 shadow-sm border-0">
+                        <!-- Movie Poster -->
+                        <img src="/Uploads/Movies/@movie.ImagePath"
+                             class="card-img-top"
+                             style="height:250px; object-fit:cover;"
+                             alt="@movie.Name" />
+
+                        <div class="card-body d-flex flex-column" style="background-color:#E9ECEC">
+                            <!-- Title -->
+                            <h5 class="card-title fw-bold">@movie.Name</h5>
+
+                            <!-- Category + Price -->
+                            <p class="text-muted mb-1">
+                                🎭 @movie.Category | 💲@movie.Price.ToString("C")
+                            </p>
+
+                            <!-- Dates -->
+                            <small class="text-muted mb-2">
+                                📅 @movie.StartDate.ToShortDateString() - @movie.EndDate.ToShortDateString()
+                            </small>
+
+                            <!-- Producer + Cinema -->
+                            <p class="mb-2">
+                                <strong>Producer:</strong> <a asp-area="" asp-action="Details" asp-controller="Producer" asp-route-id="@movie.ProducerId">@movie.Producer?.Name </a> <br />
+                                <strong>Cinema:</strong> <a asp-area="" asp-action="Details" asp-controller="Cinema" asp-route-id="@movie.CinemaId">@movie.Cinema?.Name </a>
+                            </p>
+
+                            <!-- Actors -->
+                            @if (movie.Actors_Movies?.Any(am => am.Actor != null) == true)
+                            {
+                                <div class="mb-2">
+                                    <strong>Actors:</strong>
+                                    <div class="d-flex flex-wrap align-items-center mt-1">
+                                        @foreach (var am in movie.Actors_Movies.Where(am => am.Actor != null).Take(3))
+                                        {
+                                            <div class="d-flex align-items-center me-3 mb-1">
+                                                <img src="/Uploads/Actors/@am.Actor.ImagePath"
+                                                     alt="@am.Actor.Name"
+                                                     class="rounded-circle border"
+                                                     style="width:32px; height:32px; object-fit:cover;" />
+                                                <small class="ms-1 text-muted">@am.Actor.Name</small>
+                                            </div>
+                                        }
+                                        @if (movie.Actors_Movies.Count(am => am.Actor != null) > 3)
+                                        {
+                                            <small class="text-muted">+@((movie.Actors_Movies.Count(am => am.Actor != null) - 3)) more</small>
+                                        }
+                                    </div>
+                                </div>
+                            }
+
+                          
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center text-muted py-5">
+            <i class="bi bi-emoji-frown fs-1"></i>
+            <p>No Movies available.</p>
+        </div>
+    }
+</div>
+
+                                     

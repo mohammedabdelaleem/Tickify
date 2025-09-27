@@ -22,13 +22,8 @@
             </p>
 
             <p>
-                <a asp-action="Details" asp-controller="Producer" asp-route-id="@Model.ProducerId" asp-area="">
-                    <strong>Producer:</strong> @Model.Producer?.Name
-              </a>
-               <br />
-                <a asp-action="Details" asp-controller="Cinema" asp-route-id="@Model.CinemaId" asp-area="">
-                    <strong>Producer:</strong> @Model.Cinema?.Name
-                </a>
+                <strong>Producer:</strong> <a asp-area="" asp-action="Details" asp-controller="Producer" asp-route-id="@Model.ProducerId">@Model.Producer?.Name </a> <br />
+                <strong>Cinema:</strong> <a asp-area="" asp-action="Details" asp-controller="Cinema" asp-route-id="@Model.CinemaId">@Model.Cinema?.Name </a> <br />
             </p>
 
             <!-- Actors -->

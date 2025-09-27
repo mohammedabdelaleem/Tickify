@@ -32,8 +32,8 @@
 
                             <!-- Producer + Cinema -->
                             <p class="mb-2">
-                                <strong>Producer:</strong> @movie.Producer?.Name <br />
-                                <strong>Cinema:</strong> @movie.Cinema?.Name
+                                <strong>Producer:</strong> <a asp-area="" asp-action="Details" asp-controller="Producer" asp-route-id="@movie.ProducerId">@movie.Producer?.Name </a> <br />
+                                <strong>Cinema:</strong> <a asp-area="" asp-action="Details" asp-controller="Cinema" asp-route-id="@movie.CinemaId">@movie.Cinema?.Name </a> 
                             </p>
 
                             <!-- Actors -->

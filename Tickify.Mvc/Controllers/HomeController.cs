@@ -1,20 +1,21 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 
 namespace Tickify.Mvc.Controllers
 {
-    public class HomeController(AppDbContext context) : Controller
+    public class HomeController(IUnitIfWork unitIfWork) : Controller
     {
-		private readonly AppDbContext _context = context;
+		private readonly IUnitIfWork _unitIfWork = unitIfWork;
 
-		public IActionResult Index()
+		public async Task<IActionResult> Index()
 		{
 			var vm = new HomeVm
 			{
-				Movies = _context.Movies.ToList(),
-				Actors = _context.Actors.ToList(),
-				Producers = _context.Producers.ToList(),
-				Cinemas = _context.Cinemas.ToList()
+				Movies = await _unitIfWork.Movie.GetAllAsync(),
+				Actors = await _unitIfWork.Actor.GetAllAsync(),
+				Producers = await _unitIfWork.Producer.GetAllAsync(),
+				Cinemas = await _unitIfWork.Cinema.GetAllAsync()
 			};
 			return View(vm);
 		}
