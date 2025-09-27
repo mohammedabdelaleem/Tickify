@@ -96,6 +96,11 @@
         </div>
     }
 </div>
+
+<form id="deleteItemForm">
+    @Html.AntiForgeryToken()
+</form>
+
 @{
     var addNewVm = new AreaControllerActionVm
             {
@@ -106,9 +111,6 @@
 }
 <partial name="_Create" model="@addNewVm" />
 
-<form id="deleteItemForm">
-    @Html.AntiForgeryToken()
-</form>
 
 @section Scripts {
     <script>

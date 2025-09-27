@@ -75,7 +75,7 @@
 						<img src="/Uploads/Producers/@producer.ImagePath" class="card-img-top" alt="@producer.Name" style="height:200px;object-fit:cover;" />
 						<div class="card-body">
 							<h5 class="card-title">@producer.Name</h5>
-							<p class="card-text">@producer.Bio</p>
+							<p class="card-text">@Html.Raw(producer.Bio)</p>
 						</div>
 					</div>
 				</div>
@@ -96,7 +96,7 @@
 						<img src="/Uploads/Cinemas/@cinema.ImagePath" class="card-img-top" alt="@cinema.Name" style="height:200px;object-fit:cover;" />
 						<div class="card-body">
 							<h5 class="card-title">@cinema.Name</h5>
-							<p class="card-text">@cinema.Description</p>
+							<p class="card-text">@Html.Raw(cinema.Description)</p>
 							<p class="text-muted"><small>@cinema.Location</small></p>
 						</div>
 					</div>
