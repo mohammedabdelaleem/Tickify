@@ -21,7 +21,7 @@ public class MovieController(IUnitIfWork unitIfWork) : Controller
 	public async Task<IActionResult> Search(string searchedKey, CancellationToken cancellationToken = default)
 	{
 		var result = await _unitIfWork.Movie.GetAllAsync(
-			predicate: x => x.Name.Contains(searchedKey) || x.Description.Contains(searchedKey),
+			predicate: x => string.IsNullOrEmpty( searchedKey) || x.Name.Contains(searchedKey) || x.Description.Contains(searchedKey),
 			include: q => q.Include(m => m.Producer)
 						   .Include(m => m.Cinema)
 						   .Include(m => m.Actors_Movies)
