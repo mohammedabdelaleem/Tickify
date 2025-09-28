@@ -65,8 +65,10 @@
 			{
 				<div class="col-md-6 col-lg-3">
 					<div class="card bg-black text-light h-100 border-0 shadow-sm">
-						<img src="/Uploads/Producers/@producer.ImagePath" class="card-img-top" alt="@producer.Name" style="height:200px;object-fit:cover;" />
-						<div class="card-body">
+<a asp-action="Details" asp-controller="Producer" asp-route-id="@producer.Id">
+							<img src="/Uploads/Producers/@producer.ImagePath" class="card-img-top" alt="@producer.Name" style="height:200px;object-fit:cover;" />
+
+</a>						<div class="card-body">
 							<h5 class="card-title">@producer.Name</h5>
 							<p class="card-text">@Html.Raw(producer.Bio)</p>
 						</div>

@@ -128,12 +128,12 @@ Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
 		return await query.SingleOrDefaultAsync(cancellationToken);
 	}
 
-	public async Task SaveAsync(T entity, string userId = "xxx", CancellationToken cancellationToken = default)
+	public async Task SaveAsync(T entity, string username, CancellationToken cancellationToken = default)
 	{
 		if (entity.Id == 0)
 		{
 			entity.CreatedDate = DateTime.UtcNow;
-			entity.CreatedBy = userId;
+			entity.CreatedBy = username;
 			await dbSet.AddAsync(entity, cancellationToken);
 		}
 		else
@@ -143,12 +143,11 @@ Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
 			if (entityDb == null)
 				throw new InvalidOperationException($"Entity with Id {entity.Id} not found.");
 
-			// todo: handle 2 lists if the entity is movie
 
 			entity.Adapt(entityDb);
 
-			entity.UpdatedDate = DateTime.UtcNow;
-			entity.UpdateddBy = userId;
+			entityDb.UpdatedDate = DateTime.UtcNow;
+			entityDb.UpdateddBy = username;
 
 			//dbSet.Update(entityDb);
 		}

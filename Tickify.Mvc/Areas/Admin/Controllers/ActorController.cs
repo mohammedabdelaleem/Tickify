@@ -77,7 +77,7 @@ public class ActorController(
 				TempData["success"] = "Item Has Updated Successfuly";
 			}
 
-			await _unitIfWork.Actor.SaveAsync(actor, cancellationToken: cancellationToken);
+			await _unitIfWork.Actor.SaveAsync(actor,User.Identity.Name, cancellationToken: cancellationToken);
 			await _unitIfWork.CompleteAsync(cancellationToken);
 		}
 

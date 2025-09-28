@@ -117,7 +117,7 @@ public class MovieController(
 			? "Movie has been created successfully!"
 			: "Movie has been updated successfully!";
 
-		await _unitIfWork.Movie.SaveAsync(movie, cancellationToken: cancellationToken);
+		await _unitIfWork.Movie.SaveAsync(movie, User.Identity.Name, cancellationToken: cancellationToken);
 		await _unitIfWork.CompleteAsync(cancellationToken); // now we have movie id if new movie
 
 		// Handle many-to-many Actors

@@ -73,7 +73,7 @@ public class CinemaController(
 				TempData["success"] = "Item Has Updated Successfuly";
 			}
 
-			await _unitIfWork.Cinema.SaveAsync(item, cancellationToken: cancellationToken);
+			await _unitIfWork.Cinema.SaveAsync(item,User.Identity.Name, cancellationToken: cancellationToken);
 			await _unitIfWork.CompleteAsync(cancellationToken);
 		}
 

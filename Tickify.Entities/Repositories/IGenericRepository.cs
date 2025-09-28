@@ -34,7 +34,7 @@ namespace Tickify.Entities.Repositories
 				Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
 				 CancellationToken cancellationToken = default);
 
-		Task SaveAsync(T entity,string userId="xxx", CancellationToken cancellationToken = default);
+		Task SaveAsync(T entity,string username, CancellationToken cancellationToken = default);
 
         bool Remove(T entity);
         bool RemoveRange(IEnumerable<T> entities);

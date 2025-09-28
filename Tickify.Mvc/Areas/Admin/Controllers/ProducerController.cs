@@ -12,7 +12,7 @@ public class ProducerController(
 		private readonly ICountryService _countryService = countryService;
 		private readonly IFileService _fileService = fileService;
 
-		[HttpGet]
+	[HttpGet]
 		public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
 		{
 			var result = await _unitIfWork.Producer.GetAllAsync(include: q=>q.Include(x=>x.Country)
@@ -74,7 +74,7 @@ public class ProducerController(
 					TempData["success"] = "Item Has Updated Successfuly";
 				}
 
-				await _unitIfWork.Producer.SaveAsync(item, cancellationToken: cancellationToken);
+				await _unitIfWork.Producer.SaveAsync(item, User.Identity.Name, cancellationToken: cancellationToken);
 				await _unitIfWork.CompleteAsync(cancellationToken);
 			}
 
