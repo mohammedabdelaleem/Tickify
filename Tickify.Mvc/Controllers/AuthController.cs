@@ -69,7 +69,7 @@ public class AuthController
 
 			
 			// confirm email
-			await ConfirmEmail(user);
+			return await ConfirmEmail(user);
 		}
 
 		foreach (var error in result.Errors)
@@ -114,9 +114,11 @@ public class AuthController
 		var result = await _userManager.ConfirmEmailAsync(user, token);
 		if (result.Succeeded)
 		{
+			TempData["success"] = "Email Confirmed Successfuly";
 			return View("ConfirmEmailSuccess");
 		}
 
+		TempData["success"] = "Error While Confirming Email";
 		return View("ConfirmEmailFailed");
 	}
 
