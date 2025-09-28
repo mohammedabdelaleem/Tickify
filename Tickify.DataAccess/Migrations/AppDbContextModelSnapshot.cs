@@ -211,7 +211,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasIndex("CountryId");
 
-                    b.ToTable("Actors", (string)null);
+                    b.ToTable("Actors");
 
                     b.HasData(
                         new
@@ -286,7 +286,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasIndex("MovieId");
 
-                    b.ToTable("Actors_Movies", (string)null);
+                    b.ToTable("Actors_Movies");
 
                     b.HasData(
                         new
@@ -432,8 +432,8 @@ namespace Tickify.Mvc.Migrations
 
                     b.Property<string>("FullName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
 
                     b.Property<bool>("IsDisabled")
                         .HasColumnType("bit");
@@ -501,6 +501,24 @@ namespace Tickify.Mvc.Migrations
                             SecurityStamp = "35744942C16C49B9B2300A03094FAF85",
                             TwoFactorEnabled = false,
                             UserName = "admin@tickify.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd12d7",
+                            Email = "user@tickify.com",
+                            EmailConfirmed = true,
+                            FullName = "tickify user",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER@TICKIFY.COM",
+                            NormalizedUserName = "USER@TICKIFY.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A7D",
+                            TwoFactorEnabled = false,
+                            UserName = "user@tickify.com"
                         });
                 });
 
@@ -543,7 +561,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Cinemas", (string)null);
+                    b.ToTable("Cinemas");
 
                     b.HasData(
                         new
@@ -612,7 +630,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Countries", (string)null);
+                    b.ToTable("Countries");
 
                     b.HasData(
                         new
@@ -1919,7 +1937,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasIndex("ProducerId");
 
-                    b.ToTable("Movies", (string)null);
+                    b.ToTable("Movies");
 
                     b.HasData(
                         new
@@ -2039,7 +2057,7 @@ namespace Tickify.Mvc.Migrations
 
                     b.HasIndex("CountryId");
 
-                    b.ToTable("Producers", (string)null);
+                    b.ToTable("Producers");
 
                     b.HasData(
                         new

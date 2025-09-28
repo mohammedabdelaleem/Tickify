@@ -62,7 +62,7 @@ public static class DependencyInjection
 			options.SignIn.RequireConfirmedPhoneNumber = false;
 
 			options.Password.RequiredLength = 8;
-			options.SignIn.RequireConfirmedEmail = false; // todo 
+			options.SignIn.RequireConfirmedEmail = true; // todo 
 			options.User.RequireUniqueEmail = true;
 
 			options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);

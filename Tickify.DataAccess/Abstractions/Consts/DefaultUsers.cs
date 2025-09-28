@@ -9,4 +9,14 @@ public static class DefaultUsers
 	public const string AdminConcurrencyStamp = "01078f6e-267c-7c96-b179-d2e127b3bb2c";
 	public const string AdminPasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==";
 
+
+
+	public const string UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c";
+	public const string UserName = "tickify user";
+	public const string UserEmail = "user@tickify.com";
+	public const string UserSecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A7D";
+	public const string UserConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd12d7";
+	public const string UserPasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==";
+
+
 }

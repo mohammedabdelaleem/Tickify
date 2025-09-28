@@ -1,4 +1,5 @@
-﻿using Tickify.Entities.Contracts.Auth;
+﻿using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages;
+using Tickify.Entities.Contracts.Auth;
 
 namespace Tickify.Mvc.Controllers;
 
@@ -56,42 +57,19 @@ public class AuthController
 
 		if (result.Succeeded)
 		{
-			// auto login if not admin <...........super............>
-			if (!User.IsInRole(DefaultRoles.Admin))
-			{
-				await _signInManager.SignInAsync(user, isPersistent: true);
-			}
-
-			// Assign role: if {{admin}} selected one -→ use it, otherwise fallback to DefaultRoles.Member
+			// Assign role
 			var selectedRole = !string.IsNullOrWhiteSpace(model.RegisterReq.Role)
 				? model.RegisterReq.Role
 				: DefaultRoles.Member;
 
-			// ensure role exists
 			if (!await _roleManager.RoleExistsAsync(selectedRole))
-			{
 				await _roleManager.CreateAsync(new ApplicationRole { Name = selectedRole });
-			}
 
-			var roleResult = await _userManager.AddToRoleAsync(user, selectedRole);
-			if (!roleResult.Succeeded)
-			{
-				foreach (var error in roleResult.Errors)
-					ModelState.AddModelError("", error.Description);
+			await _userManager.AddToRoleAsync(user, selectedRole);
 
-				model.Roles = await _roleManager.Roles.Where(x => !x.IsDeleted).ToListAsync(cancellationToken);
-				return View(model);
-			}
-
-			// redirect
-			if (!string.IsNullOrEmpty(returnUrl))
-				return Redirect(returnUrl);
-
-			if (User.IsInRole(DefaultRoles.Admin))
-				return RedirectToAction("List", "User",new {area= DefaultRoles.Admin });
 			
-
-			return RedirectToAction("Index", "Home");
+			// confirm email
+			await ConfirmEmail(user);
 		}
 
 		foreach (var error in result.Errors)
@@ -101,6 +79,45 @@ public class AuthController
 
 		model.Roles = await _roleManager.Roles.Where(x => !x.IsDeleted).ToListAsync(cancellationToken);
 		return View(model);
+	}
+
+	private async Task<IActionResult> ConfirmEmail(ApplicationUser user)
+	{
+		// Generate email confirmation token
+		var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+
+		var confirmationLink = Url.Action(
+			nameof(ConfirmEmail),
+			"Auth",
+			new { userId = user.Id, token },
+			protocol: Request.Scheme);
+
+		var subject = "Confirm your email - Tickify";
+		var body = $"Hi {user.FullName},<br/>" +
+				   $"Please confirm your account by clicking this link: <a href='{confirmationLink}'>Confirm Email</a>";
+
+		await _emailService.SendEmailAsync(user.Email!, subject, body);
+
+		// Show a view that tells the user to check their email
+		return View("RegisterConfirmation");
+	}
+
+	public async Task<IActionResult> ConfirmEmail(string userId, string token)
+	{
+		if (userId == null || token == null)
+			return RedirectToAction("Index", "Home");
+
+		var user = await _userManager.FindByIdAsync(userId);
+		if (user == null)
+			return NotFound("User not found");
+
+		var result = await _userManager.ConfirmEmailAsync(user, token);
+		if (result.Succeeded)
+		{
+			return View("ConfirmEmailSuccess");
+		}
+
+		return View("ConfirmEmailFailed");
 	}
 
 
@@ -153,8 +170,11 @@ public class AuthController
 
 		if (loginResult.IsNotAllowed)
 		{
-			ModelState.AddModelError(string.Empty, "You are not allowed to login. Please confirm your email or contact support.");
-			return View(request);
+			//ModelState.AddModelError(string.Empty, "You are not allowed to login. Please confirm your email or contact support.");
+			//return View(request);
+
+			return await ConfirmEmail(user);
+
 		}
 
 		if (loginResult.RequiresTwoFactor)

@@ -20,6 +20,19 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
 			SecurityStamp = DefaultUsers.AdminSecurityStamp,
 			EmailConfirmed = true, // don't forget this , We don't need default admin to sign in
 			PasswordHash = DefaultUsers.AdminPasswordHash
+		},
+		new ApplicationUser
+		{
+			Id = DefaultUsers.UserId,
+			FullName = DefaultUsers.UserName,
+			Email = DefaultUsers.UserEmail,
+			NormalizedEmail = DefaultUsers.UserEmail.ToUpper(),
+			UserName = DefaultUsers.UserEmail,
+			NormalizedUserName = DefaultUsers.UserEmail.ToUpper(),
+			ConcurrencyStamp = DefaultUsers.UserConcurrencyStamp,
+			SecurityStamp = DefaultUsers.UserSecurityStamp,
+			EmailConfirmed = true, 
+			PasswordHash = DefaultUsers.UserPasswordHash
 		});
 
 	}
