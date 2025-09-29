@@ -15,16 +15,23 @@ public class ActorsMoviesService(AppDbContext context) : IActorsMoviesService
 
 	}
 
-	public Task<List<Actor_Movie>> GetAllActorsMoviesAsync(int movieId, int actorId, CancellationToken cancellationToken = default)
+	public Task<List<Actor_Movie>> GetAllActorsMoviesAsync(
+		int? movieId=null,
+		int? actorId = null,
+		CancellationToken cancellationToken = default)
 	{
+		var query = _context.Actors_Movies
+			.Include(x => x.Actor)
+			.Include(x => x.Movie)
+			.AsQueryable();
 
-		return _context.Actors_Movies
-			.Where(x => x.ActorId == actorId && x.MovieId == movieId)
-			.Include(x=>x.Actor)
-			.Include(x=>x.Movie)
-			.ToListAsync(cancellationToken);
+		if (actorId.HasValue)
+			query = query.Where(x => x.ActorId == actorId.Value);
 
+		if (movieId.HasValue)
+			query = query.Where(x => x.MovieId == movieId.Value);
 
+		return query.ToListAsync(cancellationToken);
 	}
 
 	public async Task<bool> SaveAsync(List<Actor_Movie> items, int movieId, CancellationToken cancellationToken = default)

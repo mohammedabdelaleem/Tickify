@@ -2,8 +2,7 @@
 
 public interface IActorsMoviesService
 {
-	Task<List<Actor_Movie>> GetAllActorsMoviesAsync(int movieId , int actorId, CancellationToken cancellationToken=default);
-	Task<List<Actor_Movie>> GetAllInShortActorsMoviesAsync(int movieId , int actorId, CancellationToken cancellationToken=default);
+	public Task<List<Actor_Movie>> GetAllActorsMoviesAsync(int? movieId = null, int? actorId = null,CancellationToken cancellationToken = default); Task<List<Actor_Movie>> GetAllInShortActorsMoviesAsync(int movieId , int actorId, CancellationToken cancellationToken=default);
 
 	Task<bool> SaveAsync(List<Actor_Movie> items , int movieId, CancellationToken cancellationToken = default);
 

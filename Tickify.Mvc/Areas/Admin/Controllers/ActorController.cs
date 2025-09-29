@@ -9,11 +9,13 @@ namespace Tickify.Mvc.Areas.Admin.Controllers;
 public class ActorController(
 	IUnitIfWork unitIfWork,
 	ICountryService countryService,
-	IFileService fileService) : Controller
+	IFileService fileService,
+	IActorsMoviesService actorsMoviesService) : Controller
 {
 	private readonly IUnitIfWork _unitIfWork = unitIfWork;
 	private readonly ICountryService _countryService = countryService;
 	private readonly IFileService _fileService = fileService;
+	private readonly IActorsMoviesService _actorsMoviesService = actorsMoviesService;
 
 	[HttpGet]
 	public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
@@ -98,10 +100,13 @@ public class ActorController(
 	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
 	{
 		var item = await _unitIfWork.Actor.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
-		bool successed =  _unitIfWork.Actor.Remove(item);
+		var actorMovies = await _actorsMoviesService.GetAllActorsMoviesAsync(actorId: item.Id, cancellationToken: cancellationToken);
+		bool lstRemoved = await _actorsMoviesService.RemoveRange(actorMovies, cancellationToken);
+
+		bool actorRemoved =  _unitIfWork.Actor.Remove(item);
 		await _unitIfWork.CompleteAsync();
 
-		if (successed)
+		if (actorRemoved && lstRemoved)
 
 			return Json(new { success = true, message = "Item Deleted Successfully" });
 
