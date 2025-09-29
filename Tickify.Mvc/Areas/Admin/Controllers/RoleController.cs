@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Threading;
 using System.Threading.Tasks;
+using Tickify.Entities.ViewModels;
 
 namespace Tickify.Mvc.Areas.Admin.Controllers;
 
@@ -48,24 +49,28 @@ public class RoleController(RoleManager<ApplicationRole> roleManager) : Controll
 			}
 		}
 
-
 		TempData["success"] = $"'{targetRole.Name}' has been set as the default role!";
 		return RedirectToAction(nameof(Index));
 	}
 
+	
 	[HttpGet]
 	public async Task<IActionResult> Edit(string? id, CancellationToken cancellationToken = default)
 	{
 		if (id == null)
-			return View(new ApplicationRole());
+			return View(new RoleVm() );
 
-		var result = await _roleManager.Roles.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
-		return View(result);
+		var role = await _roleManager.Roles
+			.Where(x => x.Id == id)
+			.ProjectToType<RoleVm>()
+			.SingleOrDefaultAsync(cancellationToken);
+
+		return View(role);
 	}
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]
-	public async Task<IActionResult> Save(ApplicationRole item, CancellationToken cancellationToken = default)
+	public async Task<IActionResult> Save(RoleVm item, CancellationToken cancellationToken = default)
 	{
 		if (!ModelState.IsValid)
 		{
@@ -74,23 +79,75 @@ public class RoleController(RoleManager<ApplicationRole> roleManager) : Controll
 
 		if (string.IsNullOrEmpty(item.Id))
 		{
+			
 			if (await _roleManager.RoleExistsAsync(item.Name))
 			{
 				ModelState.AddModelError("", "Role already exists.");
 				return View(nameof(Edit), item);
 			}
 
-			await _roleManager.CreateAsync(item);
+			var newRole = new ApplicationRole
+			{
+				Name = item.Name,
+				NormalizedName = item.Name.ToUpperInvariant(),
+				IsDefault = item.IsDefault,
+				
+			};
+
+			await _roleManager.CreateAsync(newRole);
+
+			// Ensure only one default role
+			if (item.IsDefault)
+			{
+				await UnsetOtherDefaultsAsync(newRole.Id, cancellationToken);
+			}
+
 			TempData["success"] = "Role has been created successfully!";
 		}
 		else
 		{
-			await _roleManager.UpdateAsync(item);
+			// UPDATE
+			var targetRole = await _roleManager.Roles
+				.FirstOrDefaultAsync(x => x.Id == item.Id, cancellationToken);
+
+			if (targetRole == null)
+			{
+				TempData["error"] = "Role not found.";
+				return RedirectToAction(nameof(Index));
+			}
+
+			targetRole.Name = item.Name;
+			targetRole.NormalizedName = item.Name.ToUpperInvariant();
+			
+
+			await _roleManager.UpdateAsync(targetRole);
+
+			if (item.IsDefault)
+			{
+				await UnsetOtherDefaultsAsync(targetRole.Id, cancellationToken);
+			}
+
 			TempData["success"] = "Role has been updated successfully!";
 		}
 
 		return RedirectToAction(nameof(Index));
 	}
+
+	private async Task UnsetOtherDefaultsAsync(string roleId, CancellationToken cancellationToken)
+	{
+		var roles = await _roleManager.Roles.ToListAsync(cancellationToken);
+
+		foreach (var role in roles)
+		{
+			bool shouldBeDefault = role.Id == roleId;
+			if (role.IsDefault != shouldBeDefault)
+			{
+				role.IsDefault = shouldBeDefault;
+				await _roleManager.UpdateAsync(role);
+			}
+		}
+	}
+
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]

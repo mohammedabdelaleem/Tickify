@@ -37,7 +37,7 @@
                     <ul class="navbar-nav flex-grow-1">
                         <!-- Movies -->
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Movie" asp-action="Index">
+                            <a class="nav-link text-dark" href="/">
                                 <i class="bi bi-film"></i> Movies
                             </a>
                         </li>
@@ -64,6 +64,16 @@
                                     <li>
                                         <a class="dropdown-item" asp-controller="Actor" asp-action="Index" asp-area="Admin">
                                             <i class="bi bi-person-square"></i> Actors
+                                        </a>
+                                    </li>
+                                     <li>
+                                        <a class="dropdown-item" asp-controller="User" asp-action="Index" asp-area="Admin">
+                                            <i class="bi bi-people"></i> Users
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Role" asp-action="Index" asp-area="Admin">
+                                            <i class="bi bi-water   "></i> Roles
                                         </a>
                                     </li>
                                 </ul>
