@@ -423,6 +423,11 @@ namespace Tickify.Mvc.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(21)
+                        .HasColumnType("nvarchar(21)");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -482,6 +487,10 @@ namespace Tickify.Mvc.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasDiscriminator().HasValue("ApplicationUser");
+
+                    b.UseTphMappingStrategy();
 
                     b.HasData(
                         new
@@ -2112,6 +2121,130 @@ namespace Tickify.Mvc.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Tickify.Entities.Models.SalesInvoice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("City")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CurrentState")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DelivryDate")
+                        .HasColumnType("datetime");
+
+                    b.Property<string>("DelivryManId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("InvoiceDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasDefaultValueSql("(getdate())");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OrderStatus")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("PaymentDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PaymentIntentId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PaymentStatus")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SessionId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ShippingDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal?>("Total")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("TrackingNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("UserName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("SalesInvoices");
+                });
+
+            modelBuilder.Entity("Tickify.Entities.Models.SalesInvoiceItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("InvoiceId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("InvoicePrice")
+                        .HasColumnType("decimal(8, 2)");
+
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Qty")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InvoiceId");
+
+                    b.HasIndex("MovieId");
+
+                    b.ToTable("SalesInvoiceItems");
+                });
+
             modelBuilder.Entity("Tickify.Entities.Models.ApplicationRole", b =>
                 {
                     b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityRole");
@@ -2143,6 +2276,13 @@ namespace Tickify.Mvc.Migrations
                             IsDefault = true,
                             IsDeleted = false
                         });
+                });
+
+            modelBuilder.Entity("Tickify.Entities.Models.DelivryMan", b =>
+                {
+                    b.HasBaseType("Tickify.Entities.Models.ApplicationUser");
+
+                    b.HasDiscriminator().HasValue("DelivryMan");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -2256,6 +2396,36 @@ namespace Tickify.Mvc.Migrations
                     b.Navigation("Country");
                 });
 
+            modelBuilder.Entity("Tickify.Entities.Models.SalesInvoice", b =>
+                {
+                    b.HasOne("Tickify.Entities.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Tickify.Entities.Models.SalesInvoiceItem", b =>
+                {
+                    b.HasOne("Tickify.Entities.Models.SalesInvoice", "Invoice")
+                        .WithMany("SalesInvoiceItems")
+                        .HasForeignKey("InvoiceId")
+                        .IsRequired()
+                        .HasConstraintName("FK_TbSalesInvoiceItems_TbSalesInvoices");
+
+                    b.HasOne("Tickify.Entities.Models.Movie", "Movie")
+                        .WithMany("SalesInvoiceItems")
+                        .HasForeignKey("MovieId")
+                        .IsRequired()
+                        .HasConstraintName("FK_TbSalesInvoiceItems_TbItems");
+
+                    b.Navigation("Invoice");
+
+                    b.Navigation("Movie");
+                });
+
             modelBuilder.Entity("Tickify.Entities.Models.Actor", b =>
                 {
                     b.Navigation("Actors_Movies");
@@ -2269,11 +2439,18 @@ namespace Tickify.Mvc.Migrations
             modelBuilder.Entity("Tickify.Entities.Models.Movie", b =>
                 {
                     b.Navigation("Actors_Movies");
+
+                    b.Navigation("SalesInvoiceItems");
                 });
 
             modelBuilder.Entity("Tickify.Entities.Models.Producer", b =>
                 {
                     b.Navigation("Movies");
+                });
+
+            modelBuilder.Entity("Tickify.Entities.Models.SalesInvoice", b =>
+                {
+                    b.Navigation("SalesInvoiceItems");
                 });
 #pragma warning restore 612, 618
         }

@@ -11,13 +11,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
 	public DbSet<Producer> Producers { get; set; }
 	public DbSet<Cinema> Cinemas { get; set; }
 	public DbSet<Country> Countries { get; set; }
-
-
+	public DbSet<SalesInvoice> SalesInvoices { get; set; }
+	public DbSet<SalesInvoiceItem> SalesInvoiceItems { get; set; }
 
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
 	{
 		modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
-
 
 		// change on delete behaviour
 		var cascadeFKs = modelBuilder.Model

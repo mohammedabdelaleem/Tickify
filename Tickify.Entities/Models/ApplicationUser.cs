@@ -1,7 +1,7 @@
 ﻿
 namespace Tickify.Entities.Models;
 
-public sealed class ApplicationUser : IdentityUser
+public class ApplicationUser : IdentityUser
 {
 	public ApplicationUser()
 	{

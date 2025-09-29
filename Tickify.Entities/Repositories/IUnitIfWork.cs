@@ -11,6 +11,7 @@ namespace Tickify.Entities.Repositories
 
 
 
+
 		Task<int> CompleteAsync(CancellationToken cancellationToken = default); // save changes
     }
 }

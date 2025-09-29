@@ -51,5 +51,7 @@ public class Movie : BaseEntity
 
 	[ValidateNever]
 	public List<Actor_Movie> Actors_Movies { get; set; } = [];
+	public virtual ICollection<SalesInvoiceItem> SalesInvoiceItems { get; set; } = [];
+
 
 }
