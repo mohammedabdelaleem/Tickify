@@ -13,9 +13,9 @@ public class SalesInvoice
 
 	// carrier (delivery man user)
 	public string? DelivryManId { get; set; }
+
 	[ValidateNever]
 	public virtual ApplicationUser DelivryMan { get; set; }
-
 
 	public DateTime DelivryDate { get; set; }
 

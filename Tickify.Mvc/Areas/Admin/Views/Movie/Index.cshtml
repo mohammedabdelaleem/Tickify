@@ -70,7 +70,7 @@
                                 class="btn btn-warning btn-sm text-white">
                                     <i class="bi bi-pencil-square"></i> Edit
                                 </a>
-                                <a href="javascript:void(0)" onclick="deleteItem(@movie.Id)"
+                                <a data-id="@movie.Id" href="javascript:void(0)" onclick="deleteMovie(@movie.Id)"
                                 class="btn btn-danger btn-sm">
                                     <i class="bi bi-trash"></i> Delete
                                 </a>
@@ -113,45 +113,7 @@
 
 
 @section Scripts {
-    <script>
-        function deleteItem(movieId) {
-            Swal.fire({
-                title: "Are you sure?",
-                text: "This movie will be deleted permanently!",
-                icon: "warning",
-                showCancelButton: true,
-                confirmButtonColor: "#3085d6",
-                cancelButtonColor: "#d33",
-                confirmButtonText: "Yes, delete it!"
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: '@Url.Action("Delete", "Movie", new { area = "Admin" })',
-                        type: "POST",
-                        data: {
-                            __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val(),
-                            id: movieId
-                        },
-                        success: function (response) {
-                            if (response.success) {
-                                toastr.success(response.message);
-                                $(`[data-id='${movieId}']`).remove();
-                                Swal.fire("Deleted!", "Movie has been deleted.", "success");
-                            } else {
-                                toastr.error("Error: " + response.message);
-                            }
-                        },
-                        error: function (xhr, status, error) {
-                            toastr.error("Something went wrong " + error);
-                        }
-                    });
-                }
-            });
-        }
-    </script>
-
-
-
+    <script src="~/js/deleteitem.js"></script>
 }
 
 

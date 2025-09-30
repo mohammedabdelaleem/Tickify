@@ -44,7 +44,7 @@
                                        class="btn btn-warning text-white">
                                         <i class="bi bi-pencil-square"></i> Edit
                                     </a>
-                                    <a onclick="deleteRole('@item.Id')"
+                                    <a onclick="deleteItem('@item.Id', 'Role')"
                                        class="btn btn-danger">
                                         <i class="bi bi-trash"></i> Delete
                                     </a>
@@ -81,43 +81,5 @@
 <partial name="_Create" model="@addNewVm" />
 
 @section Scripts {
-    <script>
-        function deleteRole(roleId) {
-            Swal.fire({
-                title: "Are you sure?",
-                text: "You won't be able to revert this!",
-                icon: "warning",
-                showCancelButton: true,
-                confirmButtonColor: "#3085d6",
-                cancelButtonColor: "#d33",
-                confirmButtonText: "Yes, delete it!"
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: '@Url.Action("Delete", "Role", new { area = "Admin" })',
-                        type: "POST",
-                        data: {
-                            __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val(),
-                            id: roleId
-                        },
-                        success: function (response) {
-                            if (response.success) {
-                                toastr.success(response.message);
-
-                                // remove row dynamically
-                                $(`tr[data-id='${roleId}']`).remove();
-
-                                Swal.fire("Deleted!", "Role has been deleted.", "success");
-                            } else {
-                                toastr.error("Error: " + response.message);
-                            }
-                        },
-                        error: function (xhr, status, error) {
-                            toastr.error("Something went wrong " + error);
-                        }
-                    });
-                }
-            });
-        }
-    </script>
+    <script src="~/js/deleteitem.js"></script>
 }

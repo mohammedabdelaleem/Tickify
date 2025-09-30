@@ -83,6 +83,24 @@ public class UserController(
 		await _userManager.UpdateAsync(user);
 		return RedirectToAction(nameof(Index));
 	}
+
+
+	[HttpPost]
+	[ValidateAntiForgeryToken]
+	public async Task<IActionResult> Delete(string id, CancellationToken cancellationToken = default)
+	{
+		var user = await _userManager.Users.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+		if (user == null)
+			return Json(new { success = false, message = "User not found." });
+
+		var result = await _userManager.DeleteAsync(user);
+
+		if (result.Succeeded)
+			return Json(new { success = true, message = "User deleted successfully." });
+
+		return Json(new { success = false, message = "Error while deleting the User." });
+	}
+
 }
 
 

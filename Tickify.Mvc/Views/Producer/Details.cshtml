@@ -41,7 +41,9 @@
                         </dd>
 
                         <dt class="col-sm-4">Updated By</dt>
-                        <dd class="col-sm-8">@(Model.UpdateddBy ?? "N/A")</dd>
+                        <dd class="col-sm-8">
+                            @(string.IsNullOrWhiteSpace(Model.UpdateddBy) ? "N/A" : Model.UpdateddBy)
+                        </dd>
 
                         <dt class="col-sm-4">Updated Date</dt>
                         <dd class="col-sm-8">
