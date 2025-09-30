@@ -21,6 +21,11 @@ It allows users to browse movies, manage shopping carts, and place orders, while
 - 🗑️ AJAX-based **deletion with SweetAlert2 confirmation**.
 - 📊 Role-based **dashboard and reporting**.
 
+### 🚚 Delivery Man Features
+- 📦 View assigned deliveries.
+- 🚀 Update order status.
+- ✅ Confirm delivery completion.
+
 ### ⚙️ Technical Features
 - **Entity Framework Core** Code-First with migrations.
 - **View Components** (e.g., ShoppingCartSummary).
@@ -45,77 +50,54 @@ It allows users to browse movies, manage shopping carts, and place orders, while
 ---
 
 ## 📂 Project Structure
+
+```bash
 Tickify/
 │── Tickify.sln
 │
-├── Tickify.Mvc/ # ASP.NET Core MVC project
-│ ├── Controllers/ # Controllers (Movies, Actors, Users, Admin, etc.)
-│ ├── Models/ # Entity models (Movie, Actor, Producer, Cinema, etc.)
-│ ├── ViewModels/ # View Models & DTOs
-│ ├── Views/ # Razor Views
-│ ├── Migrations/ # EF Core migrations
-│ ├── Data/ # DbContext, Seed Data
-│ ├── Services/ # Business logic (Repositories, Managers)
-│ ├── wwwroot/ # Static assets (CSS, JS, images)
-│ └── Program.cs / Startup.cs
+├── Tickify.Mvc/               # ASP.NET Core MVC project
+│   ├── Controllers/           # Controllers (Movies, Actors, Users, Admin, etc.)
+│   ├── Models/                # Entity models (Movie, Actor, Producer, Cinema, etc.)
+│   ├── ViewModels/            # View Models & DTOs
+│   ├── Views/                 # Razor Views
+│   ├── Migrations/            # EF Core migrations
+│   ├── Data/                  # DbContext, Seed Data
+│   ├── Services/              # Business logic (Repositories, Managers)
+│   ├── wwwroot/               # Static assets (CSS, JS, images)
+│   └── Program.cs / Startup.cs
 │
-└── README.md # Project documentation
-
-
----
-
-## 🚀 Getting Started
-
-### ✅ Prerequisites
-Make sure you have installed:
-- [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download)
-- [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) (or Dockerized SQL Server)
-- [Visual Studio 2022](https://visualstudio.microsoft.com/) or [Rider](https://www.jetbrains.com/rider/)
-
-### ⚙️ Setup & Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/tickify.git
-   cd tickify/Tickify.Mvc
-
+└── README.md                  # Project documentation
 🚀 Getting Started
 ✅ Prerequisites
-
 Make sure you have installed:
 
 .NET 8 SDK
 
-SQL Server
- (or Dockerized SQL Server)
+SQL Server (or Dockerized SQL Server)
 
-Visual Studio 2022
- or Rider
+Visual Studio 2022 or Rider
 
 ⚙️ Setup & Installation
-
 Clone the repository
 
+bash
+Copy code
 git clone https://github.com/your-username/tickify.git
 cd tickify/Tickify.Mvc
+Update the database
 
-
-Update database
-
+bash
+Copy code
 dotnet ef database update
-
-
 Run the application
 
+bash
+Copy code
 dotnet run
+Open in browser: https://localhost:5001
 
-
-Navigate to https://localhost:5001
-
-
-### 🎮 Usage
-#### 👥 User
-
+🎮 Usage
+👥 User
 Register / Login
 
 Browse movies & actors
@@ -124,8 +106,7 @@ Add tickets to cart
 
 Checkout with order summary
 
-#### 🛠️ Admin
-
+🛠️ Admin
 Manage actors, producers, movies, and cinemas
 
 Assign/remove roles
@@ -134,16 +115,13 @@ Lock/unlock users
 
 Manage invoices
 
-#### 🛠️ Delivery Man
-
+🚚 Delivery Man
 View assigned deliveries
 
 Update order status
 
 Confirm delivery completion
 
-
 📜 License
-
 This project is licensed under the MIT License.
 You are free to use, modify, and distribute this project for personal or commercial purposes.
