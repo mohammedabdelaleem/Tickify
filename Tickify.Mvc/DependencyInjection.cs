@@ -27,6 +27,8 @@ public static class DependencyInjection
 					.ValidateDataAnnotations()
 					.ValidateOnStart();
 
+		services.Configure<StripeKeys>(configuration.GetSection(nameof(StripeKeys)));
+
 
 		#region Adding Custome Services
 		services.AddTransient<IEmailService, EmailService>();
@@ -35,6 +37,11 @@ public static class DependencyInjection
 
 		services.AddScoped<IUnitIfWork, UnitOfWork>();
 		services.AddScoped<IActorsMoviesService, ActorsMoviesService>();
+
+		services.AddScoped<ISalesInvoiceService, SalesInvoiceService>();
+		services.AddScoped<ISalesInvoiceItemsService, SalesInvoiceItemsService>();
+		services.AddScoped<ICartService, CartService>();
+
 
 
 		#endregion

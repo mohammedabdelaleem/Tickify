@@ -1,0 +1,82 @@
+﻿@model OrderVm
+@using Tickify.Entities.ViewModels
+@using Microsoft.Extensions.Options
+@inject IOptions<StripeKeys> Stripe
+
+<h2>Checkout</h2>
+<div class="container">
+
+    <div class="row">
+        <div class="col-md-7">
+            <form asp-action="PlaceOrder" method="post">
+                <div asp-validation-summary="All" class="text-danger"></div> 
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input asp-for="CustomerName" class="form-control" required/>
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input asp-for="Address" class="form-control" required />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input asp-for="Phone" class="form-control" required />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+
+                </div>
+                <div class="form-group">
+                    <label>City</label>
+                    <input asp-for="City" class="form-control" required />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea asp-for="Notes" class="form-control" ></textarea>
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+
+                </div>
+
+                <div class="row cart-buttons">
+                    <button type="submit" class="btn btn-success col-4">Confirm Order</button>
+                    <div class="col-6"><a asp-controller="Home" asp-action="Index" class="btn btn-solid">continue shopping</a></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-md-5">
+            <h4>Your Invoice</h4>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Cart.Items)
+                    {
+                        <tr>
+                            <td>@item.MovieName</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Price</td>
+                            <td>@item.Total</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-right"><b>Grand Total</b></td>
+                        <td>@Model.Cart.Total</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+</div>

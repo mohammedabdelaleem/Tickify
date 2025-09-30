@@ -423,11 +423,6 @@ namespace Tickify.Mvc.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Discriminator")
-                        .IsRequired()
-                        .HasMaxLength(21)
-                        .HasColumnType("nvarchar(21)");
-
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -487,10 +482,6 @@ namespace Tickify.Mvc.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
-
-                    b.HasDiscriminator().HasValue("ApplicationUser");
-
-                    b.UseTphMappingStrategy();
 
                     b.HasData(
                         new
@@ -2151,7 +2142,7 @@ namespace Tickify.Mvc.Migrations
                         .HasColumnType("datetime");
 
                     b.Property<string>("DelivryManId")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("InvoiceDate")
                         .ValueGeneratedOnAdd()
@@ -2202,6 +2193,8 @@ namespace Tickify.Mvc.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("DelivryManId");
 
                     b.HasIndex("UserId");
 
@@ -2276,13 +2269,6 @@ namespace Tickify.Mvc.Migrations
                             IsDefault = true,
                             IsDeleted = false
                         });
-                });
-
-            modelBuilder.Entity("Tickify.Entities.Models.DelivryMan", b =>
-                {
-                    b.HasBaseType("Tickify.Entities.Models.ApplicationUser");
-
-                    b.HasDiscriminator().HasValue("DelivryMan");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -2398,11 +2384,17 @@ namespace Tickify.Mvc.Migrations
 
             modelBuilder.Entity("Tickify.Entities.Models.SalesInvoice", b =>
                 {
+                    b.HasOne("Tickify.Entities.Models.ApplicationUser", "DelivryMan")
+                        .WithMany()
+                        .HasForeignKey("DelivryManId");
+
                     b.HasOne("Tickify.Entities.Models.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("DelivryMan");
 
                     b.Navigation("User");
                 });

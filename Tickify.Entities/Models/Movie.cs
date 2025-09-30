@@ -24,7 +24,7 @@ public class Movie : BaseEntity
 	public DateTime EndDate { get; set; }
 
 	[Required]
-	public double Price { get; set; }
+	public decimal Price { get; set; }
 
 	[Required]
 	public MovieCategory Category { get; set; }

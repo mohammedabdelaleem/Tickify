@@ -13,6 +13,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
 	public DbSet<Country> Countries { get; set; }
 	public DbSet<SalesInvoice> SalesInvoices { get; set; }
 	public DbSet<SalesInvoiceItem> SalesInvoiceItems { get; set; }
+	public DbSet<VwSalesInvoice> VwSalesInvoices { get; set; }
 
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
 	{
@@ -29,6 +30,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
 		}
 		/////////
 
+
+		modelBuilder.Entity<VwSalesInvoice>(entity =>
+		{
+			entity.HasNoKey();
+			entity.ToView("VwSalesInvoices");
+		});
 		base.OnModelCreating(modelBuilder);
 	}
 }

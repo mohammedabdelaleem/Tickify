@@ -1,3 +1,3 @@
-﻿namespace Tickify.Entities.Models;
+﻿//namespace Tickify.Entities.Models;
 
-public class DelivryMan : ApplicationUser{  }
+//public class DelivryMan : ApplicationUser{  }
