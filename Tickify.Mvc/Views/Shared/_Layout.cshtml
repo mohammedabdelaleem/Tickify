@@ -76,6 +76,11 @@
                                             <i class="bi bi-water   "></i> Roles
                                         </a>
                                     </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Order" asp-action="Index" asp-area="Admin">
+                                            <i class="bi bi-ocean"></i> Orders
+                                        </a>
+                                    </li>
                                 </ul>
                             </li>
                         }
@@ -88,6 +93,10 @@
                             <i class="bi bi-search"></i> 
                         </button>
                     </form>
+
+                    <ul class="navbar-nav">
+                        @await Component.InvokeAsync("ShoppingCartSummary")
+                    </ul>
 
                     <partial name="_Identity" />
                 </div>

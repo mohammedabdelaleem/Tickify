@@ -1916,8 +1916,8 @@ namespace Tickify.Mvc.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<double>("Price")
-                        .HasColumnType("float");
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("ProducerId")
                         .HasColumnType("int");
@@ -1951,7 +1951,7 @@ namespace Tickify.Mvc.Migrations
                             EndDate = new DateTime(2025, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImagePath = "download (4).jpeg",
                             Name = "Inception",
-                            Price = 12.5,
+                            Price = 12.5m,
                             ProducerId = 1,
                             StartDate = new DateTime(2025, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1966,7 +1966,7 @@ namespace Tickify.Mvc.Migrations
                             EndDate = new DateTime(2025, 7, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImagePath = "download.jpeg",
                             Name = "The Dark Knight",
-                            Price = 10.0,
+                            Price = 10.0m,
                             ProducerId = 1,
                             StartDate = new DateTime(2025, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1981,7 +1981,7 @@ namespace Tickify.Mvc.Migrations
                             EndDate = new DateTime(2025, 8, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImagePath = "download (1).jpeg",
                             Name = "La La Land",
-                            Price = 9.5,
+                            Price = 9.5m,
                             ProducerId = 2,
                             StartDate = new DateTime(2025, 8, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -1996,7 +1996,7 @@ namespace Tickify.Mvc.Migrations
                             EndDate = new DateTime(2025, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImagePath = "download (2).jpeg",
                             Name = "Parasite",
-                            Price = 11.0,
+                            Price = 11.0m,
                             ProducerId = 2,
                             StartDate = new DateTime(2025, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -2011,7 +2011,7 @@ namespace Tickify.Mvc.Migrations
                             EndDate = new DateTime(2025, 10, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImagePath = "download (3).jpeg",
                             Name = "Avengers: Endgame",
-                            Price = 15.0,
+                            Price = 15.0m,
                             ProducerId = 2,
                             StartDate = new DateTime(2025, 10, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
@@ -2215,7 +2215,7 @@ namespace Tickify.Mvc.Migrations
                     b.Property<decimal>("InvoicePrice")
                         .HasColumnType("decimal(8, 2)");
 
-                    b.Property<int>("MovieId")
+                    b.Property<int?>("MovieId")
                         .HasColumnType("int");
 
                     b.Property<string>("Notes")
@@ -2236,6 +2236,75 @@ namespace Tickify.Mvc.Migrations
                     b.HasIndex("MovieId");
 
                     b.ToTable("SalesInvoiceItems");
+                });
+
+            modelBuilder.Entity("Tickify.Entities.Models.VwSalesInvoice", b =>
+                {
+                    b.Property<string>("Address")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("City")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DelivryDate")
+                        .HasColumnType("datetime");
+
+                    b.Property<string>("DelivryManId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<DateTime>("InvoiceDate")
+                        .HasColumnType("datetime");
+
+                    b.Property<int>("InvoiceId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OrderStatus")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("PaymentDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PaymentIntentId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PaymentStatus")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SessionId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<string>("TrackingNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("VwSalesInvoices", (string)null);
                 });
 
             modelBuilder.Entity("Tickify.Entities.Models.ApplicationRole", b =>
@@ -2404,13 +2473,14 @@ namespace Tickify.Mvc.Migrations
                     b.HasOne("Tickify.Entities.Models.SalesInvoice", "Invoice")
                         .WithMany("SalesInvoiceItems")
                         .HasForeignKey("InvoiceId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("FK_TbSalesInvoiceItems_TbSalesInvoices");
 
                     b.HasOne("Tickify.Entities.Models.Movie", "Movie")
                         .WithMany("SalesInvoiceItems")
                         .HasForeignKey("MovieId")
-                        .IsRequired()
+                        .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("FK_TbSalesInvoiceItems_TbItems");
 
                     b.Navigation("Invoice");

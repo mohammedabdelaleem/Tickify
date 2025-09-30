@@ -1,5 +1,7 @@
 ﻿
 
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+
 namespace Tickify.Entities.Models;
 
 public class SalesInvoice
@@ -11,6 +13,7 @@ public class SalesInvoice
 
 	// carrier (delivery man user)
 	public string? DelivryManId { get; set; }
+	[ValidateNever]
 	public virtual ApplicationUser DelivryMan { get; set; }
 
 
@@ -21,6 +24,7 @@ public class SalesInvoice
 
 	// sign in user 
 	public string UserId { get; set; }
+	[ValidateNever]
 	public virtual ApplicationUser User { get; set; }
 
 	// user data
@@ -57,5 +61,6 @@ public class SalesInvoice
 
 	public decimal? Total { get; set; }
 
+	[ValidateNever]
 	public virtual ICollection<SalesInvoiceItem> SalesInvoiceItems { get; set; } = [];
 }

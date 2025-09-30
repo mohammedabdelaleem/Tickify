@@ -8,13 +8,17 @@ namespace Tickify.MVC.Areas.Admin.Controllers;
 [Area(DefaultRoles.Admin)]
 public class OrderController(
 	ISalesInvoiceService salesInvoiceService,
-	ISalesInvoiceItemsService salesInvoiceItemsService
+	ISalesInvoiceItemsService salesInvoiceItemsService,
+	UserManager<ApplicationUser> userManager,
+	RoleManager<ApplicationRole> roleManager
 	) : Controller
 {
 	private readonly ISalesInvoiceService _salesInvoiceService = salesInvoiceService;
 	private readonly ISalesInvoiceItemsService _salesInvoiceItemsService = salesInvoiceItemsService;
+	private readonly UserManager<ApplicationUser> _userManager = userManager;
+	private readonly RoleManager<ApplicationRole> _roleManager = roleManager;
 
-	public async Task<IActionResult> List(CancellationToken cancellationToken = default)
+	public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
 	{
 
 		return View(await _salesInvoiceService.GetAllAsync(cancellationToken));
@@ -36,6 +40,10 @@ public class OrderController(
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]
+	//todo : check
+	/*
+	 System.InvalidOperationException: 'The property 'ApplicationUser.Id' is part of a key and so cannot be modified or marked as modified. To change the principal of an existing entity with an identifying foreign key, first delete the dependent and invoke 'SaveChanges', and then associate the dependent with the new principal.'
+	 */
 	public async Task<IActionResult> UpdatePickupDetails(SalesInvoice invoice, CancellationToken cancellationToken)
 	{
 		var invoiceDb = await _salesInvoiceService.GetFromTblAsync(invoice.Id, cancellationToken);
@@ -106,7 +114,12 @@ public class OrderController(
 		invoiceDb.ShippingDate = DateTime.UtcNow;
 
 		invoiceDb.TrackingNumber = invoice.TrackingNumber;
-		invoiceDb.DelivryManId =invoice.DelivryManId;
+
+
+		var deliverymen = await _userManager.GetUsersInRoleAsync("DeliveryMan");
+
+		// todo: delivery man logic
+		invoiceDb.DelivryManId = deliverymen.FirstOrDefault().Id;
 
 		await _salesInvoiceService.CompleteAsync(invoiceDb);
 

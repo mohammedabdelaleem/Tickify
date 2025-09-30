@@ -27,15 +27,21 @@ public class OrderController(
 	// mustn't store sensitive data at cookies  
 	#endregion
 
+
+	public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
+	{
+	var invoices =  await _salesInvoiceService.GetAllByUserIdAsync(User.GetUserId(), cancellationToken);
+		return View(invoices);
+	}
 	public IActionResult Cart()
 	{
 		ShoppingCart shoppingCart = _cartService.Get(User.GetUserId());
 		return View(nameof(Cart), shoppingCart);
 	}
 	
-	public async Task<IActionResult> AddToCart(/*[FromQuery]*/ int itemId, CancellationToken cancellationToken = default)
+	public async Task<IActionResult> AddToCart(/*[FromQuery]*/ int movieId, CancellationToken cancellationToken = default)
 	{
-		await _cartService.AddToCart(itemId, User.GetUserId(), cancellationToken);
+		await _cartService.AddToCart(movieId, User.GetUserId(), cancellationToken);
 		return RedirectToAction(actionName: "Index", controllerName: "Home");
 	}
 

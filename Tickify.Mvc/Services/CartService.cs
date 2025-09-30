@@ -38,14 +38,14 @@ public class CartService(
 		return shoppingCart;
 	}
 
-	public async Task AddToCart(int MovieId, string userId, CancellationToken cancellationToken = default)
+	public async Task AddToCart(int movieId, string userId, CancellationToken cancellationToken = default)
 	{
 		try
 		{
-			var item = await _unitIfWork.Movie.GetAsync(x=>x.Id == MovieId, cancellationToken: cancellationToken);
+			var item = await _unitIfWork.Movie.GetAsync(x=>x.Id == movieId, cancellationToken: cancellationToken);
 
 			ShoppingCart cart = Get(userId);
-			if (cart.Items.FirstOrDefault(x => x.MovieId == MovieId) is { } cartItem)
+			if (cart.Items.FirstOrDefault(x => x.MovieId == movieId) is { } cartItem)
 			{
 				cartItem.Quantity++;
 				cartItem.Total = cartItem.Price * cartItem.Quantity;
@@ -55,7 +55,7 @@ public class CartService(
 				cart.Items.Add(
 					new ShoppingCartItem()
 					{
-						MovieId = MovieId,
+						MovieId = movieId,
 						MovieName = item.Name,
 						IamgeName = item.ImagePath,
 						Quantity = 1,

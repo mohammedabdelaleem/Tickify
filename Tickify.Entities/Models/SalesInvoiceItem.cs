@@ -1,10 +1,12 @@
-﻿namespace Tickify.Entities.Models;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+
+namespace Tickify.Entities.Models;
 
 public  class SalesInvoiceItem
 {
     public int Id { get; set; }
 
-    public int MovieId { get; set; }
+    public int? MovieId { get; set; } // if remove the movie let the history invoice 
 
     public int InvoiceId { get; set; }
 
@@ -14,7 +16,9 @@ public  class SalesInvoiceItem
     public decimal Total {  get; set; }
     public string? Notes { get; set; }
 
+    [ValidateNever] 
     public virtual SalesInvoice Invoice { get; set; } = null!;
 
-    public virtual Movie Movie { get; set; } = null!;
+	[ValidateNever]
+	public virtual Movie? Movie { get; set; } = null!;
 }
