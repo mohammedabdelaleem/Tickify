@@ -100,8 +100,14 @@ public class ActorController(
 	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
 	{
 		var item = await _unitIfWork.Actor.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
+	
 		var actorMovies = await _actorsMoviesService.GetAllActorsMoviesAsync(actorId: item.Id, cancellationToken: cancellationToken);
 		bool lstRemoved = await _actorsMoviesService.RemoveRange(actorMovies, cancellationToken);
+
+		string filename =  await _unitIfWork.Actor.GetImageFileAsync(item.Id, cancellationToken);
+		if(filename != "x.png")
+			 _fileService.DeleteImage("Actors", filename);
+			
 
 		bool actorRemoved =  _unitIfWork.Actor.Remove(item);
 		await _unitIfWork.CompleteAsync();

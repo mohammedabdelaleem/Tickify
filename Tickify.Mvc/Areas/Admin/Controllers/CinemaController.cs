@@ -1,4 +1,5 @@
 ﻿
+
 namespace Tickify.Mvc.Areas.Admin.Controllers;
 
 [Area(DefaultRoles.Admin)]
@@ -94,6 +95,12 @@ public class CinemaController(
 	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
 	{
 		var item = await _unitIfWork.Cinema.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
+
+		string filename = await _unitIfWork.Cinema.GetImageFileAsync(item.Id, cancellationToken);
+		if (filename != "x.png")
+			_fileService.DeleteImage("Cinemas", filename);
+
+
 		bool successed = _unitIfWork.Cinema.Remove(item);
 		await _unitIfWork.CompleteAsync();
 		if (successed)

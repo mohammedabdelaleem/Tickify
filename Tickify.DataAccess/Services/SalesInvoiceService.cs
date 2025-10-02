@@ -1,6 +1,6 @@
 ﻿using Tickify.DataAccess.Persistance;
 
-namespace Tickify.Mvc.Services;
+namespace Tickify.DataAccess.Services;
 
 public class SalesInvoiceService(AppDbContext context,
 	ISalesInvoiceItemsService salesInvoiceItemsService

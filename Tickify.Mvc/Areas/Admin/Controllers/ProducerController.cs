@@ -95,7 +95,15 @@ public class ProducerController(
 		public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
 		{
 			var item = await _unitIfWork.Producer.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
-			bool successed = _unitIfWork.Producer.Remove(item);
+
+
+		string filename = await _unitIfWork.Producer.GetImageFileAsync(item.Id, cancellationToken);
+		if (filename != "x.png")
+			_fileService.DeleteImage("Producers", filename);
+
+
+
+		bool successed = _unitIfWork.Producer.Remove(item);
 		 await	_unitIfWork.CompleteAsync();
 			if (successed)
 

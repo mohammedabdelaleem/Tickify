@@ -1,6 +1,6 @@
 ﻿
 
-namespace Tickify.Mvc.Services;
+namespace Tickify.DataAccess.Services;
 // don't forget 
 	// order : sales Invoice
 	// order details : sales Invoice items

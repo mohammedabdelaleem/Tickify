@@ -1,4 +1,4 @@
-﻿namespace Tickify.MVC.Services;
+﻿namespace Tickify.DataAccess.Services;
 
 public interface IEmailService
 {

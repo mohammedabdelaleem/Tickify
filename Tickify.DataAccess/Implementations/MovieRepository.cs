@@ -1,10 +1,9 @@
 ﻿
 using Mapster;
-using Microsoft.EntityFrameworkCore;
 
 namespace Tickify.DataAccess.Implementations
 {
-	public class MovieRepository : GenericRepository<Movie>, IMovieRepository
+	public class MovieRepository: GenericRepository<Movie>, IMovieRepository
 	{
 		private readonly AppDbContext _context;
 

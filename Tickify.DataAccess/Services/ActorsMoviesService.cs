@@ -1,5 +1,5 @@
 ﻿
-namespace Tickify.Mvc.Services;
+namespace Tickify.DataAccess.Services;
 
 public class ActorsMoviesService(AppDbContext context) : IActorsMoviesService
 {

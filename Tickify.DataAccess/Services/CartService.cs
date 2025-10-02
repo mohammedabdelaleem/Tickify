@@ -1,7 +1,8 @@
 ﻿using Newtonsoft.Json;
-using System.Security.Claims;
+using Tickify.DataAccess.Extensions;
+using Tickify.Entities.ViewModels;
 
-namespace Tickify.Mvc.Services;
+namespace Tickify.DataAccess.Services;
 
 // cart is temporarly 
 // when user make an order we grap the cart item from temp(cart) to DB (persistant: Order == SalesInvoice) Table

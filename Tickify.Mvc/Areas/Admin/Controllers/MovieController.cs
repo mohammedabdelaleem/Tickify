@@ -150,6 +150,15 @@ public class MovieController(
 				.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
 
 		await _actorsMoviesService.RemoveAllActorsForMovieId(id, cancellationToken: cancellationToken);
+
+		// remove the image(s)
+
+		string filename = await _unitIfWork.Movie.GetImageFileAsync(item.Id, cancellationToken);
+		if (filename != "x.png")
+			_fileService.DeleteImage("Movies", filename);
+
+
+
 		bool successed = _unitIfWork.Movie.Remove(item);
 		await _unitIfWork.CompleteAsync();
 

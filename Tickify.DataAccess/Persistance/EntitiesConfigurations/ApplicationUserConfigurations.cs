@@ -33,7 +33,23 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
 			SecurityStamp = DefaultUsers.UserSecurityStamp,
 			EmailConfirmed = true, 
 			PasswordHash = DefaultUsers.UserPasswordHash
-		});
+		}
+
+		,
+		new ApplicationUser
+		{
+			Id = DefaultUsers.DeliveryManId,
+			FullName = DefaultUsers.DeliveryManName,
+			Email = DefaultUsers.DeliveryManEmail,
+			NormalizedEmail = DefaultUsers.DeliveryManEmail.ToUpper(),
+			UserName = DefaultUsers.DeliveryManEmail,
+			NormalizedUserName = DefaultUsers.DeliveryManEmail.ToUpper(),
+			ConcurrencyStamp = DefaultUsers.DeliveryManConcurrencyStamp,
+			SecurityStamp = DefaultUsers.DeliveryManSecurityStamp,
+			EmailConfirmed = true,
+			PasswordHash = DefaultUsers.DeliveryManPasswordHash
+		}
+		);
 
 	}
 }

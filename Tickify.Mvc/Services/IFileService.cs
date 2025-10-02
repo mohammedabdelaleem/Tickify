@@ -1,4 +1,5 @@
-﻿namespace Tickify.MVC.Services;
+﻿
+namespace Tickify.Mvc.Services;
 
 public interface IFileService
 {

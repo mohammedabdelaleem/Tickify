@@ -1,4 +1,6 @@
-﻿namespace Tickify.MVC.Services;
+﻿using Tickify.Entities.ViewModels;
+
+namespace Tickify.DataAccess.Services;
 
 public interface ICartService
 {

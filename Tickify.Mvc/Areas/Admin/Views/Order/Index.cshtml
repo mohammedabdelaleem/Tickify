@@ -3,12 +3,21 @@
 
 @section styles
 {
-        <!-- Plugin css for this page -->
-        <link rel="stylesheet" href="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css">
-        <!-- End plugin css for this page -->
+<!-- Plugin css for this page -->
+    <link rel="stylesheet" href="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+    <!-- End plugin css for this page -->
   }
 
-
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">
+        You haven’t placed any orders yet.
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary ms-2">Start Shopping</a>
+    </div>
+}
+else
+{
+    
 <div class="container-fluid page-body-wrapper">
     <div class="main-panel">
         <div class="content-wrapper">
@@ -71,6 +80,7 @@
     </div>
     <!-- main-panel ends -->
 </div>
+}
 
 @section scripts
 {

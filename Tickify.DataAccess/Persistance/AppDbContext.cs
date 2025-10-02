@@ -1,4 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Data;
+using System.Diagnostics.Metrics;
 
 namespace Tickify.DataAccess.Persistance;
 
@@ -44,8 +47,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
 			entity.Property(e => e.Total).HasColumnType("decimal(18, 2)");
 			entity.Property(e => e.UserId).HasMaxLength(450);
 			entity.Property(e => e.OrderStatus).HasMaxLength(50).IsRequired();
-
 		});
+
+
+		
+
 
 		base.OnModelCreating(modelBuilder);
 	}

@@ -22,6 +22,15 @@ public class RoleConfigurations : IEntityTypeConfiguration<ApplicationRole>
 				NormalizedName = DefaultRoles.Member.ToUpper(),
 				ConcurrencyStamp = DefaultRoles.MemberConcurrencyStamp,
 				IsDefault = true
+			},
+
+			
+			new ApplicationRole {
+				Id = DefaultRoles.DeliveryManRoleId,
+				Name = DefaultRoles.DeliveryMan,
+				NormalizedName = DefaultRoles.DeliveryMan.ToUpper(),
+				ConcurrencyStamp = DefaultRoles.DeliveryManConcurrencyStamp,
+				IsDefault = false
 			}
 		]
 		);

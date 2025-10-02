@@ -1,4 +1,5 @@
 ﻿namespace Tickify.Mvc.Controllers;
+
 public class ActorController(IUnitIfWork unitIfWork) : Controller
 {
 	private readonly IUnitIfWork _unitIfWork = unitIfWork;

@@ -1,4 +1,4 @@
-﻿namespace Tickify.Mvc.Services;
+﻿namespace Tickify.DataAccess.Services;
 
 public class CountryService(AppDbContext context) : ICountryService
 {

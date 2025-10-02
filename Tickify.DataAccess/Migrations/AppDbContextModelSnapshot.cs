@@ -149,6 +149,16 @@ namespace Tickify.Mvc.Migrations
                         {
                             UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b",
                             RoleId = "01979187-c392-77be-89d1-ffe5c2623fae"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "d21f47a9-6a5e-42c0-b6e1-3a9c5cb38e75",
+                            RoleId = "0197a123-d4f5-78ab-9cde-ffe7a9b01c23"
                         });
                 });
 
@@ -519,6 +529,24 @@ namespace Tickify.Mvc.Migrations
                             SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A7D",
                             TwoFactorEnabled = false,
                             UserName = "user@tickify.com"
+                        },
+                        new
+                        {
+                            Id = "d21f47a9-6a5e-42c0-b6e1-3a9c5cb38e75",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "e54a2d93-b4f8-4d4d-a3f2-7b6b9a21c55e",
+                            Email = "deliveryMan@tickify.com",
+                            EmailConfirmed = true,
+                            FullName = "tickify deliveryMan",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "DELIVERYMAN@TICKIFY.COM",
+                            NormalizedUserName = "DELIVERYMAN@TICKIFY.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEJx8d7Lo1iQOgBqK1Z5wGxwNz+lmqjR8Ld7y5h8Z5Oq8jG6mwr8jG5aFdsK2OQF3JA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "F3B9D8A46C5D47E0A2B1C9F5E6A7D8C2",
+                            TwoFactorEnabled = false,
+                            UserName = "deliveryMan@tickify.com"
                         });
                 });
 
@@ -2335,6 +2363,15 @@ namespace Tickify.Mvc.Migrations
                             ConcurrencyStamp = "01979187-c392-77be-89d1-ffe8850dfea6",
                             Name = "Member",
                             NormalizedName = "MEMBER",
+                            IsDefault = true,
+                            IsDeleted = false
+                        },
+                        new
+                        {
+                            Id = "0197a123-d4f5-78ab-9cde-ffe7a9b01c23",
+                            ConcurrencyStamp = "0197a123-d4f5-78ab-9cde-ffe7b4c56f89",
+                            Name = "DeliveryMan",
+                            NormalizedName = "DELIVERYMAN",
                             IsDefault = true,
                             IsDeleted = false
                         });

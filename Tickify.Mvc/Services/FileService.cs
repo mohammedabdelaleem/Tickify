@@ -1,5 +1,6 @@
-﻿namespace Tickify.MVC.Services;
+﻿namespace Tickify.Mvc.Services;
 
+// IWebHostEnvironment only at this project =====> [wwwrooot]
 public class FileService(IWebHostEnvironment webHostEnvironment) : IFileService
 {
 
@@ -49,7 +50,7 @@ public class FileService(IWebHostEnvironment webHostEnvironment) : IFileService
 		return uploadedFileNames;
 	}
 
-
+	// delete image from server and the full record will remove from db which holds the the item info + image name
 	public bool DeleteImage(string savedFolderName, string fileName)
 	{
 		if (string.IsNullOrEmpty(fileName))
