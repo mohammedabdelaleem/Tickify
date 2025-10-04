@@ -6,4 +6,4 @@ global using FluentValidation;
 global using Tickify.DataAccess.Abstractions.Consts;
 global using Tickify.Entities.Contracts.Auth;
 
-
+global using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;

@@ -23,4 +23,7 @@ public class Cinema : BaseEntity
 	[ValidateNever]
 	public List<Movie> Movies { get; set; } = [];
 
+	[ValidateNever]
+	public List<Hall> Halls { get; set; } = [];
+
 }

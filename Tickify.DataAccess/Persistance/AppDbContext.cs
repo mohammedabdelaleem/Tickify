@@ -13,6 +13,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
 	public DbSet<Actor_Movie> Actors_Movies { get; set; }
 	public DbSet<Producer> Producers { get; set; }
 	public DbSet<Cinema> Cinemas { get; set; }
+	public DbSet<Hall> Halls { get; set; }
+	public DbSet<Bench> Benchs { get; set; }
+
 	public DbSet<Country> Countries { get; set; }
 	public DbSet<SalesInvoice> SalesInvoices { get; set; }
 	public DbSet<SalesInvoiceItem> SalesInvoiceItems { get; set; }

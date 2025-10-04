@@ -11,6 +11,8 @@ namespace Tickify.DataAccess.Implementations
 		public IProducerRepository Producer { get; set; }
 		public ICinemaRepository Cinema { get; set; }
 		public IMovieRepository Movie { get; set; }
+		public IHallRepository Hall { get; set; }
+		public IBenchRepository Bench { get; set; }
 
 		public UnitOfWork(AppDbContext context)
         {
@@ -19,6 +21,9 @@ namespace Tickify.DataAccess.Implementations
             Producer = new ProducerRepository(context);
             Cinema = new CinemaRepository(context);
             Movie = new MovieRepository(context);
+			Hall = new HallRepository(context);
+			Bench = new BenchRepository(context);
+
 
 		}
 		public async Task<int> CompleteAsync(CancellationToken cancellationToken=default)
