@@ -9,7 +9,7 @@ public	abstract class BaseEntity
 	public string CreatedBy { get; set; } = "admin";
 	public string? UpdateddBy { get; set; }
 
-	public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+	public DateTime CreatedDate { get; set; } 
 	public DateTime? UpdatedDate { get; set; }
 
 }

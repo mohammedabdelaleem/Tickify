@@ -57,10 +57,69 @@
                 <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> Back to Home
                 </a>
-                <a asp-controller="Order" asp-action="AddToCart" asp-route-movieId="@Model.Id" class="btn btn-success">
+               
+
+                <!-- Book Now button -->
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#classModal"
+                        data-movieid="@Model.Id">
                     <i class="bi bi-ticket-perforated"></i> Book Now
-                </a>
+                </button>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Class Selection Modal -->
+<div class="modal fade" id="classModal" tabindex="-1" aria-labelledby="classModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title  text-dark" id="classModalLabel">Choose Ticket Class</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="classForm">
+                    <input type="hidden" id="selectedMovieId" />
+                    <div class="mb-3">
+                        <label class="form-label text-dark">Select Class</label>
+                        <select id="benchClass" class="form-select">
+                            <option value="1">First Class (20% extra)</option>
+                            <option value="2">Second Class (10% extra)</option>
+                            <option value="3">Third Class (Normal price)</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer px-3 d-flex justify-content-between">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="confirmBooking" class="btn btn-success">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+                document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("classModal");
+            modal.addEventListener("show.bs.modal", function (event) {
+                const button = event.relatedTarget;
+                const movieId = button.getAttribute("data-movieid");
+                document.getElementById("selectedMovieId").value = movieId;
+            });
+
+            document.getElementById("confirmBooking").addEventListener("click", function () {
+                const movieId = document.getElementById("selectedMovieId").value;
+                const benchClass = document.getElementById("benchClass").value;
+
+                // Redirect to AddToCart with class choice
+                window.location.href = `/Order/AddToCart?movieId=${movieId}&benchId=${benchClass}`;
+            });
+        });
+
+    </script>
+}
+    
+          

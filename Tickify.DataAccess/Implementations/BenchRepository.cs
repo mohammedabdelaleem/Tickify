@@ -9,7 +9,9 @@
 			this._context = context;
 		}
 
-
+		public async Task<Bench> GetFirstFreeAsync(int benchClass, CancellationToken cancellationToken=default)=>
+			await _context.Benchs.SingleAsync(x => x.BenchClass == benchClass && !x.IsFull, cancellationToken);	
+		
 		// custome for this service 
 	
 		}

@@ -39,9 +39,9 @@ public class OrderController(
 		return View(nameof(Cart), shoppingCart);
 	}
 	
-	public async Task<IActionResult> AddToCart(/*[FromQuery]*/ int movieId, CancellationToken cancellationToken = default)
+	public async Task<IActionResult> AddToCart(int movieId,  int benchClass, CancellationToken cancellationToken = default)
 	{
-		await _cartService.AddToCart(movieId, User.GetUserId(), cancellationToken);
+		await _cartService.AddToCart(movieId, benchClass, User.GetUserId(), cancellationToken);
 		return RedirectToAction(actionName: "Index", controllerName: "Home");
 	}
 

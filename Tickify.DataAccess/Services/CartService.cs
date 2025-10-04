@@ -9,11 +9,13 @@ namespace Tickify.DataAccess.Services;
 public class CartService(
 	IHttpContextAccessor httpContextAccessor,
 	IUnitIfWork unitIfWork,
-	ISalesInvoiceService salesInvoiceService) : ICartService
+	ISalesInvoiceService salesInvoiceService,
+	ITicketService ticketService) : ICartService
 {
 	private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
 	private readonly IUnitIfWork _unitIfWork = unitIfWork;
 	private readonly ISalesInvoiceService _salesInvoiceService = salesInvoiceService;
+	private readonly ITicketService _ticketService = ticketService;
 
 	// Helper to build unique cookie key per user
 	private string GetCartKey(string userId)
@@ -39,7 +41,7 @@ public class CartService(
 		return shoppingCart;
 	}
 
-	public async Task AddToCart(int movieId, string userId, CancellationToken cancellationToken = default)
+	public async Task AddToCart(int movieId,int benchClass, string userId, CancellationToken cancellationToken = default)
 	{
 		try
 		{
@@ -49,20 +51,30 @@ public class CartService(
 			if (cart.Items.FirstOrDefault(x => x.MovieId == movieId) is { } cartItem)
 			{
 				cartItem.Quantity++;
+
+				// todo : update price dependening on Bench Class
+
+
 				cartItem.Total = cartItem.Price * cartItem.Quantity;
 			}
 			else
 			{
-				cart.Items.Add(
-					new ShoppingCartItem()
-					{
-						MovieId = movieId,
-						MovieName = item.Name,
-						IamgeName = item.ImagePath,
-						Quantity = 1,
-						Price = item.Price,
-						Total = item.Price,  // Qty = 1 at first 
-					});
+			var newCartItem = 	new ShoppingCartItem()
+				{
+					MovieId = movieId,
+					MovieName = item.Name,
+					IamgeName = item.ImagePath,
+					BenchClass = benchClass,
+					Quantity = 1,
+					Price = item.Price,
+					//Total = item.Price,  // Qty = 1 at first 
+				};
+
+				(newCartItem.FinalPrice,newCartItem.PriceFactor)  = await _ticketService.CalculateTicketPriceAsync(benchClass, item.Price, cancellationToken);
+				newCartItem.Total = newCartItem.Price;
+				
+				cart.Items.Add(newCartItem);
+
 			}
 
 			UpdateCart(cart, userId);
@@ -75,6 +87,8 @@ public class CartService(
 
 	public bool UpdateQuantity(int MovieId, int quantity, string userId, CancellationToken cancellationToken = default)
 	{
+		// todo : update price dependening on Bench Class
+
 		ShoppingCart cart = Get(userId);
 		if (cart.Items.FirstOrDefault(x => x.MovieId == MovieId) is { } cartItem)
 		{
@@ -104,7 +118,11 @@ public class CartService(
 					MovieId = cartItem.MovieId,
 					Qty = cartItem.Quantity,
 					InvoicePrice = cartItem.Price,
-					Total = cartItem.Quantity * cartItem.Price,
+					BenchClass = cartItem.BenchClass,
+					 PriceFactor =Math.Round( cartItem.PriceFactor  , 2),
+					 FinalPrice = Math.Round(cartItem.FinalPrice, 2),
+					
+					Total = Math.Round(cartItem.Quantity * cartItem.FinalPrice, 2),
 				});
 			}
 

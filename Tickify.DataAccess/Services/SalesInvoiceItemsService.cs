@@ -24,7 +24,6 @@ public class SalesInvoiceItemsService(AppDbContext context) : ISalesInvoiceItems
 			await GetSalesInvoiceItemsForSalesInvoiceId(salesInvoiceId, cancellationToken);
 
 
-
 		foreach (var newItem in items)
 		{
 			var existingItemDb = await _context.SalesInvoiceItems
@@ -37,6 +36,7 @@ public class SalesInvoiceItemsService(AppDbContext context) : ISalesInvoiceItems
 
 				// Make sure IDs are not overridden
 				existingItemDb.InvoiceId = salesInvoiceId;
+
 				//existingItemDb.Id = existingItemDb.Id; // keep primary key ====> mapster
 
 				//_context.Update(existingItemDb);

@@ -41,6 +41,8 @@ public static class DependencyInjection
 		services.AddScoped<ISalesInvoiceService, SalesInvoiceService>();
 		services.AddScoped<ISalesInvoiceItemsService, SalesInvoiceItemsService>();
 		services.AddScoped<ICartService, CartService>();
+		services.AddScoped<ITicketService, TicketService>();
+
 
 
 

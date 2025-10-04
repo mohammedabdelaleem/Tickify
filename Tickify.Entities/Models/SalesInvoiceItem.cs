@@ -13,7 +13,12 @@ public  class SalesInvoiceItem
     public int Qty { get; set; }
 
     public decimal InvoicePrice { get; set; }
-    public decimal Total {  get; set; }
+	public int BenchClass { get; set; }   // 1, 2, 3 ...  
+	public decimal PriceFactor { get; set; }
+
+	public decimal FinalPrice { get; set; }
+
+	public decimal Total {  get; set; }
     public string? Notes { get; set; }
 
     [ValidateNever] 

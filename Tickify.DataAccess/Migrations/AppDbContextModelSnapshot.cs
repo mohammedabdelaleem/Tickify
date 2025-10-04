@@ -550,6 +550,161 @@ namespace Tickify.Mvc.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Tickify.Entities.Models.Bench", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BenchClass")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("HallId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsFull")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("NumberOfChairs")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("PriceFactor")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdateddBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HallId");
+
+                    b.ToTable("Benchs");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BenchClass = 1,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HallId = 1,
+                            IsFull = false,
+                            NumberOfChairs = 20,
+                            PriceFactor = 1.20m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BenchClass = 1,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HallId = 1,
+                            IsFull = false,
+                            NumberOfChairs = 20,
+                            PriceFactor = 1.20m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BenchClass = 1,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HallId = 1,
+                            IsFull = false,
+                            NumberOfChairs = 20,
+                            PriceFactor = 1.10m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            BenchClass = 2,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HallId = 1,
+                            IsFull = false,
+                            NumberOfChairs = 20,
+                            PriceFactor = 1.10m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            BenchClass = 2,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HallId = 1,
+                            IsFull = false,
+                            NumberOfChairs = 20,
+                            PriceFactor = 1.05m
+                        },
+                        new
+                        {
+                            Id = 6,
+                            BenchClass = 2,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HallId = 1,
+                            IsFull = false,
+                            NumberOfChairs = 20,
+                            PriceFactor = 1.05m
+                        },
+                        new
+                        {
+                            Id = 7,
+                            BenchClass = 3,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HallId = 1,
+                            IsFull = false,
+                            NumberOfChairs = 20,
+                            PriceFactor = 1.05m
+                        },
+                        new
+                        {
+                            Id = 8,
+                            BenchClass = 3,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HallId = 1,
+                            IsFull = false,
+                            NumberOfChairs = 20,
+                            PriceFactor = 1.00m
+                        },
+                        new
+                        {
+                            Id = 9,
+                            BenchClass = 3,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HallId = 1,
+                            IsFull = false,
+                            NumberOfChairs = 20,
+                            PriceFactor = 1.00m
+                        },
+                        new
+                        {
+                            Id = 10,
+                            BenchClass = 3,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HallId = 1,
+                            IsFull = false,
+                            NumberOfChairs = 20,
+                            PriceFactor = 1.00m
+                        });
+                });
+
             modelBuilder.Entity("Tickify.Entities.Models.Cinema", b =>
                 {
                     b.Property<int>("Id")
@@ -1908,6 +2063,83 @@ namespace Tickify.Mvc.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Tickify.Entities.Models.Hall", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CinemaId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdateddBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CinemaId");
+
+                    b.ToTable("Halls");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CinemaId = 1,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Hall A"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CinemaId = 1,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Hall B"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CinemaId = 2,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Hall A"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CinemaId = 2,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Hall B"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CinemaId = 2,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Hall C"
+                        });
+                });
+
             modelBuilder.Entity("Tickify.Entities.Models.Movie", b =>
                 {
                     b.Property<int>("Id")
@@ -2237,6 +2469,12 @@ namespace Tickify.Mvc.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("BenchClass")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("FinalPrice")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<int>("InvoiceId")
                         .HasColumnType("int");
 
@@ -2248,6 +2486,9 @@ namespace Tickify.Mvc.Migrations
 
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("PriceFactor")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("Qty")
                         .ValueGeneratedOnAdd()
@@ -2372,7 +2613,7 @@ namespace Tickify.Mvc.Migrations
                             ConcurrencyStamp = "0197a123-d4f5-78ab-9cde-ffe7b4c56f89",
                             Name = "DeliveryMan",
                             NormalizedName = "DELIVERYMAN",
-                            IsDefault = true,
+                            IsDefault = false,
                             IsDeleted = false
                         });
                 });
@@ -2458,6 +2699,28 @@ namespace Tickify.Mvc.Migrations
                     b.Navigation("Movie");
                 });
 
+            modelBuilder.Entity("Tickify.Entities.Models.Bench", b =>
+                {
+                    b.HasOne("Tickify.Entities.Models.Hall", "Hall")
+                        .WithMany("Benches")
+                        .HasForeignKey("HallId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Hall");
+                });
+
+            modelBuilder.Entity("Tickify.Entities.Models.Hall", b =>
+                {
+                    b.HasOne("Tickify.Entities.Models.Cinema", "Cinema")
+                        .WithMany("Halls")
+                        .HasForeignKey("CinemaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Cinema");
+                });
+
             modelBuilder.Entity("Tickify.Entities.Models.Movie", b =>
                 {
                     b.HasOne("Tickify.Entities.Models.Cinema", "Cinema")
@@ -2532,7 +2795,14 @@ namespace Tickify.Mvc.Migrations
 
             modelBuilder.Entity("Tickify.Entities.Models.Cinema", b =>
                 {
+                    b.Navigation("Halls");
+
                     b.Navigation("Movies");
+                });
+
+            modelBuilder.Entity("Tickify.Entities.Models.Hall", b =>
+                {
+                    b.Navigation("Benches");
                 });
 
             modelBuilder.Entity("Tickify.Entities.Models.Movie", b =>
