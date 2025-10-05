@@ -1,6 +1,6 @@
 ﻿using System.Security.Claims;
 
-namespace Tickify.DataAccess.Extensions;
+namespace Tickify.Utilities.Extensions;
 
 public static class UserExtenstions
 {

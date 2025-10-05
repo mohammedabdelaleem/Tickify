@@ -9,7 +9,7 @@ public class CountryConfigurations : IEntityTypeConfiguration<Country>
 
 		// Seed Countries
 		string countriesJson = System.IO.File.ReadAllText("countries.json");
-		List<Country> countries = JsonSerializer.Deserialize<List<Country>>(countriesJson)!;
+		List<Country> countries = System.Text.Json.JsonSerializer.Deserialize<List<Country>>(countriesJson)!;
 		foreach (Country country in countries)
 		{
 			builder.HasData(country);

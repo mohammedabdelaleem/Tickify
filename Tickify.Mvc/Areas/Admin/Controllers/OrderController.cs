@@ -1,6 +1,5 @@
 ﻿using Stripe;
 
-using static Tickify.DataAccess.Abstractions.Consts.SharedData;
 
 namespace Tickify.MVC.Areas.Admin.Controllers;
 

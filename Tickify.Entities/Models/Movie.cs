@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
-using Tickify.Entities.Enums; // circular ref
-
+﻿
 namespace Tickify.Entities.Models;
 
 public class Movie : BaseEntity

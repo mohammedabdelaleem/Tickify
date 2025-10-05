@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace Tickify.Entities.Contracts.Auth;
+namespace Tickify.Utilities.Contracts.Auth;
 
 
 public class LoginRequestValidator : AbstractValidator<LoginRequest>

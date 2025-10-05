@@ -1,6 +1,4 @@
-﻿using Newtonsoft.Json;
-using Tickify.DataAccess.Extensions;
-using Tickify.Entities.ViewModels;
+﻿
 
 namespace Tickify.DataAccess.Services;
 
@@ -51,11 +49,7 @@ public class CartService(
 			if (cart.Items.FirstOrDefault(x => x.MovieId == movieId) is { } cartItem)
 			{
 				cartItem.Quantity++;
-
-				// todo : update price dependening on Bench Class
-
-
-				cartItem.Total = cartItem.Price * cartItem.Quantity;
+				cartItem.Total = cartItem.FinalPrice * cartItem.Quantity;
 			}
 			else
 			{
@@ -71,7 +65,7 @@ public class CartService(
 				};
 
 				(newCartItem.FinalPrice,newCartItem.PriceFactor)  = await _ticketService.CalculateTicketPriceAsync(benchClass, item.Price, cancellationToken);
-				newCartItem.Total = newCartItem.Price;
+				newCartItem.Total = newCartItem.FinalPrice;
 				
 				cart.Items.Add(newCartItem);
 
@@ -93,7 +87,7 @@ public class CartService(
 		if (cart.Items.FirstOrDefault(x => x.MovieId == MovieId) is { } cartItem)
 		{
 			cartItem.Quantity = quantity;
-			cartItem.Total = cartItem.Price * cartItem.Quantity;
+			cartItem.Total = cartItem.FinalPrice * cartItem.Quantity;
 		}
 
 		UpdateCart(cart, userId);

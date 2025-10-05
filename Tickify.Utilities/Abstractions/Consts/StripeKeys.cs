@@ -1,4 +1,4 @@
-﻿namespace Tickify.DataAccess.Abstractions.Consts;
+﻿namespace Tickify.Utilities.Abstractions.Consts;
 
 public class StripeKeys
 {

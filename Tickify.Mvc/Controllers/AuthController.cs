@@ -1,6 +1,4 @@
-﻿using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages;
-using Tickify.Entities.Contracts.Auth;
-
+﻿
 namespace Tickify.Mvc.Controllers;
 
 public class AuthController

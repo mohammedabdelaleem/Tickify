@@ -1,6 +1,5 @@
 ﻿
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Tickify.Entities.Enums;
 
 namespace Tickify.Mvc.Areas.Admin.Controllers;
 

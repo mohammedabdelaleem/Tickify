@@ -1,4 +1,4 @@
-﻿namespace Tickify.Entities.Enums;
+﻿namespace Tickify.Utilities.Enums;
 public enum MovieCategory
 {
 	Action=1,	

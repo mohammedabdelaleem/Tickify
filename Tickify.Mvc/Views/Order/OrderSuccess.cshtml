@@ -43,8 +43,8 @@
                         <tr>
                             <td>@item.MovieId</td>
                             <td>@item.Qty</td>
-                            <td>@item.InvoicePrice.ToString("C")</td>
-                            <td>@((item.Qty * item.InvoicePrice).ToString("C"))</td>
+                            <td>@item.FinalPrice.ToString("C")</td>
+                            <td>@item.Total.ToString("C")</td>
                         </tr>
                     }
                 </tbody>

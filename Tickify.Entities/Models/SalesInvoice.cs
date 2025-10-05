@@ -1,6 +1,5 @@
 ﻿
 
-using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace Tickify.Entities.Models;
 

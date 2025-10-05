@@ -1,6 +1,4 @@
-﻿using Tickify.Entities.Models;
-
-namespace Tickify.Mvc.Mapping;
+﻿namespace Tickify.Mvc.Mapping;
 
 public class MappingConfigurations : IRegister
 {

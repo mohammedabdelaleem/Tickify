@@ -53,8 +53,11 @@
                 <thead>
                     <tr>
                         <th>Item</th>
-                        <th>Qty</th>
                         <th>Price</th>
+                        <th>Qty</th>
+                        <td>Bench Class</td>
+                        <td>Extra Percentage</td>
+                        <td>Final Price</td>
                         <th>Total</th>
                     </tr>
                 </thead>
@@ -63,8 +66,11 @@
                     {
                         <tr>
                             <td>@item.MovieName</td>
-                            <td>@item.Quantity</td>
                             <td>@item.Price</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.BenchClass</td>
+                            <td>@item.PriceFactor</td>
+                            <td>@item.FinalPrice</td>
                             <td>@item.Total</td>
                         </tr>
                     }

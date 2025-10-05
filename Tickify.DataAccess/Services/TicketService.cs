@@ -13,6 +13,6 @@ public class TicketService(IUnitIfWork unitIfWork) : ITicketService
 		if(bench == null)
 			throw new Exception("Bench not found");
 
-		return (basePrice + (basePrice * bench.PriceFactor), bench.ExtraPercentage);
+		return (basePrice * bench.PriceFactor , bench.ExtraPercentage);
 	}
 }

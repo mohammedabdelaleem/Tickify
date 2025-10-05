@@ -38,8 +38,11 @@
                                 <tr>
                                     <th scope="col">Image</th>
                                     <th scope="col">Movie Name</th>
-                                    <th scope="col">Price</th>
+                                    <th scope="col">Base Price</th>
                                     <th scope="col">Quantity</th>
+                                    <th scope="col">Bench Class</th>
+                                    <th scope="col">Extra Percentage</th>
+                                    <th scope="col">Final Price</th>
                                     <th scope="col">Action</th>
                                     <th scope="col">Total</th>
                                 </tr>
@@ -75,6 +78,10 @@
                                                        onchange="ChangeQuantity(this)" />
                                             </div>
                                         </td>
+                                        <td>@item.BenchClass</td>
+                                        <td><span class="fw-bold">@item.PriceFactor.ToString("0")%</span></td>
+
+                                        <td><span class="fw-bold">$@item.FinalPrice.ToString("0.00")</span></td>
                                         <td>
                                             <a href="javascript:void(0)" onclick="deleteItem(@item.MovieId)" class="text-danger">
                                                 <i class="bi bi-trash fs-4"></i>

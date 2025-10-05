@@ -1,5 +1,7 @@
 ﻿
-namespace Tickify.Entities.Contracts.Auth;
+
+
+namespace Tickify.Utilities.Contracts.Auth;
 
 public class RegisterRequestValidator : AbstractValidator<RegisterRequest>
 {

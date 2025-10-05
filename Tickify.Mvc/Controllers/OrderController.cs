@@ -1,5 +1,4 @@
 ﻿using Stripe.Checkout;
-using static Tickify.DataAccess.Abstractions.Consts.SharedData;
 
 namespace Tickify.MVC.Controllers;
 

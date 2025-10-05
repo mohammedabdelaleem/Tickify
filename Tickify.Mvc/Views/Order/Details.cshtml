@@ -25,8 +25,11 @@
         <thead class="table-light">
             <tr>
                 <th>Item</th>
+                <th>Base Price</th>
                 <th>Quantity</th>
-                <th>Price</th>
+                <td>Bench Class</td>
+                <td>Extra Percentage</td>
+                <td>Final Price</td>
                 <th>Total</th>
             </tr>
         </thead>
@@ -44,9 +47,12 @@
                             @item.MovieId
                         }
                     </td>
-                    <td>@item.Qty</td>
                     <td>@item.InvoicePrice.ToString("C")</td>
-                    <td>@((item.Qty * item.InvoicePrice).ToString("C"))</td>
+                    <td>@item.Qty</td>
+                    <td>@item.BenchClass</td>
+                    <td><span class="fw-bold">$@item.PriceFactor.ToString("0.00")</span></td>
+                    <td><span class="fw-bold">$@item.FinalPrice.ToString("0.00")</span></td>
+                    <td>@item.Total.ToString("C")</td>
                 </tr>
             }
         </tbody>

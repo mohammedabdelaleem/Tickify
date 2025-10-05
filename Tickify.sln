@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tickify.DataAccess", "Ticki
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tickify.Entities", "Tickify.Entities\Tickify.Entities.csproj", "{7B827736-9A3E-472A-87D1-3B1CA2656D79}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tickify.Utilities", "Tickify.Utilities\Tickify.Utilities.csproj", "{4E108C4E-4AA8-4741-84FA-1D097AA5E230}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{7B827736-9A3E-472A-87D1-3B1CA2656D79}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7B827736-9A3E-472A-87D1-3B1CA2656D79}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7B827736-9A3E-472A-87D1-3B1CA2656D79}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4E108C4E-4AA8-4741-84FA-1D097AA5E230}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E108C4E-4AA8-4741-84FA-1D097AA5E230}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E108C4E-4AA8-4741-84FA-1D097AA5E230}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E108C4E-4AA8-4741-84FA-1D097AA5E230}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

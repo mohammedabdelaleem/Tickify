@@ -9,10 +9,13 @@
 			this._context = context;
 		}
 
-		public async Task<Bench> GetFirstFreeAsync(int benchClass, CancellationToken cancellationToken=default)=>
-			await _context.Benchs.SingleAsync(x => x.BenchClass == benchClass && !x.IsFull, cancellationToken);	
+		public async Task<Bench?> GetFirstFreeAsync(int benchClass, CancellationToken cancellationToken=default)=>
+			await _context.Benchs
+			.Where(x => x.BenchClass == benchClass && !x.IsFull)
+			.OrderBy(x => x.Id) 
+			.FirstOrDefaultAsync( cancellationToken);	
 		
-		// custome for this service 
+	
 	
 		}
 }

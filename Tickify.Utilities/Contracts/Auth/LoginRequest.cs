@@ -1,4 +1,4 @@
-﻿namespace Tickify.Entities.Contracts.Auth;
+﻿namespace Tickify.Utilities.Contracts.Auth;
 
 public record LoginRequest
 (

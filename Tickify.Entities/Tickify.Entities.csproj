@@ -15,4 +15,8 @@
     <PackageReference Include="Microsoft.AspNetCore.Mvc.TagHelpers" Version="2.3.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Tickify.Utilities\Tickify.Utilities.csproj" />
+  </ItemGroup>
+
 </Project>

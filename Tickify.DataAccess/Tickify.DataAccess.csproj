@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Tickify.Entities\Tickify.Entities.csproj" />
+    <ProjectReference Include="..\Tickify.Utilities\Tickify.Utilities.csproj" />
   </ItemGroup>
 
 </Project>
