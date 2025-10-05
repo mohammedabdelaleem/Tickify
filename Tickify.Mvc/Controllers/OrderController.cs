@@ -55,7 +55,7 @@ public class OrderController(
 		}
 
 		var updated = _cartService.UpdateQuantity(itemId, quantity, User.GetUserId(), cancellationToken);
-		return Json(new { success = true, message = "Quantity updated successfully!" });
+		return Json(new { success = true, refresh = true, message = "Quantity updated successfully!" });
 	}
 
 	[HttpPost]

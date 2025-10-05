@@ -31,7 +31,7 @@
             <table class="table table-bordered">
                 <thead class="table-light">
                     <tr>
-                        <th>Item ID</th>
+                        <th>Name</th>
                         <th>Quantity</th>
                         <th>Price</th>
                         <th>Total</th>
@@ -41,7 +41,7 @@
                     @foreach (var item in Model.SalesInvoiceItems)
                     {
                         <tr>
-                            <td>@item.MovieId</td>
+                            <td>@item.Movie?.Name</td>
                             <td>@item.Qty</td>
                             <td>@item.FinalPrice.ToString("C")</td>
                             <td>@item.Total.ToString("C")</td>

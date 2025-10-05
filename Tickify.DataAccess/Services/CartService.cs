@@ -81,7 +81,6 @@ public class CartService(
 
 	public bool UpdateQuantity(int MovieId, int quantity, string userId, CancellationToken cancellationToken = default)
 	{
-		// todo : update price dependening on Bench Class
 
 		ShoppingCart cart = Get(userId);
 		if (cart.Items.FirstOrDefault(x => x.MovieId == MovieId) is { } cartItem)
