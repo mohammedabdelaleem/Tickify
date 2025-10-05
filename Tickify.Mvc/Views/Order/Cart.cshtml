@@ -71,9 +71,9 @@
                                                 <input type="number"
                                                        class="form-control form-control-sm text-center quantity-input"
                                                        data-id="@item.MovieId"
-                                                       data-price="@item.Price"
+                                                       data-price="@item.FinalPrice"
                                                        value="@item.Quantity"
-                                                       min="1"
+                                                       @* min="1" *@
                                                        onkeyup="ChangeQuantity(this)"
                                                        onchange="ChangeQuantity(this)" />
                                             </div>
@@ -213,7 +213,7 @@
 				if (response.success) {
 					if (response.refresh) {
 						// Refresh page if quantity <= 0
-						location.reload();
+						// location.reload();   
 					} else {
 						 alert(response.message);
 					}
