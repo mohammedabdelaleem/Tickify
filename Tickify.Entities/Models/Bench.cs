@@ -4,7 +4,7 @@ namespace Tickify.Entities.Models;
 public class Bench : BaseEntity
 {
 	public int BenchClass { get; set; }   // 1, 2, 3 ...  number
-	public int BookChairs { get; set; } = 1;
+	public int BookChairs { get; set; } = 0;
 	public int TotalChairs { get; set; } = 20;
 
 	public int HallId { get; set; }

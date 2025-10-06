@@ -7,3 +7,5 @@ global using Tickify.Utilities.Abstractions.Consts;
 global using Tickify.Utilities.Contracts.Auth;
 
 global using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+global using Microsoft.AspNetCore.Mvc.Rendering;
+

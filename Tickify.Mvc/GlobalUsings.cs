@@ -23,3 +23,5 @@ global using Tickify.DataAccess.Persistance;
 global using Tickify.DataAccess.Implementations;
 global using Tickify.Entities.Repositories;
 global using static Tickify.Utilities.Abstractions.Consts.SharedData;
+
+global using Microsoft.AspNetCore.Mvc.Rendering;

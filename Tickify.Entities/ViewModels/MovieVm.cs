@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
-
+﻿
 namespace Tickify.Entities.ViewModels;
 public class MovieVm
 {
