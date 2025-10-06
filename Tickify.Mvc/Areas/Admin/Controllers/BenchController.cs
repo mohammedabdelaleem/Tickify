@@ -20,7 +20,7 @@
 		[HttpGet]
 		public async Task<IActionResult> Edit(int? id, CancellationToken cancellationToken = default)
 		{
-			var halls = (await _unitIfWork.Hall.GetAllAsync(cancellationToken: cancellationToken))
+			var halls = (await _unitIfWork.Hall.GetAllAsync(include: q=>q.Include(x=>x.Cinema),cancellationToken: cancellationToken))
 				.Select(x => new SelectListItem
 				{
 					Text = $"{x.Name} - {x.Cinema?.Name}",
@@ -85,7 +85,7 @@
 				{
 					BenchClass = model.Bench.BenchClass,
 					TotalChairs = model.Bench.TotalChairs,
-					PriceFactor = model.Bench.PriceFactor,
+					PriceFactor = (model.Bench.PriceFactor / 100) + 1,
 					HallId = model.Bench.HallId
 				};
 
@@ -105,9 +105,18 @@
 					return RedirectToAction(nameof(Index));
 				}
 
+				#region 20% into 1.2
+				// hadle price factor 
+				// (1.2 - 1) * 100 = 20
+
+				// (x - 1) * 100 = 20
+				// 20 / 100 + 1 = 0.2 + 1 = 1.2 
+				#endregion
+
 				targetBenchDb.BenchClass = model.Bench.BenchClass;
 				targetBenchDb.TotalChairs = model.Bench.TotalChairs;
-				targetBenchDb.PriceFactor = model.Bench.PriceFactor;
+				targetBenchDb.PriceFactor = (model.Bench.PriceFactor / 100) + 1;
+
 				targetBenchDb.HallId = model.Bench.HallId;
 
 				await _unitIfWork.Bench.SaveAsync(targetBenchDb, User.GetUserId(), cancellationToken);

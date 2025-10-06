@@ -1,0 +1,81 @@
+﻿@model BenchHallVm
+
+<div class="content-wrapper">
+	<div class="page-header mb-4">
+		<h3 class="page-title text-primary">
+			⚙ @(Model.Bench.Id == 0 ? "Create Bench" : "Edit Bench")
+		</h3>
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item">
+					<a asp-area="Admin" asp-controller="Bench" asp-action="Index">Benches</a>
+				</li>
+				<li class="breadcrumb-item active" aria-current="page">
+					@(Model.Bench.Id == 0 ? "Create" : "Edit")
+				</li>
+			</ol>
+		</nav>
+	</div>
+
+	<div class="card shadow-sm border-0 rounded-3">
+		<div class="card-body">
+			<form asp-action="Save" method="post">
+
+				<input type="hidden" asp-for="Bench.Id" />
+				<input asp-for="Bench.CreatedBy" type="hidden" />
+				<input asp-for="Bench.CreatedDate" type="hidden" />
+
+				<div class="row">
+					<!-- Bench Class -->
+					<div class="col-md-4 mb-3">
+						<label asp-for="Bench.BenchClass" class="form-label fw-semibold"></label>
+						<input asp-for="Bench.BenchClass" class="form-control" placeholder="e.g. 1, 2, 3..." min="1" max="4"/>
+						<span asp-validation-for="Bench.BenchClass" class="text-danger"></span>
+					</div>
+
+					<!-- Total Chairs -->
+					<div class="col-md-4 mb-3">
+						<label asp-for="Bench.TotalChairs" class="form-label fw-semibold"></label>
+						<input asp-for="Bench.TotalChairs" class="form-control" placeholder="e.g. 20" max="30" min="3" />
+						<span asp-validation-for="Bench.TotalChairs" class="text-danger"></span>
+					</div>
+
+					<!-- Price Factor -->
+					<div class="col-md-4 mb-3">
+						<label asp-for="Bench.PriceFactor" class="form-label fw-semibold"></label>
+						<input asp-for="Bench.PriceFactor" class="form-control" placeholder="20" min="10" max="70" />
+						<span asp-validation-for="Bench.PriceFactor" class="text-danger"></span>
+					</div>
+
+					<!-- Hall Dropdown -->
+					<div class="col-md-6 mb-3">
+						<label asp-for="Bench.HallId" class="form-label fw-semibold">Hall</label>
+						<select asp-for="Bench.HallId" asp-items="Model.Halls" class="form-select">
+							<option value="">-- Select Hall --</option>
+						</select>
+						<span asp-validation-for="Bench.HallId" class="text-danger"></span>
+					</div>
+
+					<!-- Booked Chairs (readonly) -->
+					@if (Model.Bench.Id != 0)
+					{
+						<div class="col-md-6 mb-3">
+							<label asp-for="Bench.BookChairs" class="form-label fw-semibold"></label>
+							<input asp-for="Bench.BookChairs" class="form-control" readonly />
+							<span asp-validation-for="Bench.BookChairs" class="text-danger"></span>
+						</div>
+					}
+				</div>
+
+				<div class="mt-4 d-flex justify-content-between">
+						<button type="submit" class="btn btn-gradient-primary px-4">💾 Save</button>
+					<a asp-area="Admin" asp-controller="Bench" asp-action="Index" class="btn btn-light px-4">↩ Back</a>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

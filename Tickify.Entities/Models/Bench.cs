@@ -3,20 +3,33 @@
 namespace Tickify.Entities.Models;
 public class Bench : BaseEntity
 {
-	public int BenchClass { get; set; }   // 1, 2, 3 ...  number
-	public int BookChairs { get; set; } = 0;
+
+	[Required]
+	[Display(Name = "Bench Class")]
+	public int BenchClass { get; set; }
+
+	[Display(Name = "Booked Chairs")]
+	public int BookChairs { get; set; }
+
+	[Required]
+	[Display(Name = "Total Chairs")]
 	public int TotalChairs { get; set; } = 20;
 
+	[Required]
+	[Display(Name = "Hall")]
 	public int HallId { get; set; }
+
 	[ValidateNever]
 	public Hall Hall { get; set; }
 
-	// Pricing factor (e.g. 1.2 = 20% more, 1.1 = 10% more, 1.0 = normal)
+	[Required]
+	[Display(Name = "Price Factor")]
 	public decimal PriceFactor { get; set; }
 
 	[NotMapped]
-	public decimal ExtraPercentage => (PriceFactor -1 ) * 100;
+	[Display(Name = "Extra Percentage")]
+	public decimal ExtraPercentage => (PriceFactor - 1) * 100;
 
 	[NotMapped]
-	public bool IsFull => BookChairs == TotalChairs;
+	public bool IsFull => BookChairs >= TotalChairs;
 }
