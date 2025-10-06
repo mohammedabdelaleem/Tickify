@@ -121,19 +121,21 @@ public class HallController(IUnitIfWork unitIfWork) : Controller
 
 
 
-	//[HttpPost]
-	//[ValidateAntiForgeryToken]
-	//public async Task<IActionResult> Delete(string id, CancellationToken cancellationToken = default)
-	//{
-	//	var Hall = await _HallManager.Halls.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
-	//	if (Hall == null)
-	//		return Json(new { success = false, message = "Hall not found." });
+	[HttpPost]
+	[ValidateAntiForgeryToken]
+	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
+	{
+		var hallDb = await _unitIfWork.Hall.GetAsync(x => x.Id == id,cancellationToken: cancellationToken); 
+		
+		if (hallDb == null)
+			return Json(new { success = false, message = "Hall not found." });
 
-	//	var result = await _HallManager.DeleteAsync(Hall);
+		var result = _unitIfWork.Hall.Remove(hallDb);
+		await _unitIfWork.CompleteAsync(cancellationToken);
 
-	//	if (result.Succeeded)
-	//		return Json(new { success = true, message = "Hall deleted successfully." });
+		if (result)
+			return Json(new { success = true, message = "Hall deleted successfully." });
 
-	//	return Json(new { success = false, message = "Error while deleting the Hall." });
-	//}
+		return Json(new { success = false, message = "Error while deleting the Hall." });
+	}
 }
