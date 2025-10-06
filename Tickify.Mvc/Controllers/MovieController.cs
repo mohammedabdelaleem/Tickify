@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
-
+﻿
 namespace Tickify.Mvc.Controllers;
 public class MovieController(IUnitIfWork unitIfWork) : Controller
 {
 	private readonly IUnitIfWork _unitIfWork = unitIfWork;
 
+	[HttpGet]
 	public async Task<IActionResult> Details(int id, CancellationToken cancellationToken = default)
 	{
 		var result = await _unitIfWork.Movie.GetAsync(x => x.Id == id,
@@ -15,7 +15,6 @@ public class MovieController(IUnitIfWork unitIfWork) : Controller
 			cancellationToken: cancellationToken);
 		return View(result);
 	}
-
 
 	[HttpGet]
 	public async Task<IActionResult> Search(string searchedKey, CancellationToken cancellationToken = default)

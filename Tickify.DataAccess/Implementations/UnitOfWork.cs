@@ -1,7 +1,4 @@
-﻿
-using System.Threading.Tasks;
-
-namespace Tickify.DataAccess.Implementations
+﻿namespace Tickify.DataAccess.Implementations
 {
 	public class UnitOfWork : IUnitIfWork
     {
