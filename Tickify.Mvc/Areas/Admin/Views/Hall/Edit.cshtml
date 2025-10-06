@@ -1,0 +1,56 @@
+﻿@model HallCinemasVm
+
+<div class="content-wrapper">
+	<div class="page-header mb-4">
+		<h3 class="page-title text-primary">⚙ Manage Hall</h3>
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a asp-controller="Hall" asp-action="Index" asp-area="Admin">Halls</a></li>
+				<li class="breadcrumb-item active" aria-current="page">
+					@((Model.Hall.Id != 0) ? "Create" : "Edit")
+				</li>
+			</ol>
+		</nav>
+	</div>
+
+	<form method="post" asp-controller="Hall" asp-area="Admin" asp-action="Save" Hall="form" class="row g-4 ">
+		<div class="col-md-8">
+			<div class="card shadow-sm border-0">
+				<div class="card-body">
+					<h4 class="card-title mb-3">Hall Info</h4>
+					<div asp-validation-summary="All" class="text-danger my-3"></div>
+
+					<input asp-for="Hall.Id" type="hidden" />
+					<input asp-for="Hall.CreatedBy" type="hidden" />
+					<input asp-for="Hall.CreatedDate" type="hidden" />
+
+					<div class="form-group mb-3">
+						<label asp-for="Hall.Name" class="form-label fw-bold"></label>
+						<input asp-for="Hall.Name" class="form-control" placeholder="Hall Name" />
+						<span asp-validation-for="Hall.Name" class="text-danger small"></span>
+					</div>
+
+					<!-- Cinema -->
+					<div class="mb-3">
+						<label asp-for="Hall.CinemaId" class="form-label fw-bold"></label>
+						<select asp-for="Hall.CinemaId" class="form-select " asp-items="@Model.Cinemas">
+							<option value="">-- Select Cinema --</option>
+						</select>
+						<span asp-validation-for="Hall.CinemaId" class="text-danger small"></span>
+					</div>
+
+					<div class="d-flex gap-2">
+						<button type="submit" class="btn btn-gradient-primary px-4">💾 Save</button>
+						<a asp-action="Index" asp-controller="Hall" asp-area="Admin" class="btn btn-light px-4">↩ Back</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+	</form>
+</div>
+
+@section Scripts {
+	@await Html.PartialAsync("_ValidationScriptsPartial")
+}

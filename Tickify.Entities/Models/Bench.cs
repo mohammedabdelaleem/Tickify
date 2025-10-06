@@ -4,7 +4,9 @@ namespace Tickify.Entities.Models;
 public class Bench : BaseEntity
 {
 	public int BenchClass { get; set; }   // 1, 2, 3 ...  number
-	public int NumberOfChairs { get; set; } = 20;
+	public int BookChairs { get; set; } = 1;
+	public int TotalChairs { get; set; } = 20;
+
 	public int HallId { get; set; }
 	[ValidateNever]
 	public Hall Hall { get; set; }
@@ -15,5 +17,6 @@ public class Bench : BaseEntity
 	[NotMapped]
 	public decimal ExtraPercentage => (PriceFactor -1 ) * 100;
 
-	public bool IsFull { get; set; } = false;
+	[NotMapped]
+	public bool IsFull => BookChairs == TotalChairs;
 }

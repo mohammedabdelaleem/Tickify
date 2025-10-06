@@ -198,99 +198,116 @@
 					</div>
 				</div>
 			</nav>
-			<nav class="bottom-navbar">
+			<nav class="bottom-navbar bg-dark shadow-sm">
 				<div class="container">
-					<ul class="nav page-navigation align-items-center">
+					<ul class="nav page-navigation align-items-center text-light">
 
-						@* Website *@
+						<!-- Website -->
 						<li class="nav-item">
-							<a class="nav-link d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
-								<i class="mdi mdi-view-dashboard fs-4 me-2"></i>
+							<a class="nav-link d-flex align-items-center text-light" asp-area="" asp-controller="Home" asp-action="Index">
+								<i class="mdi mdi-web fs-4 me-2"></i>
 								<span>Website</span>
 							</a>
 						</li>
+
 						<!-- Dashboard -->
 						<li class="nav-item">
-							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Home" asp-action="Index">
-								<i class="mdi mdi-view-dashboard fs-4 me-2"></i>
+							<a class="nav-link d-flex align-items-center text-light" asp-area="admin" asp-controller="Home" asp-action="Index">
+								<i class="mdi mdi-view-dashboard-outline fs-4 me-2"></i>
 								<span>Dashboard</span>
 							</a>
 						</li>
 
 						<!-- Actors -->
 						<li class="nav-item">
-							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Actor" asp-action="Index">
-								<i class="mdi mdi-account-group fs-4 me-2"></i>
+							<a class="nav-link d-flex align-items-center text-light" asp-area="admin" asp-controller="Actor" asp-action="Index">
+								<i class="mdi mdi-account-multiple-outline fs-4 me-2"></i>
 								<span>Actors</span>
 							</a>
 						</li>
 
 						<!-- Producers -->
 						<li class="nav-item">
-							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Producer" asp-action="Index">
-								<i class="mdi mdi-tag-multiple fs-4 me-2"></i>
+							<a class="nav-link d-flex align-items-center text-light" asp-area="admin" asp-controller="Producer" asp-action="Index">
+								<i class="mdi mdi-video-account fs-4 me-2"></i>
 								<span>Producers</span>
 							</a>
 						</li>
 
 						<!-- Cinemas -->
 						<li class="nav-item">
-							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Cinema" asp-action="Index">
-								<i class="mdi mdi-package-variant fs-4 me-2"></i>
+							<a class="nav-link d-flex align-items-center text-light" asp-area="admin" asp-controller="Cinema" asp-action="Index">
+								<i class="mdi mdi-movie-open-outline fs-4 me-2"></i>
 								<span>Cinemas</span>
+							</a>
+						</li>
+
+						<!-- Halls -->
+						<li class="nav-item">
+							<a class="nav-link d-flex align-items-center text-light" asp-area="admin" asp-controller="Hall" asp-action="Index">
+								<i class="mdi mdi-door-sliding fs-4 me-2"></i>
+								<span>Halls</span>
+							</a>
+						</li>
+
+						<!-- Benchs -->
+						<li class="nav-item">
+							<a class="nav-link d-flex align-items-center text-light" asp-area="admin" asp-controller="Bench" asp-action="Index">
+								<i class="mdi mdi-seat-outline fs-4 me-2"></i>
+								<span>Benches</span>
 							</a>
 						</li>
 
 						<!-- Movies -->
 						<li class="nav-item">
-							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Movie" asp-action="Index">
-								<i class="mdi mdi-package-variant fs-4 me-2"></i>
+							<a class="nav-link d-flex align-items-center text-light" asp-area="admin" asp-controller="Movie" asp-action="Index">
+								<i class="mdi mdi-filmstrip fs-4 me-2"></i>
 								<span>Movies</span>
 							</a>
 						</li>
-					
+
 						<!-- Users -->
 						<li class="nav-item">
-							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="User" asp-action="Index">
-								<i class="mdi mdi-package-variant fs-4 me-2"></i>
+							<a class="nav-link d-flex align-items-center text-light" asp-area="admin" asp-controller="User" asp-action="Index">
+								<i class="mdi mdi-account-outline fs-4 me-2"></i>
 								<span>Users</span>
 							</a>
 						</li>
 
 						<!-- Roles -->
 						<li class="nav-item">
-							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Role" asp-action="Index">
-								<i class="mdi mdi-package-variant fs-4 me-2"></i>
+							<a class="nav-link d-flex align-items-center text-light" asp-area="admin" asp-controller="Role" asp-action="Index">
+								<i class="mdi mdi-shield-account-outline fs-4 me-2"></i>
 								<span>Roles</span>
 							</a>
 						</li>
 
-						<!-- Roles -->
+						<!-- Orders -->
 						<li class="nav-item">
-							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Order" asp-action="Index">
-								<i class="mdi mdi-package-variant fs-4 me-2"></i>
+							<a class="nav-link d-flex align-items-center text-light" asp-area="admin" asp-controller="Order" asp-action="Index">
+								<i class="mdi mdi-receipt-text-outline fs-4 me-2"></i>
 								<span>Orders</span>
 							</a>
 						</li>
 
 						<!-- My Account -->
 						<li class="nav-item dropdown ms-auto">
-							<a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="accountDropdown"
+							<a class="nav-link dropdown-toggle d-flex align-items-center text-light" href="#" id="accountDropdown"
 							   role="button" data-bs-toggle="dropdown" aria-expanded="false">
-								<i class="fa fa-user fs-4 me-2"></i>
+								<i class="mdi mdi-account-circle-outline fs-4 me-2"></i>
 								<span>My Account</span>
 							</a>
-							<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountDropdown">
+							<ul class="dropdown-menu dropdown-menu-end">
 								@if (_signInManager.IsSignedIn(User))
 								{
 									<li>
 										<a class="dropdown-item d-flex align-items-center" asp-area="" asp-controller="Auth" asp-action="Logout">
-											<i class="fa fa-sign-out-alt me-2"></i> Logout
+											<i class="mdi mdi-logout me-2"></i> Logout
 										</a>
 									</li>
 									<li>
 										<a class="dropdown-item d-flex align-items-center" asp-area="" asp-controller="Order" asp-action="MyOrders">
-											<i class="fa fa-shopping-bag me-2"></i> My Orders
+											<i class="mdi mdi-shopping fs-5 me-2"></i> My Orders
 										</a>
 									</li>
 								}
@@ -298,18 +315,17 @@
 								{
 									<li>
 										<a class="dropdown-item d-flex align-items-center" asp-area="" asp-controller="Auth" asp-action="Register">
-											<i class="fa fa-user-plus me-2"></i> Register
+											<i class="mdi mdi-account-plus-outline me-2"></i> Register
 										</a>
 									</li>
 									<li>
 										<a class="dropdown-item d-flex align-items-center" asp-area="" asp-controller="Auth" asp-action="Login">
-											<i class="fa fa-sign-in-alt me-2"></i> Login
+											<i class="mdi mdi-login me-2"></i> Login
 										</a>
 									</li>
 								}
 							</ul>
 						</li>
-
 					</ul>
 				</div>
 			</nav>

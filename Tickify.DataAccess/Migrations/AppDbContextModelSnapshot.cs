@@ -561,6 +561,9 @@ namespace Tickify.Mvc.Migrations
                     b.Property<int>("BenchClass")
                         .HasColumnType("int");
 
+                    b.Property<int>("BookChairs")
+                        .HasColumnType("int");
+
                     b.Property<string>("CreatedBy")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -571,14 +574,11 @@ namespace Tickify.Mvc.Migrations
                     b.Property<int>("HallId")
                         .HasColumnType("int");
 
-                    b.Property<bool>("IsFull")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("NumberOfChairs")
-                        .HasColumnType("int");
-
                     b.Property<decimal>("PriceFactor")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("TotalChairs")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
@@ -597,111 +597,111 @@ namespace Tickify.Mvc.Migrations
                         {
                             Id = 1,
                             BenchClass = 1,
+                            BookChairs = 1,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HallId = 1,
-                            IsFull = false,
-                            NumberOfChairs = 20,
-                            PriceFactor = 1.20m
+                            PriceFactor = 1.20m,
+                            TotalChairs = 20
                         },
                         new
                         {
                             Id = 2,
                             BenchClass = 1,
+                            BookChairs = 1,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HallId = 1,
-                            IsFull = false,
-                            NumberOfChairs = 20,
-                            PriceFactor = 1.20m
+                            PriceFactor = 1.20m,
+                            TotalChairs = 20
                         },
                         new
                         {
                             Id = 3,
                             BenchClass = 1,
+                            BookChairs = 1,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HallId = 1,
-                            IsFull = false,
-                            NumberOfChairs = 20,
-                            PriceFactor = 1.10m
+                            PriceFactor = 1.10m,
+                            TotalChairs = 20
                         },
                         new
                         {
                             Id = 4,
                             BenchClass = 2,
+                            BookChairs = 1,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HallId = 1,
-                            IsFull = false,
-                            NumberOfChairs = 20,
-                            PriceFactor = 1.10m
+                            PriceFactor = 1.10m,
+                            TotalChairs = 20
                         },
                         new
                         {
                             Id = 5,
                             BenchClass = 2,
+                            BookChairs = 1,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HallId = 1,
-                            IsFull = false,
-                            NumberOfChairs = 20,
-                            PriceFactor = 1.05m
+                            PriceFactor = 1.05m,
+                            TotalChairs = 20
                         },
                         new
                         {
                             Id = 6,
                             BenchClass = 2,
+                            BookChairs = 1,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HallId = 1,
-                            IsFull = false,
-                            NumberOfChairs = 20,
-                            PriceFactor = 1.05m
+                            PriceFactor = 1.05m,
+                            TotalChairs = 20
                         },
                         new
                         {
                             Id = 7,
                             BenchClass = 3,
+                            BookChairs = 1,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HallId = 1,
-                            IsFull = false,
-                            NumberOfChairs = 20,
-                            PriceFactor = 1.05m
+                            PriceFactor = 1.05m,
+                            TotalChairs = 20
                         },
                         new
                         {
                             Id = 8,
                             BenchClass = 3,
+                            BookChairs = 1,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HallId = 1,
-                            IsFull = false,
-                            NumberOfChairs = 20,
-                            PriceFactor = 1.00m
+                            PriceFactor = 1.00m,
+                            TotalChairs = 20
                         },
                         new
                         {
                             Id = 9,
                             BenchClass = 3,
+                            BookChairs = 1,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HallId = 1,
-                            IsFull = false,
-                            NumberOfChairs = 20,
-                            PriceFactor = 1.00m
+                            PriceFactor = 1.00m,
+                            TotalChairs = 20
                         },
                         new
                         {
                             Id = 10,
                             BenchClass = 3,
+                            BookChairs = 1,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(2025, 9, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HallId = 1,
-                            IsFull = false,
-                            NumberOfChairs = 20,
-                            PriceFactor = 1.00m
+                            PriceFactor = 1.00m,
+                            TotalChairs = 20
                         });
                 });
 

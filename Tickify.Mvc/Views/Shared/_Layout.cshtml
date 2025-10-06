@@ -48,48 +48,58 @@
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
                                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="bi bi-gear"></i> Management
+                                    <i class="bi bi-gear-fill me-1"></i> Management
                                 </a>
                                 <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                                     <li>
                                         <a class="dropdown-item" asp-controller="Cinema" asp-action="Index" asp-area="Admin">
-                                            <i class="bi bi-camera-reels"></i> Cinemas
+                                            <i class="bi bi-film me-2 text-primary"></i> Cinemas
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Hall" asp-action="Index" asp-area="Admin">
+                                            <i class="bi bi-building me-2 text-info"></i> Halls
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Bench" asp-action="Index" asp-area="Admin">
+                                            <i class="bi bi-chair me-2 text-warning"></i> Benches
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item" asp-controller="Producer" asp-action="Index" asp-area="Admin">
-                                            <i class="bi bi-headset"></i> Producers
+                                            <i class="bi bi-person-workspace me-2 text-success"></i> Producers
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item" asp-controller="Actor" asp-action="Index" asp-area="Admin">
-                                            <i class="bi bi-person-square"></i> Actors
+                                            <i class="bi bi-person-video3 me-2 text-danger"></i> Actors
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item" asp-controller="Movie" asp-action="Index" asp-area="Admin">
-                                            <i class="bi bi-person"></i> Movies
+                                            <i class="bi bi-camera-reels-fill me-2 text-secondary"></i> Movies
                                         </a>
                                     </li>
-                                     <li>
+                                    <li>
                                         <a class="dropdown-item" asp-controller="User" asp-action="Index" asp-area="Admin">
-                                            <i class="bi bi-people"></i> Users
+                                            <i class="bi bi-people-fill me-2 text-primary"></i> Users
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item" asp-controller="Role" asp-action="Index" asp-area="Admin">
-                                            <i class="bi bi-water   "></i> Roles
+                                            <i class="bi bi-shield-lock-fill me-2 text-dark"></i> Roles
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item" asp-controller="Order" asp-action="Index" asp-area="Admin">
-                                            <i class="bi bi-ocean"></i> Orders
+                                            <i class="bi bi-receipt-cutoff me-2 text-success"></i> Orders
                                         </a>
                                     </li>
                                 </ul>
                             </li>
                         }
-                    </ul>
+                        </ul>
 
                     <!-- Search form -->
                     <form id="searchForm" class="d-flex" asp-controller="Movie" asp-action="Search" style="padding-right: 25px;">
