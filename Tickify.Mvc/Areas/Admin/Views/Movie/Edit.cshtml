@@ -104,7 +104,7 @@
     </div>
 
     <!-- Right side (Image Preview) -->
-    <div class="form-group mb-3">
+    <div class="form-group mb-3 col-md-4">
         <label class="form-label fw-semibold">Upload Poster</label>
 
         <!-- File Input -->
@@ -118,24 +118,26 @@
         <span id="tbImgName" class="text-muted small"></span>
 
         <!-- Image Preview -->
-        <div id="tbImgSrc" class="mt-3">
-            @if (!string.IsNullOrEmpty(Model.Movie.ImagePath))
-            {
-                <img id="previewImage"
-                     src="/Uploads/Movies/@Model.Movie.ImagePath"
-                     alt="@Model.Movie.Name"
-                     class="img-fluid rounded shadow-sm border"
-                     style="max-height: 300px; object-fit: cover;" />
-            }
-            else
-            {
-                <img id="previewImage"
-                     src="/images/no-image.png"
-                     alt="No Image"
-                     class="img-fluid rounded shadow-sm border"
-                     style="max-height: 300px; object-fit: cover;" />
-            }
-        </div>
+        <div style="width:100%;text-align:center">
+            <div id="tbImgSrc" style="width:100%;margin: 30px auto;">
+                @if (!string.IsNullOrEmpty(Model.Movie.ImagePath))
+                {
+                    <img id="previewImage"
+                         src="/Uploads/Movies/@Model.Movie.ImagePath"
+                         alt="@Model.Movie.Name"
+                         class="img-fluid rounded shadow-sm border"
+                         style="max-height: 300px; object-fit: cover;" />
+                }
+                else
+                {
+                    <img id="previewImage"
+                         src="/Uploads/Movies/x.png"
+                         alt="No Image"
+                         class="img-fluid rounded shadow-sm border"
+                         style="max-height: 300px; object-fit: cover;" />
+                }
+            </div>
+</div>
     </div>
 </form>
    
