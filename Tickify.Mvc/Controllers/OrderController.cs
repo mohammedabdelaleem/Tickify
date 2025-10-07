@@ -40,7 +40,7 @@ public class OrderController(
 	
 	public async Task<IActionResult> AddToCart(int movieId,  int benchClass, CancellationToken cancellationToken = default)
 	{
-		await _cartService.AddToCart(movieId, benchClass, User.GetUserId(), cancellationToken);
+		await _cartService.AddToCart(movieId, benchClass, User.GetUserId(), CancellationToken.None);
 		return RedirectToAction(actionName: "Index", controllerName: "Home");
 	}
 

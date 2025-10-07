@@ -44,7 +44,7 @@ public class CartService(
 		try
 		{
 			var item = await _unitIfWork.Movie.GetAsync(x=>x.Id == movieId, cancellationToken: cancellationToken);
-
+			
 			ShoppingCart cart = Get(userId);
 			if (cart.Items.FirstOrDefault(x => x.MovieId == movieId) is { } cartItem)
 			{

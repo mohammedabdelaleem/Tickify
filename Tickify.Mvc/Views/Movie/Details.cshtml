@@ -100,26 +100,27 @@
 
 
 
-@section Scripts {
-    <script>
-                document.addEventListener("DOMContentLoaded", function () {
-            const modal = document.getElementById("classModal");
-            modal.addEventListener("show.bs.modal", function (event) {
-                const button = event.relatedTarget;
-                const movieId = button.getAttribute("data-movieid");
-                document.getElementById("selectedMovieId").value = movieId;
-            });
+@* @section Scripts { *@
+ 
+@*     <script> *@
+@*                 document.addEventListener("DOMContentLoaded", function () { *@
+@*             const modal = document.getElementById("classModal"); *@
+@*             modal.addEventListener("show.bs.modal", function (event) { *@
+@*                 const button = event.relatedTarget; *@
+@*                 const movieId = button.getAttribute("data-movieid"); *@
+@*                 document.getElementById("selectedMovieId").value = movieId; *@
+@*             }); *@
 
-            document.getElementById("confirmBooking").addEventListener("click", function () {
-                const movieId = document.getElementById("selectedMovieId").value;
-                const benchClass = document.getElementById("benchClass").value;
+@*             document.getElementById("confirmBooking").addEventListener("click", function () { *@
+@*                 const movieId = document.getElementById("selectedMovieId").value; *@
+@*                 const benchClass = document.getElementById("benchClass").value; *@
 
-                // Redirect to AddToCart with class choice
-                window.location.href = `/Order/AddToCart?movieId=${movieId}&benchClass=${benchClass}`;
-            });
-        });
+@*                 // Redirect to AddToCart with class choice *@
+@*                 window.location.href = `/Order/AddToCart?movieId=${movieId}&benchClass=${benchClass}`; *@
+@*             }); *@
+@*         }); *@
 
-    </script>
-}
+@*     </script> *@
+@* } *@
     
           
